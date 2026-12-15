@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ko" data-tone="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE Lab | 항공우주 추정 제어 시스템 연구실, 국립창원대학교</title>
+<meta name="description" content="국립창원대학교 우주항공공학부 TRACE Lab(항공우주 추정 제어 시스템 연구실)의 홈페이지이다. 탐지, 추정, 항법, 제어의 네 축으로 영상 기반 표적 탐지, 베이지안 상태추정과 다중표적추적, 지도 참조 항법, 비행제어를 연구한다.">
+<link rel="canonical" href="https://skylih87.github.io/tracelab/">
+<meta name="theme-color" content="#080B19">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRACE Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="TRACE Lab | 항공우주 추정 제어 시스템 연구실">
+<meta property="og:description" content="국립창원대학교 우주항공공학부 TRACE Lab(항공우주 추정 제어 시스템 연구실)의 홈페이지이다. 탐지, 추정, 항법, 제어의 네 축으로 영상 기반 표적 탐지, 베이지안 상태추정과 다중표적추적, 지도 참조 항법, 비행제어를 연구한다.">
+<meta property="og:url" content="https://skylih87.github.io/tracelab/">
+<meta property="og:image" content="https://skylih87.github.io/tracelab/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"TRACE Lab","alternateName":["항공우주 추정 제어 시스템 연구실","Aerospace Estimation and Control Systems Laboratory"],"url":"https://skylih87.github.io/tracelab/","logo":"https://skylih87.github.io/tracelab/icon-512.png","email":"skylih@cwnu.ac.kr","telephone":"+82-55-852-3543","address":{"@type":"PostalAddress","streetAddress":"사남면 방지로 70","addressLocality":"사천시","addressRegion":"경상남도","addressCountry":"KR"},"parentOrganization":{"@type":"CollegeOrUniversity","name":"국립창원대학교","alternateName":"Changwon National University"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+KR:wght@700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+/* COLOR   두 가지 장면색을 번갈아 쓴다. 밤 장면(--night 바탕, 은백색 글자, 크림 금색 강조)과 은색 종이 장면(--silver 바탕, 먹색 글자, 군청 강조).
+           장면색은 html[data-tone]이 정하며, 부품은 --bg, --fg, --fg2, --line, --acc 등의 장면 변수만 읽는다. 금색은 밝은 바탕의 글자색으로 쓰지 않는다.
+   LAYOUT  메뉴 하나가 화면 하나를 채우는 장면이다. 상단 메뉴는 장면 위에 투명하게 얹힌다. 홈은 전면 영상과 자막 형태의 명제 문장,
+           연구는 왼쪽의 표제와 오른쪽의 도판, 그 아래의 원형 선택기로 이루어진다. 긴 장면은 문서 전체가 세로로 스크롤된다.
+   TYPE    표제와 메뉴는 Song Myung(붓글씨 계열 명조), 라틴 표제와 배경의 윤곽 글자는 Cormorant Garamond, 본문은 TraceLab Sans(Pretendard의 부분 집합),
+           워드마크와 숫자는 Barlow.
+   SHAPE   단추와 표지는 모서리를 깎은 판, 이동 단추는 크림색 원판, 도판은 뒤에 한 장이 겹친 흰 인화지. 장식은 조준환, 공분산 타원, 눈금선에서 가져온다. */
+@font-face{font-family:"TraceLab Sans";src:url(assets/fonts/tracelab-sans-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2200-22FF,U+0370-03FF}
+@font-face{font-family:"TraceLab Sans";src:url(assets/fonts/tracelab-sans-ko.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+3131-3163,U+AC00-D7A3}
+:root{color-scheme:dark;
+--night:#080B19;--indigo:#1B2557;--royal:#2B41BD;--silver:#E3E5EA;--pewter:#8F96A8;--cream:#F3E8C8;--gold:#C9A869;--ink:#11152A;--plate:#fff;
+--serif:"Song Myung","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+--latin:"Cormorant Garamond","Song Myung",Georgia,serif;
+--sans:"TraceLab Sans","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+--num:"Barlow","TraceLab Sans","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--hh:76px;--pad:clamp(20px,6.5vw,128px);--ease:cubic-bezier(.2,.7,.2,1);
+--notch:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);
+--bg:var(--night);--fg:#ECEEF6;--fg2:#AAB1C6;--line:rgba(205,212,238,.2);--line2:rgba(205,212,238,.46);--panel:rgba(255,255,255,.06);--acc:var(--cream);--on-acc:var(--ink);--ghost:rgba(200,208,238,.2);--mark:var(--gold);--chip:rgba(255,255,255,.1);--chip-h:rgba(255,255,255,.2);--chip-fg:#ECEEF6;--sheet:rgba(255,255,255,.1);--sheet-line:rgba(255,255,255,.22);--shadow:0 30px 60px -28px rgba(0,0,0,.85);--focus:var(--cream)}
+:root[data-tone=silver]{color-scheme:light;
+--bg:var(--silver);--fg:var(--ink);--fg2:#474E66;--line:rgba(17,21,42,.16);--line2:rgba(17,21,42,.42);--panel:rgba(255,255,255,.55);--acc:var(--royal);--on-acc:#fff;--ghost:rgba(17,21,42,.13);--mark:var(--royal);--chip:var(--ink);--chip-h:#2B3154;--chip-fg:#F4F2EC;--sheet:rgba(17,21,42,.1);--sheet-line:rgba(17,21,42,.2);--shadow:0 30px 50px -30px rgba(17,21,42,.55);--focus:var(--royal)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16.5px/1.8 var(--sans);letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--line2)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h3{font:400 clamp(21px,1.8vw,26px)/1.35 var(--serif);letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:36em}
+ul,ol{margin:0}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+figure{margin:0}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.fg2{color:var(--fg2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* backdrops */
+.sky,.paper{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.sky{background:radial-gradient(110% 75% at 82% 0%,#1B2557 0%,rgba(27,37,87,0) 58%),radial-gradient(85% 55% at 0% 100%,rgba(43,65,189,.3),rgba(43,65,189,0) 62%),linear-gradient(#080B19,#0A0E22 55%,#131A40)}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky svg{position:absolute;right:-170px;top:-250px;width:760px;height:760px}
+.paper{background:radial-gradient(70% 55% at 16% 4%,#F6F7F9,rgba(246,247,249,0) 62%),linear-gradient(158deg,#E9EBEF 0%,#DADDE4 58%,#CBCFD9 100%)}
+.paper::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .08 0 0 0 0 .16 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper svg{position:absolute;color:var(--ink)}
+.paper .rg1{left:-210px;top:-150px;width:640px;height:640px;opacity:.16}
+.paper .rg2{right:-120px;bottom:-200px;width:520px;height:520px;opacity:.1}
+:root[data-tone=night] .sky,:root[data-tone=silver] .paper{opacity:1}
+main,footer{position:relative;z-index:1}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:clamp(18px,3.4vw,64px);height:calc(var(--hh) + 40px);padding:0 clamp(16px,2.2vw,32px) 40px;color:#ECEEF6;background:linear-gradient(rgba(5,7,17,.94),rgba(5,7,17,.8) 52%,rgba(5,7,17,0));pointer-events:none;transition:background-color .3s}
+header>*{pointer-events:auto}
+header.solid{background:linear-gradient(rgba(5,7,17,.97),rgba(5,7,17,.93) 62%,rgba(5,7,17,0))}
+header a:focus-visible,header button:focus-visible{outline-color:var(--cream)}
+.brand{position:relative;z-index:2;display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.wm{font:400 23px/1 var(--num);letter-spacing:.02em;white-space:nowrap}
+.wm b{font-weight:700}
+nav{display:flex;align-items:center;gap:clamp(14px,2.5vw,46px)}
+nav a{display:grid;justify-items:center;gap:5px;min-height:48px;padding:4px 2px 0;text-decoration:none;color:rgba(236,238,246,.7);font:600 clamp(23px,1.9vw,26px)/1 var(--latin);letter-spacing:.01em;white-space:nowrap;transition:color .2s}
+nav a small{font:500 12.5px/1 var(--sans);letter-spacing:.14em;margin-right:-.14em;opacity:.9}
+nav a::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:transparent;transition:background-color .2s}
+nav a:hover{color:#fff}
+nav a[aria-current=page]{color:#fff;text-shadow:0 0 18px rgba(243,232,200,.45)}
+nav a[aria-current=page]::after{background:var(--gold)}
+.acts{position:relative;z-index:2;display:flex;gap:10px;margin-left:auto}
+.disc{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--cream);color:var(--ink);box-shadow:0 0 0 1px rgba(8,11,25,.55),0 0 0 4px rgba(243,232,200,.2);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.disc:hover{background:#fff;transform:scale(1.07)}
+.disc:active{transform:scale(.96)}
+.disc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.disc.sm{width:36px;height:36px;background:#F4F3EF;box-shadow:0 0 0 1px rgba(8,11,25,.5)}
+.disc.sm svg{width:18px;height:18px;stroke-width:1.8}
+.disc.sm b{font:700 13px/1 var(--num)}
+.menu{display:none}
+
+/* scenes */
+main>section{display:none}
+main>section.on{display:block}
+.scene{position:relative;min-height:100vh;min-height:100svh;padding:calc(var(--hh) + clamp(20px,4vh,56px)) var(--pad) clamp(36px,5vw,64px);overflow-x:clip}
+.wrap{max-width:1320px;margin-inline:auto}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 64px;align-items:end;margin-bottom:clamp(30px,4vw,54px)}
+.shead>p{margin:0 0 10px;color:var(--fg2)}
+.thead{position:relative;isolation:isolate}
+.title{font:400 clamp(54px,7.2vw,104px)/1.1 var(--serif);letter-spacing:-.02em;-webkit-text-stroke:.02em currentColor}
+.ghost{position:absolute;left:-.05em;bottom:.02em;z-index:-1;font:600 clamp(86px,11.4vw,172px)/.78 var(--latin);text-transform:uppercase;white-space:nowrap;max-width:118%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 98%);mask-image:linear-gradient(90deg,#000 62%,transparent 98%);color:transparent;-webkit-text-stroke:1px var(--ghost);pointer-events:none;-webkit-user-select:none;user-select:none}
+.fl{position:relative;display:block;height:13px;margin-top:16px;max-width:430px;background:linear-gradient(var(--line2),var(--line2)) 0 50%/100% 1px no-repeat}
+.fl::before{content:"";position:absolute;left:0;top:3px;width:7px;height:7px;transform:rotate(45deg);background:var(--mark)}
+.fl::after{content:"";position:absolute;right:-6px;top:0;width:13px;height:13px;border-radius:50%;border:1px solid var(--line2);background:radial-gradient(var(--mark) 0 2px,transparent 2.5px)}
+
+/* buttons */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 30px;border:0;background:none;color:var(--b-fg);font:600 16px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .15s,filter .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b-bg);clip-path:var(--notch);transition:background-color .2s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:scale(.98)}
+.btn.pri{--b-bg:var(--acc);--b-fg:var(--on-acc)}
+.btn.line{--b-bg:var(--panel);--b-fg:var(--fg);--c:var(--line2)}
+.btn.line::after,.frame::after{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--c);clip-path:var(--notch);background-origin:border-box;pointer-events:none;
+ background:linear-gradient(135deg,transparent calc(50% - .9px),var(--c) calc(50% - .9px),var(--c) calc(50% + .9px),transparent calc(50% + .9px)) 0 0/9px 9px no-repeat,
+ linear-gradient(225deg,transparent calc(50% - .9px),var(--c) calc(50% - .9px),var(--c) calc(50% + .9px),transparent calc(50% + .9px)) 100% 0/9px 9px no-repeat,
+ linear-gradient(315deg,transparent calc(50% - .9px),var(--c) calc(50% - .9px),var(--c) calc(50% + .9px),transparent calc(50% + .9px)) 100% 100%/9px 9px no-repeat,
+ linear-gradient(45deg,transparent calc(50% - .9px),var(--c) calc(50% - .9px),var(--c) calc(50% + .9px),transparent calc(50% + .9px)) 0 100%/9px 9px no-repeat}
+.btn.line:hover{--c:var(--fg)}
+.btn.sm{min-height:46px;padding:0 22px;font-size:15px}
+.btn i{width:7px;height:7px;transform:rotate(45deg);background:currentColor;opacity:.75}
+.chip{position:relative;isolation:isolate;min-height:44px;padding:0 20px;border:0;background:none;color:var(--chip-fg);font:600 15px/1 var(--sans);white-space:nowrap;cursor:pointer}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--chip);clip-path:var(--notch);transition:background-color .2s}
+.chip:hover::before{background:var(--chip-h)}
+.chip[aria-pressed=true]{color:#fff}
+.chip[aria-pressed=true]::before{background:var(--royal)}
+.tag{display:inline-flex;align-items:center;min-height:32px;padding:0 22px;background:var(--cream);color:var(--ink);font:600 14.5px/1.2 var(--sans);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.k{align-self:start;justify-self:start;display:inline-block;font:600 13px/1 var(--sans);padding:6px 9px;border:1px solid var(--line2);white-space:nowrap}
+.frame{position:relative;isolation:isolate;--c:var(--line2)}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--panel);clip-path:var(--notch)}
+
+/* plates */
+.plate{position:relative;display:block;width:100%;padding:7px;border:0;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2),var(--shadow);cursor:zoom-in}
+.plate img{display:block;width:100%;height:auto}
+.stack{position:relative}
+.stack::before{content:"";position:absolute;inset:16px -16px -16px 16px;z-index:-1;background:var(--sheet);box-shadow:0 0 0 1px var(--sheet-line)}
+figcaption,.cap{font-size:14px;line-height:1.65;color:var(--fg2);margin-top:14px;max-width:62em}
+figcaption b,.cap b{color:var(--fg);font-weight:600}
+
+
+
+/* home */
+#v-home{padding:0}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:100vh;min-height:100svh;padding:calc(var(--hh) + 20px) var(--pad) 18px;text-align:center;overflow:hidden}
+.hero-img{display:block;position:absolute;inset:calc(var(--hh) - 48px) 0 0;z-index:-2}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:25% 0;animation:settle 2.4s var(--ease) both;transform-origin:50% 30%}
+@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--night) 0,var(--night) 20%,rgba(8,11,25,.9) 30%,rgba(8,11,25,.5) 39%,rgba(8,11,25,0) 53%)}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;max-width:none;font-size:15px;font-weight:500;line-height:1.5;color:#D5D9E8}
+.kicker::before,.kicker::after{content:"";flex:none;width:clamp(18px,4vw,56px);height:1px;background:var(--gold)}
+.prop{font:400 clamp(27px,2.85vw,46px)/1.36 var(--serif);letter-spacing:-.01em;-webkit-text-stroke:.012em currentColor;color:#fff;text-shadow:0 2px 26px rgba(8,11,25,.9)}
+.prop span{display:inline-block}
+.lede{margin:14px 0 0;max-width:44em;text-wrap:balance;font-size:16px;color:#C3C8DA}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.down{display:grid;place-items:center;width:64px;height:44px;margin-top:14px;color:var(--cream);animation:bob 2.6s ease-in-out infinite}
+.down svg{width:44px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+@keyframes bob{50%{transform:translateY(5px)}}
+.hero-cap{position:absolute;left:clamp(16px,2.2vw,32px);bottom:18px;width:min(290px,22vw);margin:0;text-align:left;font-size:12.5px;line-height:1.6;color:#AAB1C6}
+.hero-cap b{color:#ECEEF6;font-weight:600}
+.hero-news{position:absolute;right:0;bottom:96px;display:grid;gap:5px;padding:12px 22px 12px 30px;text-align:left;text-decoration:none;color:#ECEEF6;background:linear-gradient(90deg,rgba(27,37,87,.94),rgba(43,65,189,.9));clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transition:filter .2s}
+.hero-news:hover{filter:brightness(1.2)}
+.hero-news small{font:400 14px/1 var(--serif);color:var(--cream)}
+.hero-news span{font-size:14.5px;font-weight:600;line-height:1.4}
+.hero-news time{font:600 14.5px var(--num);margin-right:8px;color:#C9D0EE}
+
+/* research */
+.creed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(20px,3vw,44px);align-items:center;margin-top:clamp(44px,6vw,76px);padding:clamp(22px,3vw,36px) 0;border-block:1px solid var(--line)}
+.creed svg{width:clamp(64px,8vw,104px);height:auto;color:var(--gold)}
+.creed p{margin:0;max-width:40em;font:400 clamp(18px,1.6vw,23px)/1.75 var(--serif)}
+.hint{margin:10px 0 0;font-size:13.5px;color:var(--fg2)}
+.axis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,5vw,84px);align-items:start}
+.axis[hidden]{display:none}
+.axis.swap .ax-txt>*{animation:rise .5s var(--ease) both}
+.axis.swap .ax-txt>:nth-child(2){animation-delay:.05s}
+.axis.swap .ax-txt>:nth-child(n+3){animation-delay:.1s}
+.axis.swap .ax-fig{animation:fade .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.tagrow i{font:500 italic 19px/1.2 var(--latin);color:var(--fg2)}
+.ret{flex:none;width:24px;height:24px;color:var(--gold)}
+.quote{font:400 clamp(19px,1.55vw,23px)/1.55 var(--serif);margin-bottom:14px;max-width:26em}
+.ax-txt>p.body{font-size:15.5px;line-height:1.8;color:var(--fg2);max-width:33em}
+.items{padding:0;list-style:none;font-size:15.5px;line-height:1.7;max-width:36em}
+.items li{position:relative;padding-left:20px;margin-bottom:5px}
+.items li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.kw span{font:500 13.5px/1.5 var(--num);padding:3px 11px;border:1px solid var(--line2);color:var(--fg2)}
+.ax-fig{padding-right:16px}
+.ax-fig .mf:not(.cmp) img{max-height:min(46vh,440px);object-fit:contain}
+.ax-fig .mf.photo img{object-fit:cover}
+/* 주 도판이 영상인 축: 어두운 판, 소리 없는 반복 재생, 아래 줄에 멈춤 단추와 길이 */
+.plate.mvp{background:#05070F;box-shadow:0 0 0 1px rgba(205,212,238,.3),var(--shadow);cursor:default}
+.mv-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ax-fig .mf video{display:block;width:100%;height:auto;max-height:min(46vh,440px);object-fit:contain;background:#05070F}
+.mv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 5px 0 0;color:#ECEEF6}
+.mv-bar .num{font:600 13.5px/1 var(--num);font-variant-numeric:tabular-nums;color:#AAB1C6}
+.mv-tog{display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:0 12px 0 2px;border:0;background:none;color:inherit;font:500 14px/1 var(--sans);cursor:pointer}
+.mv-tog i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cream);color:var(--ink);transition:background-color .2s}
+.mv-tog i svg{width:15px;height:15px}
+.mv-tog:hover i{background:#fff}
+.mv-open:focus-visible,.mv-tog:focus-visible{outline-color:var(--cream)}
+.thumbs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 12px;margin:22px -4px 0}
+.thumbs button{flex:none;width:168px;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;scroll-snap-align:start}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2);outline:4px solid var(--plate);outline-offset:-4px;transition:box-shadow .2s}
+.thumbs button:hover img{box-shadow:0 0 0 2px var(--acc)}
+.thumbs span{display:block;font-size:13.5px;font-weight:500;line-height:1.5;margin-top:9px}
+/* 영상 항목: 어두운 바탕의 표지 그림, 재생 원판, 길이 표시 */
+.thumbs.vrow button{width:232px}
+.thumbs .tv{cursor:pointer}
+.thumbs .ph{position:relative;margin:0}
+.thumbs .tv img{background:#05070F;outline-color:#05070F;box-shadow:0 0 0 1px rgba(205,212,238,.3)}
+.thumbs .ph i{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--cream);color:var(--ink);box-shadow:0 0 0 1px rgba(8,11,25,.55),0 0 0 4px rgba(243,232,200,.22);transition:transform .2s var(--ease),background-color .2s}
+.thumbs .ph i svg{width:18px;height:18px;margin-left:2px}
+.thumbs .tv:hover .ph i{background:#fff;transform:scale(1.08)}
+.thumbs .ph em{position:absolute;right:8px;bottom:8px;padding:4px 7px;background:rgba(5,7,17,.86);color:#ECEEF6;font:600 12.5px/1 var(--num);font-style:normal;font-variant-numeric:tabular-nums}
+/* 네 연구 축의 큰 메뉴. 연구 장면의 맨 위에 두며, 선택된 축이 아래 내용의 표제를 겸한다. */
+#v-research{padding-top:calc(var(--hh) + clamp(12px,2.4vh,30px))}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 26px;margin-bottom:clamp(6px,1.4vh,16px)}
+.rhead h2{font:400 clamp(21px,2vw,27px)/1.35 var(--serif);-webkit-text-stroke:.015em currentColor}
+.rhead p{margin:0;font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.amenu{--ap:clamp(8px,1.5vw,22px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(-1*var(--ap)) clamp(22px,3.6vh,40px);border-bottom:1px solid var(--line2)}
+.am{position:relative;isolation:isolate;display:grid;justify-items:start;align-content:start;min-width:0;padding:clamp(8px,1.4vh,16px) var(--ap) clamp(16px,2.4vh,24px);border:0;background:none;color:var(--fg2);font:inherit;text-align:left;cursor:pointer}
+.am+.am{border-left:1px solid var(--line)}
+.am::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(43,65,189,.42),rgba(43,65,189,0) 92%);opacity:0;transition:opacity .35s}
+.am::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.am i{position:absolute;z-index:1;left:var(--ap);bottom:-6px;width:10px;height:10px;transform:rotate(45deg);background:var(--night);box-shadow:inset 0 0 0 1.5px var(--pewter);transition:background-color .25s,box-shadow .25s}
+.am-w{font:600 clamp(26px,min(3.7vw,6.4vh),52px)/1.08 var(--latin);letter-spacing:-.005em;color:var(--pewter);transition:color .25s,text-shadow .25s}
+.am-k{margin-top:5px;font:400 17.5px/1.2 var(--serif);letter-spacing:.08em;color:var(--gold);opacity:.85;transition:opacity .25s}
+.am-d{margin-top:9px;font-size:15px;font-weight:500;line-height:1.45;color:var(--fg2);transition:color .25s}
+.am:hover .am-w{color:#ECEEF6}
+.am:hover .am-k{opacity:1}
+.am[aria-pressed=true] .am-w{color:#fff;text-shadow:0 0 36px rgba(243,232,200,.4)}
+.am[aria-pressed=true] .am-k{opacity:1}
+.am[aria-pressed=true] .am-d{color:var(--fg)}
+.am[aria-pressed=true]::before{opacity:1}
+.am[aria-pressed=true]::after{transform:none}
+.am[aria-pressed=true] i{background:var(--gold);box-shadow:0 0 0 3px var(--night)}
+@media(min-width:1001px){.tagrow .tag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.more{margin-top:clamp(36px,5vw,60px);padding-top:26px;border-top:1px solid var(--line)}
+.more[hidden],.more[data-empty]{display:none}
+.sub{font:400 18px/1.4 var(--serif);margin:26px 0 0;max-width:none}
+.more>.sub:first-child,.more>.rel:first-child{margin-top:0}
+.more .thumbs{margin-top:14px}
+.rel{position:relative;isolation:isolate;--c:var(--line);margin-top:30px;padding:24px 28px;font-size:14.5px;line-height:1.65}
+.rel b{display:block;font:400 18px/1.4 var(--serif);margin-bottom:12px}
+.rel ol{columns:2;column-gap:52px;padding-left:1.4em;color:var(--fg2)}
+.rel li{break-inside:avoid;margin-bottom:8px}
+.rel a{color:var(--fg)}
+.block{margin-top:clamp(48px,7vw,88px)}
+.bhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 48px;margin-bottom:clamp(20px,3vw,34px)}
+.bhead h3{font-size:clamp(30px,3.4vw,46px);-webkit-text-stroke:.015em currentColor}
+.bhead p{margin:0;color:var(--fg2);max-width:30em;font-size:15px}
+/* comparison */
+.cmp-lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink);padding:0 2px 6px}
+.cmp-view{position:relative;aspect-ratio:687/515;overflow:hidden;background:#000;--p:50%}
+.cmp-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.cmp-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--cream);pointer-events:none}
+.cmp-line::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--cream);border:3px solid var(--night);box-shadow:0 0 0 1.5px var(--gold)}
+.cmp-view input:focus-visible+.cmp-line::after{outline:3px solid var(--cream);outline-offset:2px}
+.cmp .plate{cursor:default;max-width:min(100%,54vh,520px)}
+.cmp-tabs{display:flex;gap:6px;margin-top:22px}
+/* projects */
+.g-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px 36px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.g-row b{font-weight:600}
+.g-row time{display:block;font:500 15px/1.6 var(--num);font-variant-numeric:tabular-nums;color:var(--fg2)}
+.g-track{position:relative;height:12px;background:var(--panel)}
+.g-bar{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--gold),var(--cream))}
+.g-bar.done{background:var(--pewter);opacity:.55}
+.g-now{position:absolute;top:-17px;bottom:-17px;width:1px;background:var(--cream);opacity:.7}
+.g-axis{border-bottom:1px solid var(--line2);padding:0 0 10px}
+.g-axis .g-track{background:none;height:30px}
+.g-axis span{position:absolute;bottom:0;font:500 15px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--fg2);transform:translateX(-50%);white-space:nowrap}
+.g-axis .now{bottom:-4px;padding:6px 12px;background:var(--cream);color:var(--ink);font:700 13px/1 var(--sans);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
+
+/* people */
+.pi{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:36px clamp(40px,6vw,92px);align-items:start}
+.pi-photo{position:relative;margin:0 16px 30px 0}
+.pi-photo .plate{cursor:default;padding:9px}
+.pi-photo img{aspect-ratio:3/4;object-fit:cover}
+.seal{position:absolute;right:-42px;bottom:-40px;width:116px;height:116px;color:var(--royal)}
+.eye{font:400 17px/1.4 var(--serif);color:var(--fg2);margin:0 0 2px}
+.pi h3{font:400 clamp(44px,5vw,68px)/1.15 var(--serif);-webkit-text-stroke:.018em currentColor}
+.pi h3 span{font:400 21px var(--serif);-webkit-text-stroke:0;color:var(--fg2);margin-left:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:500;line-height:1.5;padding:4px 12px;border:1px solid var(--line2)}
+dl.tbl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;border-top:1px solid var(--line2)}
+.tbl dt,.tbl dd{padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
+.tbl dt{color:var(--fg2);font-size:15px;line-height:1.98;padding-right:34px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;margin-top:clamp(44px,6vw,76px)}
+.cv h3{margin-bottom:20px}
+.tl{list-style:none;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:24px;width:1px;background:var(--line2)}
+.tl li{position:relative;padding:0 0 20px 32px;font-weight:600}
+.tl li::before{content:"";position:absolute;left:1px;top:9px;width:9px;height:9px;transform:rotate(45deg);background:var(--bg);border:1.5px solid var(--fg)}
+.tl li.now::before{background:var(--mark);border-color:var(--mark);box-shadow:0 0 0 4px var(--sheet)}
+.tl time{display:block;font:500 15px/1.6 var(--num);font-variant-numeric:tabular-nums;color:var(--fg2)}
+.tl small{display:block;color:var(--fg2);font-size:15px;font-weight:400}
+.box{position:relative;isolation:isolate;margin-top:clamp(44px,6vw,76px);padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px 64px;align-items:center;color:#ECEEF6;overflow:hidden}
+.box::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 100% 0,#1B2557,rgba(27,37,87,0) 60%),var(--night);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.box>svg{position:absolute;z-index:-1;left:-170px;top:-300px;width:640px;height:640px;pointer-events:none}
+.box h3{font-size:clamp(28px,3vw,40px)}
+.box p{color:#C3C8DA;margin-bottom:20px}
+.box .btn.pri{--b-bg:var(--cream);--b-fg:var(--ink)}
+.box a:focus-visible{outline-color:var(--cream)}
+
+/* publications */
+.tools{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;margin-bottom:30px}
+.filter,.years{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.years>span{font:400 16px var(--serif);color:var(--fg2);margin-right:8px}
+.yb{min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;font:600 16px var(--num);font-variant-numeric:tabular-nums;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .2s}
+.yb:hover{border-bottom-color:var(--mark)}
+.yr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 24px;border-top:1px solid var(--line2);padding-top:12px;margin-bottom:34px}
+.yr h3{font:600 clamp(40px,4.4vw,62px)/1 var(--latin);font-variant-numeric:lining-nums;letter-spacing:0}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:2px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .k{margin-top:3px}
+.list .doi{font:500 15px var(--num);color:var(--fg2);white-space:nowrap}
+.note{font-size:14px;line-height:1.65;color:var(--fg2);margin:20px 0 0}
+
+/* lectures */
+.crs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.crs{padding:clamp(26px,3.4vw,44px)}
+.crs-en{font:500 italic 19px/1.3 var(--latin);color:var(--gold);margin:0 0 2px;max-width:none}
+.crs h3{font-size:clamp(32px,3.2vw,44px);-webkit-text-stroke:.015em currentColor;margin-bottom:16px}
+.crs h4{font:400 17px var(--serif);margin:22px 0 8px}
+.crs p{color:var(--fg2)}
+.crs ul{padding-left:1.15em}
+.crs .crs-e{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px}
+.files a{font-weight:600}
+.past{margin-top:clamp(44px,6vw,72px)}
+.past h3{margin-bottom:20px}
+
+/* news */
+.newsg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px clamp(36px,5vw,84px);align-items:start}
+.nrows{list-style:none;padding:0;border-top:1px solid var(--line2)}
+.nrows li{border-bottom:1px solid var(--line)}
+.nrow{display:grid;grid-template-columns:14px 5.2em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;padding:14px 12px 14px 8px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .2s}
+.nrow::before{content:"";align-self:center;width:9px;height:9px;border-radius:50%;background:transparent;transition:background-color .2s}
+.nrow:hover{background:rgba(255,255,255,.4)}
+.nrow[aria-current=true]{background:rgba(43,65,189,.1)}
+.nrow[aria-current=true]::before{background:var(--royal)}
+.nrow time,.sheet time{font:600 15px/1.6 var(--num);font-variant-numeric:tabular-nums;color:var(--fg2);white-space:nowrap}
+.nrow b{font-weight:600}
+.nrow small{grid-column:3;display:block;font-size:14.5px;line-height:1.6;color:var(--fg2)}
+.nrow i{grid-row:1;grid-column:4;font:400 22px/1 var(--num);color:var(--fg2)}
+.nth{display:none}
+.nview{position:sticky;top:calc(var(--hh) + 20px);padding:0 24px 24px 0}
+.sheet.stack::before{inset:22px -22px -22px 22px}
+.sheet{position:relative;padding:clamp(22px,2.6vw,36px);background:linear-gradient(160deg,#F7F8FA,#E9EBF0);box-shadow:0 0 0 1px rgba(17,21,42,.2),0 0 0 7px #DFE2E8,0 0 0 8px rgba(17,21,42,.22),var(--shadow);min-height:330px}
+.sheet time{display:block;font:600 clamp(40px,4.2vw,58px)/1 var(--latin);font-variant-numeric:lining-nums;color:var(--ink)}
+.sheet h3{margin:12px 0 10px;font-size:clamp(21px,1.9vw,27px);padding-right:70px}
+.sheet p{color:var(--fg2);font-size:15px;line-height:1.7;margin:0;max-width:none;padding-right:70px}
+.sheet .plate{margin-top:20px;box-shadow:0 0 0 1px rgba(17,21,42,.2)}
+.sheet .plate img{max-height:300px;object-fit:contain}
+.sheet figcaption{font-size:13.5px}
+.sheet .seal{right:14px;top:14px;bottom:auto;width:92px;height:92px;opacity:.85}
+
+/* gallery */
+.alb{padding-bottom:clamp(36px,5vw,60px)}
+.alb-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:24px}
+.alb-h p{margin:8px 0 0;color:var(--fg2)}
+.alb-h h3{font-size:clamp(28px,3vw,40px)}
+.alb-meta{display:flex;gap:12px;align-items:center;margin:0 0 12px;font:600 15px/1.4 var(--num);font-variant-numeric:tabular-nums}
+.ctrl{display:flex;align-items:center;gap:12px}
+.reel{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:8px var(--pad) 22px;scroll-padding-inline:var(--pad)}
+.slide{flex:none;scroll-snap-align:start}
+.slide .plate{width:auto}
+.slide img{height:clamp(210px,42vh,420px);width:auto;max-width:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:0;min-width:100%;margin-top:16px;padding:9px 16px;background:linear-gradient(90deg,#fff 0,#FBF6E6 52%,#E4CE9B 84%,#F6EDD3 100%);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.4;max-width:none;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.bar .num{font-weight:500;color:#474E66;white-space:nowrap}
+
+/* contact */
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px clamp(40px,6vw,88px);align-items:start}
+.maps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.lockup{display:block;width:min(100%,240px);height:auto;margin:0 auto 30px}
+.side{padding:clamp(22px,3vw,34px)}
+.side h3{margin-bottom:12px}
+.side ul{padding-left:1.15em}
+.side p{margin:14px 0 0;color:var(--fg2);font-size:15px}
+
+/* next scene, footer */
+.next{display:grid;justify-items:center;gap:4px;width:max-content;margin:clamp(48px,7vw,88px) auto 0;padding:8px 20px;text-decoration:none;color:var(--fg2);font:400 15px/1.3 var(--serif);transition:color .2s}
+.next b{font:400 24px/1.3 var(--serif);color:var(--fg)}
+.next svg{width:40px;height:20px;margin-top:4px;fill:none;stroke:var(--mark);stroke-width:1.6;transition:transform .3s var(--ease)}
+.next:hover svg{transform:translateY(5px)}
+footer{border-top:1px solid var(--line);color:var(--fg2);font-size:14.5px;line-height:1.65;padding:clamp(30px,4vw,48px) var(--pad)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+footer img{height:50px;width:auto}
+footer .f-d,:root[data-tone=silver] footer .f-l{display:none}
+:root[data-tone=silver] footer .f-d{display:block}
+footer .wm{display:block;color:var(--fg);margin-bottom:6px}
+footer .r{margin-left:auto;font:500 italic 17px var(--latin)}
+footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:18px;border-top:1px solid var(--line)}
+:root[data-view=home] footer{display:none}
+
+/* curtain, lightbox */
+.curtain{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:10px;background:radial-gradient(80% 60% at 50% 40%,#1B2557,rgba(27,37,87,0) 70%),var(--night);color:#ECEEF6;opacity:0;visibility:hidden;transition:opacity .36s ease,visibility 0s .36s}
+.curtain.in{opacity:1;visibility:visible;transition:opacity .22s ease}
+.curtain b{font:400 clamp(40px,6vw,76px)/1.2 var(--serif);-webkit-text-stroke:.018em currentColor}
+.curtain small{font:500 italic 22px/1 var(--latin);color:var(--cream)}
+.curtain i{width:min(320px,60vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(.2);transition:transform .7s var(--ease)}
+.curtain.in i{transform:none}
+.lb{position:fixed;inset:0;z-index:40;--fg:#ECEEF6;--fg2:#AAB1C6;--chip:rgba(255,255,255,.12);--chip-h:rgba(255,255,255,.22);--chip-fg:#ECEEF6;--focus:var(--cream);color:var(--fg);background:rgba(5,7,17,.97);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:14px max(2vw,10px) 18px}
+.lb[hidden]{display:none}
+.lb-bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-inline:4px}
+.lb .disc{align-self:center;justify-self:center}
+.lb figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 230px);object-fit:contain;background:var(--plate);outline:6px solid var(--plate)}
+.lb video{display:block;max-width:100%;max-height:calc(100vh - 230px);background:#000;outline:1px solid rgba(205,212,238,.3)}
+.lb img[hidden],.lb video[hidden]{display:none}
+.lb figcaption{max-width:72ch;margin-top:20px}
+
+@media(max-width:1180px){
+ header{gap:14px}
+ .menu{display:grid;position:relative;z-index:2}
+ .acts{gap:8px}
+ nav{display:none;position:fixed;inset:0;z-index:1;flex-direction:column;justify-content:center;gap:4px;padding:var(--hh) 24px 24px;background:radial-gradient(90% 60% at 80% 0,#1B2557,rgba(27,37,87,0) 70%),#060813;overflow-y:auto}
+ header.open nav{display:flex}
+ nav a{grid-auto-flow:column;align-items:baseline;gap:14px;min-height:54px;padding:0 12px;font-size:33px}
+ nav a small{font-size:15px}
+ nav a::after{align-self:center}
+}
+@media(max-width:1000px){
+ .shead,.axis,.pi,.cv,.box,.newsg,.two,.g-row{grid-template-columns:minmax(0,1fr)}
+ .ax-fig{padding-right:16px}
+ .axis.vfirst #ax-f,.axis.vfirst .ax-fig:not([hidden]){display:contents}
+ .axis.vfirst .mf.mv{order:-1;margin:0 16px 0 0}
+ .axis.vfirst .thumbs{margin:0 12px 0 -4px}
+ .axis.vfirst .hint{margin:-18px 0 0}
+ .am-d{display:none}
+ .am-k{font-size:16px}
+ .rel ol{columns:1}
+ .g-track,.g-axis{display:none}
+ .nview,.wide{display:none}
+ .nrow{cursor:default}
+ .nrow i{display:none}
+ .nth{display:block;width:190px;margin:0 0 16px 34px;padding:0;border:0;background:none;cursor:zoom-in}
+ .nth img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2)}
+ .pi-photo{max-width:230px}
+ footer .r{margin-left:0}
+ .lb{grid-template-columns:50px minmax(0,1fr) 50px}
+}
+/* 전면 영상은 가로로 넓은 화면(가로세로비 8:5 이상)에서만 쓴다. 그 밖의 화면에서는 영상 전체를 위에 두고 글을 아래에 쌓는다. */
+@media not all and (min-aspect-ratio:8/5),(max-width:999px){
+ .hero{justify-content:flex-start;min-height:0;padding:var(--hh) var(--pad) 34px}
+ .hero-img{position:relative;inset:auto;z-index:0;flex:none;width:min(100vw,99.500vh);max-width:none;margin:0 0 26px;aspect-ratio:2200/1238;box-shadow:0 0 0 1px rgba(205,212,238,.22),var(--shadow)}
+ .hero-img img{object-position:50% 50%}
+ .hero::after{display:none}
+ .kicker::before,.kicker::after{display:none}
+ .hero-cap{position:static;order:5;width:auto;max-width:44em;margin-top:26px;text-align:center}
+ .hero-news{position:static;order:4;margin-top:26px;clip-path:var(--notch);padding:12px 24px;text-align:center}
+ .down{order:6}
+}
+@media(max-height:760px) and (min-aspect-ratio:8/5) and (min-width:1000px){
+ .lede{display:none}
+ .hero-news{bottom:84px}
+}
+@media(max-width:720px){
+ .amenu{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:0}
+ .am{border-bottom:1px solid var(--line2)}
+ .am:nth-child(odd){border-left:0}
+ .am-w{font-size:clamp(24px,7vw,40px)}
+}
+@media(max-width:560px){
+ .creed{grid-template-columns:minmax(0,1fr)}
+ .thumbs.vrow button{width:204px}
+ .am i{width:8px;height:8px;bottom:-5px}
+ body{font-size:16px}
+ .wm{font-size:20px}
+ .brand img{height:34px}
+ .acts .lnk{display:none}
+ .btns{flex-direction:column;align-self:stretch}
+ .list li,.yr{grid-template-columns:minmax(0,1fr)}
+ .nrow{grid-template-columns:14px minmax(0,1fr)}
+ .nrow time{grid-column:2}
+ .nrow b,.nrow small{grid-column:2}
+ .seal{right:-30px;width:96px;height:96px}
+ .reel{align-items:flex-start;gap:16px}
+ .slide img{height:auto;width:min(78vw,420px)}
+ .tbl dt{padding-right:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="seal-c" d="M60 11a49 49 0 1 1-.01 0"/></defs></svg>
+<div class="sky" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <svg viewBox="0 0 760 760"><g transform="translate(380 380) rotate(-32)" fill="none" stroke="#C9D0EE"><ellipse rx="360" ry="190" stroke-opacity=".1"/><ellipse rx="270" ry="134" stroke-opacity=".13"/><ellipse rx="180" ry="80" stroke-opacity=".16"/><ellipse rx="92" ry="36" stroke-opacity=".2" stroke-dasharray="2 7"/><path d="M-380 0H380M0-200V200" stroke-opacity=".07"/></g></svg>
+</div>
+<div class="paper" aria-hidden="true">
+  <svg class="rg1" viewBox="0 0 640 640" fill="none" stroke="currentColor"><circle cx="320" cy="320" r="310" stroke-dasharray="1 9"/><circle cx="320" cy="320" r="262"/><circle cx="320" cy="320" r="254" stroke-width="5" stroke-dasharray="1 13"/><circle cx="320" cy="320" r="176"/><circle cx="320" cy="320" r="92" stroke-dasharray="3 6"/><path d="M0 320h640M320 0v640M101 101l438 438M539 101L101 539" stroke-width=".6"/></svg>
+  <svg class="rg2" viewBox="0 0 520 520" fill="none" stroke="currentColor"><g transform="translate(260 260) rotate(-32)"><ellipse rx="250" ry="132"/><ellipse rx="186" ry="92"/><ellipse rx="120" ry="52"/><ellipse rx="58" ry="22" stroke-dasharray="2 6"/></g></svg>
+</div>
+
+<header id="hdr">
+  <a class="brand" href="#home"><img src="assets/symbol_light.png" width="480" height="428" alt=""><span class="wm"><b>TRACE</b> LAB</span></a>
+  <nav id="nav" aria-label="주 메뉴">
+    <a href="#home">Home <small>홈</small></a><a href="#research">Research <small>연구</small></a><a href="#people">People <small>구성원</small></a><a href="#publications">Publications <small>논문</small></a><a href="#lectures">Lectures <small>강의</small></a><a href="#news">News <small>소식</small></a><a href="#gallery">Gallery <small>갤러리</small></a><a href="#contact">Contact <small>연락처</small></a>
+  </nav>
+  <div class="acts">
+    <a class="disc sm lnk" href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener" aria-label="Google Scholar 프로필" title="Google Scholar 프로필"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-4.500"/></svg></a>
+    <a class="disc sm lnk" href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener" aria-label="ORCID 프로필" title="ORCID 프로필"><b aria-hidden="true">iD</b></a>
+    <a class="disc sm lnk" href="#contact" aria-label="연락처와 문의 방법" title="연락처와 문의 방법"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg></a>
+    <button type="button" class="disc sm menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="v-home">
+  <div class="hero">
+    <picture class="hero-img"><img src="assets/r/hero_trn.webp" srcset="assets/r/hero_trn_1200.webp 1200w, assets/r/hero_trn.webp 2200w" sizes="100vw" width="2200" height="1238" alt="산악 지형 위를 비행하는 무인기가 아래 지형을 관측하고, 그 관측이 색으로 표현된 수치표고모델과 정합되는 지형 참조 항법의 개념도" fetchpriority="high"></picture>
+    <p class="kicker">국립창원대학교 우주항공공학부 항공우주 추정 제어 시스템 연구실</p>
+    <h1 class="prop"><span>불확실한 관측으로부터 상태를 추정하고,</span> <span>그 추정으로 비행체를 움직인다.</span></h1>
+    <p class="lede">TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성하며, 베이지안 추정 이론을 공통 기반으로 한다.</p>
+    <div class="btns"><a class="btn pri" href="#research"><i aria-hidden="true"></i>연구 분야 보기</a><a class="btn line" href="#contact">구성원 모집 안내</a></div>
+    <a class="hero-news" href="#news" id="hero-news"></a>
+    <p class="hero-cap"><b>지형 참조 항법의 개념도.</b> 카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합하여 위성항법 없이 위치를 얻는다.</p>
+    <a class="down" href="#research" aria-label="다음 장면: 연구 분야"><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 3l20 15L42 3"/><path d="M13 3l9 6.800L31 3"/></svg></a>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="v-research" class="scene"><div class="wrap">
+  <div class="rhead"><h2>연구 분야</h2><p>TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성한다.</p></div>
+  <div class="amenu" id="amenu" role="group" aria-label="연구 축 선택"></div>
+  <div class="axis">
+    <div id="ax-t"></div>
+    <div id="ax-f"></div>
+  </div>
+  <div id="ax-m"></div>
+  <div class="creed">
+    <svg viewBox="0 0 104 80" fill="none" stroke="currentColor" aria-hidden="true"><g transform="translate(52 40) rotate(-32)"><ellipse rx="48" ry="25"/><ellipse rx="33" ry="16"/><ellipse rx="18" ry="7.500"/><circle r="2" fill="currentColor" stroke="none"/></g></svg>
+    <p>연구실의 작업은 영상과 관성 센서의 관측이 남긴 흔적으로부터 표적과 자기 위치의 궤적을 재구성하고, 그 결과를 비행체의 유도·제어에 환류하는 것으로 요약된다. 네 연구 축은 관측에서 제어 입력에 이르는 하나의 신호 흐름을 이룬다.</p>
+  </div>
+  <div class="block">
+    <div class="bhead"><h3>수행 연구 과제</h3><p>막대는 과제 기간을 나타낸다. 진행 여부는 과제 기간과 오늘 날짜의 비교에 따른다.</p></div>
+    <div id="gantt"></div>
+  </div>
+</div></section>
+
+<!-- PEOPLE -->
+<section id="v-people" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">People</span><h2 class="title">구성원</h2><i class="fl"></i></div><p>지도교수는 2026년 11월 국립창원대학교에 부임하였다. 연구실은 대학원생과 학부 연구생을 모집하고 있다.</p></div>
+  <div class="pi">
+    <div class="pi-photo stack">
+      <div class="plate"><img src="assets/pi.jpg" width="709" height="992" alt="이인호 교수"></div>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59" fill="#EEF0F4" stroke="currentColor"/><circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-dasharray="1 4"/><text fill="currentColor" font-family="Barlow,sans-serif" font-weight="600" font-size="7.400"><textPath href="#seal-c" textLength="300" lengthAdjust="spacing">TRACE LAB · AEROSPACE ESTIMATION AND CONTROL SYSTEMS LABORATORY ·</textPath></text><image href="assets/symbol.png" x="33" y="35" width="54" height="48"/></svg>
+    </div>
+    <div>
+      <p class="eye">지도교수</p>
+      <h3>이인호<span>조교수</span></h3>
+      <ul class="chips" aria-label="전문 분야"><li>베이지안 필터링</li><li>다중표적추적</li><li>딥러닝 기반 객체 탐지 및 식별</li><li>영상처리</li><li>센서 신호처리</li><li>정보융합</li></ul>
+      <dl class="tbl">
+        <dt>소속</dt><dd>국립창원대학교 우주항공공학부</dd>
+        <dt>연구실</dt><dd>사천우주항공캠퍼스 206호 (경상남도 사천시 사남면 방지로 70)</dd>
+        <dt>주 전공</dt><dd>항공우주공학, 동역학 및 제어</dd>
+        <dt>세부 전공</dt><dd>비행·항법제어, 머신러닝, 신호처리, 비전 AI</dd>
+        <dt>담당 과목</dt><dd>자동제어, 비행역학</dd>
+        <dt>전자우편</dt><dd class="num">skylih@cwnu.ac.kr</dd>
+        <dt>전화</dt><dd class="num">055-852-3543</dd>
+        <dt>프로필</dt><dd><a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID 0000-0002-6186-4879</a></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="cv">
+    <div>
+      <h3>학력</h3>
+      <ul class="tl">
+        <li><time>2025.02</time>서울대학교 대학원<small>항공우주공학 박사</small></li>
+        <li><time>2015.02</time>한국항공대학교 대학원<small>항공우주 및 기계공학 석사</small></li>
+        <li><time>2010.02</time>한국항공대학교 공과대학<small>항공우주 및 기계공학 학사</small></li>
+      </ul>
+      <h3 style="margin-top:24px">수상</h3>
+      <ul class="tl">
+        <li><time>2024.10.31</time>Outstanding Paper, ICCAS 2024<small>“Integrating Detection and Tracking of Infrared Aerial Targets with Random Finite Sets”</small></li>
+      </ul>
+    </div>
+    <div>
+      <h3>경력</h3>
+      <ul class="tl">
+        <li class="now"><time>2026.11–현재</time>국립창원대학교<small>조교수</small></li>
+        <li><time>2025.07–2026.10</time>한국생산기술연구원<small>선임연구원</small></li>
+        <li><time>2025.03–2025.07</time>한국과학기술연구원<small>박사후연구원</small></li>
+        <li><time>2024.09–2025.02</time>충남대학교<small>강사 (비행역학)</small></li>
+        <li><time>2015–2021</time>한화에어로스페이스<small>선임연구원</small></li>
+        <li><time>2010–2013</time>공군 장교<small>방공포병 유도탄 사격통제장교</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <svg viewBox="0 0 640 640" aria-hidden="true"><g transform="translate(320 320) rotate(-32)" fill="none" stroke="#F3E8C8" stroke-opacity=".14" stroke-width="1.500"><ellipse rx="300" ry="160"/><ellipse rx="225" ry="112"/><ellipse rx="150" ry="66"/></g></svg>
+    <h3>대학원생·학부 연구생</h3>
+    <div><p>명단은 구성원의 합류 시점에 맞추어 기재한다. 본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집하고 있다.</p><a class="btn pri" href="#contact"><i aria-hidden="true"></i>문의 방법 보기</a></div>
+  </div>
+</div></section>
+
+<!-- PUBLICATIONS -->
+<section id="v-publications" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Publications</span><h2 class="title">논문·특허</h2><i class="fl"></i></div><p>논문과 특허는 연도별로 묶어 일자의 역순으로 싣는다. 전체 목록과 인용 정보는 <a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> 및 <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID</a> 프로필에서 확인할 수 있다.</p></div>
+  <div class="tools">
+    <div class="filter" id="filter" role="group" aria-label="실적 구분"></div>
+    <div class="years" id="years" role="group" aria-label="연도 이동"></div>
+  </div>
+  <div id="pubs"></div>
+  <p class="note">논문의 서지 정보는 Crossref 등록 기록에, 특허의 출원 정보는 지도교수 프로필에 따른다.</p>
+</div></section>
+
+<!-- LECTURES -->
+<section id="v-lectures" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Lectures</span><h2 class="title">강의</h2><i class="fl"></i></div><p>지도교수가 담당하는 교과목과 과목별 정보, 강의 자료를 싣는다.</p></div>
+  <div class="crs-g" id="courses"></div>
+  <div class="past">
+    <h3>이전 강의 경력</h3>
+    <ul class="tl"><li><time>2024.09–2025.02</time>충남대학교<small>비행역학 (강사)</small></li></ul>
+  </div>
+  <p class="note">담당 교과목은 국립창원대학교 우주항공공학부 교수진 안내에 따른다.</p>
+</div></section>
+
+<!-- NEWS -->
+<section id="v-news" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">News</span><h2 class="title">소식</h2><i class="fl"></i></div><p>논문 게재, 특허 출원, 수상, 구성원 변동 사항을 기록한다. <span class="wide">항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</span></p></div>
+  <div class="newsg">
+    <ul class="nrows" id="news-all"></ul>
+    <div class="nview stack" id="news-view" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- GALLERY -->
+<section id="v-gallery" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Gallery</span><h2 class="title">갤러리</h2><i class="fl"></i></div><p>연구 활동과 연구실 행사의 사진을 싣는다. 사진은 선택하면 확대된다.</p></div>
+  <div id="albums"></div>
+  <p class="note">연구실 MT와 행사의 사진은 개최 후 이 면에 추가한다.</p>
+</div></section>
+
+<!-- CONTACT -->
+<section id="v-contact" class="scene"><div class="wrap">
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Contact</span><h2 class="title">연락처</h2><i class="fl"></i></div><p>연구 협력, 대학원 진학, 학부 연구 참여에 관한 문의는 전자우편으로 접수한다.</p></div>
+  <div class="two">
+    <div>
+      <dl class="tbl">
+        <dt>연구실</dt><dd>TRACE Lab (항공우주 추정 제어 시스템 연구실)</dd>
+        <dt>소속</dt><dd>국립창원대학교 우주항공공학부</dd>
+        <dt>지도교수</dt><dd>이인호 조교수</dd>
+        <dt>위치</dt><dd>국립창원대학교 사천우주항공캠퍼스 206호</dd>
+        <dt>주소</dt><dd>경상남도 사천시 사남면 방지로 70</dd>
+        <dt>전자우편</dt><dd class="num"><a href="mailto:skylih@cwnu.ac.kr">skylih@cwnu.ac.kr</a></dd>
+        <dt>전화</dt><dd class="num">055-852-3543</dd>
+      </dl>
+      <div class="maps"><a class="btn pri sm" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">네이버 지도에서 보기</a><a class="btn pri sm" href="https://map.kakao.com/link/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+      <p class="note">호실과 전화번호는 국립창원대학교 우주항공공학부 교수진 안내에 따른다. 주소는 사천우주항공캠퍼스가 자리한 사천 산업단지 복합문화센터의 도로명 주소이다.</p>
+    </div>
+    <div>
+      <img class="lockup" src="assets/logo_lockup_t.png" width="735" height="826" alt="TRACE LAB, Aerospace Estimation and Control Systems Laboratory 로고" loading="lazy">
+      <div class="side frame">
+        <h3>진학 문의 시 첨부 자료</h3>
+        <ul>
+          <li>이력서 (연구 및 프로젝트 경험 포함)</li>
+          <li>학부 및 대학원 성적증명서</li>
+          <li>관심 연구 축과 지원 동기를 기술한 1쪽 분량의 문서</li>
+        </ul>
+        <p>본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집한다. 선형대수, 확률론, 제어공학의 기초 지식과 C++ 또는 Python 구현 경험이 요구된다.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img class="f-l" src="assets/symbol_light.png" width="480" height="428" alt=""><img class="f-d" src="assets/symbol.png" width="480" height="428" alt="">
+  <div><span class="wm"><b>TRACE</b> LAB</span>Aerospace Estimation and Control Systems Laboratory<br>국립창원대학교 우주항공공학부, 경상남도 사천시 사남면 방지로 70</div>
+  <div class="r">Tracking, Referenced navigation, Aerospace Control and Estimation</div>
+</div></footer>
+
+<div class="curtain" id="curtain" aria-hidden="true"><b></b><small></small><i></i></div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="도판과 영상 보기">
+  <div class="lb-bar"><span class="num fg2" id="lb-count"></span><button type="button" class="chip" id="lb-x">닫기</button></div>
+  <button type="button" class="disc" id="lb-p" aria-label="이전 도판"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12l-8-6z" fill="currentColor" stroke="none"/></svg></button>
+  <figure><img id="lb-img" alt=""><video id="lb-vid" controls playsinline loop muted preload="metadata" hidden></video><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="disc" id="lb-n" aria-label="다음 도판"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l8-6z" fill="currentColor" stroke="none"/></svg></button>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R='assets/r/';
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TRI_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12l-8-6z" fill="currentColor" stroke="none"/></svg>';
+const TRI_R='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l8-6z" fill="currentColor" stroke="none"/></svg>';
+const CHEV='<svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 3l20 15L42 3"/><path d="M13 3l9 6.8L31 3"/></svg>';
+const RET='<svg class="ret" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
+const SEAL='<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59" fill="none" stroke="currentColor"/><circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-dasharray="1 4"/><text fill="currentColor" font-family="Barlow,sans-serif" font-weight="600" font-size="7.4"><textPath href="#seal-c" textLength="300" lengthAdjust="spacing">TRACE LAB · AEROSPACE ESTIMATION AND CONTROL SYSTEMS LABORATORY ·</textPath></text><image href="assets/symbol.png" x="33" y="35" width="54" height="48"/></svg>';
+
+/* figure registry: t 제목, d 설명 */
+const F={
+ ir_grid:{src:'ir_grid.jpg',w:463,h:463,fit:'cover',t:'적외선 소형 표적 영상',d:'표적은 수 화소 크기이며 구름, 건물, 수목 등의 클러터 속에 놓인다.'},
+ ir_pipeline:{src:'ir_pipeline.webp',w:1500,h:978,t:'소형 표적 검출 절차',d:'증강 강도와 밀도 기반 군집화(DBSCAN)로 전처리, 영역 인식, 표적 선별을 수행한다.'},
+ ir_surface:{src:'ir_surface.webp',w:1500,h:902,t:'표적 주변의 강도 분포',d:'강도를 3차원 곡면과 2차원 지도로 나타낸 것이며 점선 원은 표적 위치이다.'},
+ ir_cluster:{src:'ir_cluster.webp',w:1300,h:1083,t:'강도 분포와 군집화 결과',d:'(a)는 단일 첨두가 나타나는 단순 배경, (b)는 다수의 군집이 형성되는 구름 배경이다.'},
+ ir_objects:{src:'ir_objects.jpg',w:526,h:313,fit:'cover',t:'객체 후보의 분류',d:'군집화로 분류된 객체 후보를 경계 상자로 표시한다.'},
+ net_hybrid:{src:'net_hybrid.webp',w:1600,h:687,t:'하이브리드 신경망의 구조',d:'계층적 다중 패치 특징 부호기, 복호기, 심층 감독으로 구성된다.'},
+ net_multipatch:{src:'net_multipatch.webp',w:1600,h:620,t:'계층적 다중 패치 분할',d:'(a)는 4배에서 32배에 이르는 패치 분할, (b)는 특징 텐서의 재구성이다.'},
+ gan_arch:{src:'gan_arch.webp',w:1500,h:706,t:'적외선 영상 생성 신경망',d:'가시광 영상으로부터 적외선 영상을 생성하는 생성기와 판별기의 구조이다.'},
+ sar_geometry:{src:'sar_geometry.webp',w:1500,h:809,t:'SAR와 광학 카메라의 영상 획득 기하',d:'두 센서의 관측 기하를 나란히 비교한다.'},
+ sar_pairs:{src:'sar_pairs.jpg',w:1205,h:717,t:'SAR 영상과 가상 광학 영상의 쌍',d:'BTR70, 2S1, M35의 세 표적을 나타낸다.'},
+ sar_pipeline:{src:'sar_pipeline.webp',w:1472,h:851,t:'SAR 자동표적인식 절차',d:'SAR 영상을 가상 광학 영상으로 변환한 뒤 식별한다.'},
+ sar_detect:{src:'sar_detect.jpg',w:1100,h:1221,fit:'cover',t:'SAR 표적 검출 및 식별 결과',d:'장면 안에서 검출된 표적의 위치와 식별 결과를 표시한다.'},
+ trk_frames:{src:'trk_frames.jpg',w:1600,h:363,t:'적외선 영상 열에서의 다중표적 추적',d:'k = 100에서 400까지 근접한 두 표적을 추적한 결과이다.'},
+ trk_labels:{src:'trk_labels.webp',w:1500,h:906,t:'트랙 레이블 연관',d:'각 열은 한 시점의 관측 집합이며 같은 색의 표식은 동일 트랙에 속한다.'},
+ trk_smooth:{src:'trk_smooth.webp',w:830,h:635,t:'순방향 트랙과 평활 트랙의 비교',d:'순방향 추정 결과와 역방향 평활 결과를 함께 나타낸다.'},
+ nav_trn:{src:'nav_trn.jpg',w:1600,h:900,fit:'cover',t:'지형 참조 항법의 개념도',d:'카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합한다.'},
+ nav_coast:{src:'nav_coast.jpg',w:1600,h:893,fit:'cover',t:'영상 기반 절대항법의 개념도',d:'위성 지도 및 해안선 정합과 관성항법의 결합을 나타낸다.'},
+ flight_path:{src:'flight_path.webp',w:1600,h:910,t:'비행시험의 3차원 비행 궤적',d:'활주로를 기준으로 한 북, 동, 고도 좌표에서 기체의 경로를 나타낸다.'},
+ flight_uav:{src:'flight_uav.jpg',w:1172,h:781,fit:'cover',t:'비행 중인 고정익 무인기',d:'비행시험 중인 기체이다.'},
+ flight_runway:{src:'flight_card.jpg',w:1242,h:828,fit:'cover',t:'탑재 카메라의 활주로 영상',d:'비행시험 중 탑재 카메라가 촬영한 활주로와 주변 지형이다.'},
+ ir_dbscan:{src:'ir_dbscan.webp',w:721,h:707,t:'밀도 기반 군집화의 원리',d:'반경 ε 안의 이웃 점 수에 따라 점들을 군집 C1, C2, C3와 잡음점으로 구분한다.'},
+ ir_blocks:{src:'ir_blocks.webp',w:1600,h:850,t:'표적 블록과 배경 블록의 구성',d:'중앙의 표적 블록 T1–T16과 이를 둘러싼 여덟 배경 블록으로 영상을 나눈다. (a)와 (b)는 서로 다른 배경의 예이다.'},
+ ir_intensity:{src:'ir_intensity.webp',w:537,h:310,t:'강도 지도의 예',d:'같은 장면에 대한 두 가지 지도이며 표적은 중앙의 점으로 나타난다.'},
+ ir_regions:{src:'ir_regions.webp',w:796,h:532,fit:'cover',t:'여섯 장면의 군집화 결과',d:'군집으로 분류된 화소를 색으로 구분하여 원 영상 위에 표시한다.'},
+ ir_clusters:{src:'ir_clusters.webp',w:644,h:436,t:'군집화에 의한 화소 분류',d:'잡음과 여섯 군집으로 분류된 화소를 색으로 표시한다.'},
+ ir_candidates:{src:'ir_candidates.webp',w:578,h:421,fit:'cover',t:'후보 영역의 설정',d:'군집마다 경계 상자를 두어 열세 개의 후보 영역을 얻는다. 좌상단은 표적 주변의 확대 영상이다.'},
+ ir_select:{src:'ir_select.webp',w:971,h:360,t:'표적 선별',d:'(a)의 세 후보 가운데 (b)의 최종 표적 하나가 남는다.'},
+ cmp_a:{src:'cmp_a.webp',w:1800,h:1530,t:'검출 기법별 결과 비교 (데이터 1–3)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
+ cmp_b:{src:'cmp_b.webp',w:1600,h:1074,t:'검출 기법별 결과 비교 (데이터 4–5)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
+ cmp_c:{src:'cmp_c.webp',w:1600,h:1235,t:'검출 기법별 결과 비교 (데이터 6)',d:'세 부분 데이터에서 기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
+ ir_roc:{src:'ir_roc.webp',w:1351,h:816,t:'수신자 조작 특성 곡선',d:'여섯 데이터에서 오경보율에 대한 검출 확률을 기법별로 비교한다.'},
+ sar_train:{src:'sar_train.webp',w:1600,h:707,t:'SAR 영상 변환 신경망의 학습 과정',d:'SAR 영상과 가상 광학 영상의 표본, 학습 중의 손실 곡선, 학습 단계별 원본과 생성 결과를 나타낸다.'},
+ nav_kaze:{src:'nav_kaze.webp',w:1565,h:973,t:'KAZE 특징점 정합과 강인 추정',d:'비율 검정을 통과한 66개의 대응점에서 RANSAC으로 17개의 인라이어를 얻고, RANSAC, MLESAC, MAGSAC++로 추정한 항공 영상의 영역을 위성 영상 위에 투영한다.'},
+ nav_match:{src:'nav_match.webp',w:609,h:428,fit:'cover',t:'항공 영상과 위성 영상의 특징점 정합',d:'좌측 항공 영상의 특징점과 우측 위성 영상의 대응점을 선으로 잇는다.'},
+ nav_ransac:{src:'nav_ransac.webp',w:1256,h:501,t:'RANSAC 적용 후의 대응점',d:'두 시점에서 촬영한 영상 사이에 51쌍(17.3%)의 인라이어가 남는다.'},
+ nav_roi:{src:'nav_roi.webp',w:1232,h:470,t:'호모그래피에 의한 관심 영역의 투영',d:'첫째 영상의 관심 영역(좌)을 추정된 호모그래피로 둘째 영상에 투영한다(우).'},
+ nav_ins:{src:'nav_ins.webp',w:310,h:228,t:'관성항법과 GPS 보정 항법의 궤적 비교',d:'순수 관성항법(INS) 해, GPS로 보정한 확장 칼만 필터(EKF) 해, GPS 측정을 3차원 궤적으로 나타낸다.'},
+ uav_parts:{src:'uav_parts.jpg',w:451,h:452,fit:'cover',t:'쿼드콥터 기체의 구성 부품',d:'프레임 판과 암, 모터, 프로펠러, 착륙 장치 등 조립 전의 부품이다.'},
+ uav_frame:{src:'uav_frame.jpg',w:408,h:347,fit:'cover',t:'조립 중인 쿼드콥터 기체',d:'X자형 프레임에 모터 네 기와 전원 배선을 장착한 상태이다.'},
+ uav_built:{src:'uav_built.jpg',w:447,h:447,fit:'cover',t:'조립된 쿼드콥터 기체',d:'배터리와 탑재 장비를 장착한 상태이다.'},
+ uav_computer:{src:'uav_computer.jpg',w:595,h:519,fit:'cover',t:'탑재 컴퓨터와 전원 모듈',d:'기체 상판에 방열 팬이 달린 탑재 컴퓨터를, 그 아래에 전원 모듈을 장착하였다.'}
+};
+const U=f=>(f.dir??R)+f.src;
+const cap=f=>`<b>${f.t}.</b> ${f.d||''}`;
+
+const AXES=[
+ {k:'det',no:'01',short:'Detection',card:'ir3.jpg',cw:687,ch:515,alt:'무인기의 적외선 영상',ko:'영상 기반 표적 탐지·인식',en:'Vision-based detection',sum:'전자광학·적외선 영상에서 공중 및 지상 표적을 검출하고 식별한다.',
+  body:'탑재 영상 센서의 관측은 추정 계통의 입력이 된다. 본 축은 소형·원거리 표적의 검출, 검출 결과의 불확실성 정량화, 탑재 컴퓨터에서의 실시간 추론을 다룬다.',
+  items:['적외선 소형 표적 검출: 밀도 기반 군집화, 경량 U-Net, 하이브리드 신경망','적외선 영상 초해상화와 SAR 영상 변환 기반 자동표적인식','검출 신뢰도와 측정 잡음 모델의 연계 및 탑재 실시간 추론'],tags:['IR small target','super-resolution','SAR ATR'],
+  main:null,strip:['ir_grid','ir_pipeline','ir_surface','ir_cluster','ir_objects','net_hybrid','net_multipatch','gan_arch'],subs:[['군집화 기반 검출의 단계',['ir_dbscan','ir_blocks','ir_intensity','ir_regions','ir_clusters','ir_candidates','ir_select']],['검출 성능 비교',['cmp_a','cmp_b','cmp_c','ir_roc']],['SAR 자동표적인식',['sar_geometry','sar_pairs','sar_pipeline','sar_detect','sar_train']]]},
+ {k:'est',no:'02',short:'Estimation',card:'trk_card.jpg',cw:464,ch:309,alt:'두 표적에 추적 표식이 놓인 적외선 영상',ko:'베이지안 상태추정·다중표적추적',en:'Bayesian estimation & tracking',sum:'잡음과 오경보가 섞인 관측으로부터 표적의 상태와 개수를 추정한다.',
+  body:'본 축은 연구실의 이론적 근간이다. 관측이 누적됨에 따라 사후분포의 공분산이 수렴하는 필터의 거동을 해석하고, 부분 윤곽 관측으로부터 표적의 타원형 형상을 추정하는 확장표적추적으로 확장한다.',
+  items:['상호작용 다중모델(IMM) 필터의 적응형 전이확률행렬','다중표적 평활과 트랙렛 연관','확장표적추적: 부분 윤곽 관측으로부터의 타원 형상 추정'],tags:['IMM','MTT','extended object tracking'],
+  main:'trk_frames',strip:['trk_labels','trk_smooth']},
+ {k:'nav',no:'03',short:'Navigation',card:'nav_coast.jpg',cw:1600,ch:893,alt:'해안선 위를 비행하는 무인기와 위성 지도 정합을 나타낸 개념도',ko:'INS·지도 참조 절대항법',en:'Map-referenced navigation',sum:'위성항법이 제한되는 환경에서 기준 지도와의 대조로 절대 위치를 얻는다.',
+  body:'관성항법의 누적 오차는 외부 기준에 의해 보정되어야 한다. 본 축은 지형 고도, 위성 영상, 해안선 등 기준 지도와 탑재 센서 관측을 정합하여 절대 위치를 산출하고 이를 관성항법과 결합한다.',
+  items:['영상 정합 기반 절대위치 추정과 통합 항법해 생성','지형·영상 참조 항법과 신뢰도 적응 필터','위성항법 음영 환경에서의 무결성 평가'],tags:['INS','TRN','GNSS-denied'],
+  main:'nav_kaze',strip:['nav_match','nav_ransac','nav_roi','nav_ins','nav_trn','nav_coast']},
+ {k:'ctl',no:'04',short:'Control',card:'flight_card.jpg',cw:1242,ch:828,alt:'탑재 카메라에서 내려다본 활주로',ko:'비행체 플랫폼·비행제어',en:'Flight control & platforms',sum:'추정 결과를 유도·제어 루프에 환류하여 자율 비행을 실현한다.',
+  body:'본 축은 연구실의 현재 확장 방향이다. 추정 불확실성을 고려한 유도·제어 법칙을 설계하고, 무인 비행체 플랫폼에 탑재하여 비행시험으로 검증한다.',
+  items:['고정익·회전익 무인기의 비행제어 법칙 설계','추정 불확실성을 고려한 유도 및 경로 계획','드론 추진 계통의 성능 예측, HILS 및 비행시험 기반 검증'],tags:['GNC','UAV','flight test'],
+  main:'flight_path',strip:['flight_uav','flight_runway'],subs:[['쿼드콥터 플랫폼 제작',['uav_parts','uav_frame','uav_built','uav_computer']]]}
+];
+/* 2026-12-15 추가 자료: 그림 4건과 영상 16건.
+   영상 항목은 v(mp4 파일)와 dur(길이)를 가지며 src는 표지 그림이다. 파일은 assets/v/에 두고 소리는 넣지 않는다.
+   영상을 더하려면 mp4와 표지 jpg를 assets/v/에 넣고 아래에 항목을 추가한 뒤, 해당 축의 strip이나 subs에 열쇠를 넣는다. */
+const V='assets/v/';
+Object.assign(F,{
+ det_pipe:{src:'det_pipe.webp',w:1896,h:959,t:'다수 표적 검출의 처리 단계',d:'회색조 영상에서 평균과 표준편차, 가우시안 라플라시안(LoG) 핵으로 윤곽을 검출하고, 밀도 기반 군집화로 표적마다 레이블을 부여한다.'},
+ trk_concept:{src:'trk_concept.webp',w:836,h:949,t:'다중표적추적의 개념도',d:'관측 공간의 검출과 잡음으로부터 상태 공간의 트랙을 추정한다. 색은 트랙 식별자를 나타낸다.'},
+ trk_plot:{src:'trk_plot.webp',w:858,h:428,t:'두 표적의 화소 좌표 추정 결과',d:'시간 단계에 따른 세로 및 가로 화소 좌표이다. 검은 선은 실제 값, 붉은 선과 푸른 선은 두 표적의 추정값, 회색 표식은 관측이다.'},
+ vtt_concept:{src:'vtt_concept.webp',w:686,h:500,t:'영상 기반 지상 표적 추적 유도 제어의 개념도',d:'지상 운용자가 무인기에서 전송된 카메라 영상에서 표적을 식별하고 그 화소 위치를 지정한다.'},
+ v_ir_flir:{dir:V,src:'ir_flir.jpg',v:'ir_flir.mp4',dur:'0:10',w:812,h:608,t:'적외선 카메라로 촬영한 공중 표적',d:'구름과 지상 구조물이 있는 배경에서 표적이 밝은 영역으로 나타난다.'},
+ v_det_form:{dir:V,src:'det_form.jpg',v:'det_form.mp4',dur:'0:30',w:960,h:976,t:'편대 비행 항공기의 군집화 검출',d:'위는 회색조 영상에서 군집으로 분류된 화소, 아래는 원 영상에 표시한 경계 상자이다.'},
+ v_det_airshow:{dir:V,src:'det_airshow.jpg',v:'det_airshow.mp4',dur:'0:25',w:878,h:1000,t:'대규모 편대의 군집화 검출',d:'구름 배경에서 편대를 이룬 항공기를 군집별로 구분한다.'},
+ v_det_balloon:{dir:V,src:'det_balloon.jpg',v:'det_balloon.mp4',dur:'0:27',w:878,h:1000,t:'풍선 무리의 군집화 검출',d:'서로 다른 방향으로 움직이는 다수의 풍선을 군집별로 구분한다.'},
+ v_det_flock:{dir:V,src:'det_flock.jpg',v:'det_flock.mp4',dur:'0:10',w:878,h:1000,t:'밀집한 소형 표적의 군집화 검출',d:'하늘 배경에 밀집한 다수의 소형 표적을 군집별로 구분한다.'},
+ v_trk_ir2:{dir:V,src:'trk_ir2.jpg',v:'trk_ir2.mp4',dur:'1:00',w:560,h:420,t:'적외선 영상 열에서의 두 표적 추적',d:'근접하여 교차하는 두 표적에 대하여 실선 원은 추정 위치, 노란 점선 원은 실제 위치를 나타낸다.'},
+ v_trk_ir1:{dir:V,src:'trk_ir1.jpg',v:'trk_ir1.mp4',dur:'0:05',w:560,h:420,t:'지상 배경 적외선 영상에서의 표적 추적',d:'붉은 원은 추정 위치, 푸른 원은 실제 위치이다.'},
+ v_trk_heli:{dir:V,src:'trk_heli.jpg',v:'trk_heli.mp4',dur:'0:30',w:900,h:720,t:'적외선 영상에서의 헬리콥터 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.'},
+ v_trk_plane:{dir:V,src:'trk_plane.jpg',v:'trk_plane.mp4',dur:'0:03',w:960,h:720,t:'적외선 영상에서의 원거리 비행체 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.'},
+ v_trk_drone:{dir:V,src:'trk_drone.jpg',v:'trk_drone.mp4',dur:'0:18',w:716,h:720,t:'적외선 영상에서의 쿼드콥터 추적',d:'붉은 표식은 추정된 표적의 위치를 나타낸다.'},
+ v_trk_form:{dir:V,src:'trk_form.jpg',v:'trk_form.mp4',dur:'0:30',w:960,h:544,t:'편대 비행 항공기의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
+ v_trk_airshow:{dir:V,src:'trk_airshow.jpg',v:'trk_airshow.mp4',dur:'0:25',w:960,h:544,t:'대규모 편대의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
+ v_trk_balloon:{dir:V,src:'trk_balloon.jpg',v:'trk_balloon.mp4',dur:'0:27',w:960,h:544,t:'풍선 무리의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
+ v_vtt_flight:{dir:V,src:'vtt_flight.jpg',v:'vtt_flight.mp4',dur:'3:10',w:854,h:444,t:'지상 표적 추적 유도 제어의 비행시험',d:'지상국 화면의 녹화이다. 좌측은 탑재 카메라 영상, 우측은 지도 위에 표시한 무인기의 비행 궤적이다.'},
+ v_vtt_sim2d:{dir:V,src:'vtt_sim2d.jpg',v:'vtt_sim2d.mp4',dur:'2:38',w:848,h:300,t:'지상 표적 추적 유도 제어의 모의실험',d:'좌측은 북동 평면에서의 무인기 궤적, 우측은 탑재 카메라 영상에 투영된 지면 격자와 표적이다.'},
+ v_vtt_sim3d:{dir:V,src:'vtt_sim3d.jpg',v:'vtt_sim3d.mp4',dur:'0:37',w:854,h:304,t:'두 지상 표적 추적 유도 제어의 3차원 모의실험',d:'좌측은 무인기와 표적을 잇는 시선, 우측은 탑재 카메라 영상이다.'},
+ v_nav_match:{dir:V,src:'nav_match.jpg',v:'nav_match.mp4',dur:'1:08',w:960,h:626,t:'항공 영상과 위성 영상의 정합에 의한 위치 추정',d:'좌측 위의 항공 영상을 KAZE 특징점으로 위성 영상에 정합한다. 노란 사각형은 항공 영상이 투영된 영역, 붉은 선은 정합으로 추정한 위치의 궤적, 푸른 선은 GPS로 보정한 확장 칼만 필터(EKF)의 해이다.'}
+});
+{const ax=k=>AXES.find(a=>a.k===k),det=ax('det'),est=ax('est'),nav=ax('nav'),ctl=ax('ctl');
+ det.strip.splice(1,0,'v_ir_flir');
+ det.subs.splice(1,0,['다수 표적의 군집화 검출',['det_pipe','v_det_form','v_det_airshow','v_det_balloon','v_det_flock']]);
+ est.strip=['v_trk_ir2','trk_plot','trk_concept',...est.strip];
+ est.subs=[['적외선 영상에서의 표적 추적',['v_trk_ir1','v_trk_heli','v_trk_plane','v_trk_drone']],['가시광 영상에서의 다중표적 추적',['v_trk_airshow','v_trk_balloon']]];
+ ctl.subs=[['영상 기반 지상 표적 추적 유도 제어',['vtt_concept','v_vtt_flight','v_vtt_sim3d']],...(ctl.subs||[])];
+ /* 축의 첫 화면(주 도판)에 영상을 둔다. 사용자 지시(2026-12-15). 이전의 주 도판은 띠의 맨 앞으로 옮긴다. */
+ [[est,'v_trk_form'],[nav,'v_nav_match'],[ctl,'v_vtt_sim2d']].forEach(([a,k])=>{a.strip=[a.main,...a.strip];a.main=k});
+}
+/* 연구 축의 짧은 한글 이름. 연구 장면 맨 위의 메뉴에서 영문 이름(a.short) 아래에 작게 병기한다. */
+const KO={det:'탐지',est:'추정',nav:'항법',ctl:'제어'};
+
+/* galleries for the enlarged view: 묶음 이름마다 도판 열쇠의 목록 */
+const GAL={news:[]};
+
+/* research: 축마다 글, 주 도판, 세부 도판의 세 조각을 만들고 선택기로 바꾼다 */
+const thumb=(g,k)=>{GAL[g].push(k);const f=F[k],im=`<img src="${U(f)}" alt="" width="${f.w}" height="${f.h}" loading="lazy" style="object-fit:${f.fit||'contain'}">`;
+ return f.v?`<button type="button" class="tv" data-g="${g}" data-fig="${k}" aria-label="재생: ${f.t} (${f.dur})"><span class="ph">${im}<i aria-hidden="true">${TRI_R}</i><em>${f.dur}</em></span><span>${f.t}</span></button>`
+  :`<button type="button" data-g="${g}" data-fig="${k}" aria-label="확대: ${f.t}">${im}<span>${f.t}</span></button>`};
+const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" fill="currentColor" stroke="none"/></svg>';
+const CMP=`<figure class="mf cmp"><div class="plate stack"><div class="cmp-lab" aria-hidden="true"><span>가시광</span><span>적외선</span></div><div class="cmp-view" id="cmp"><img id="cmp-b" src="${R}ir1.jpg" alt="무인기의 적외선 영상" width="687" height="515"><div class="cmp-top"><img id="cmp-a" src="${R}vis1.jpg" alt="같은 장면의 가시광 영상" width="687" height="515"></div><input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="가시광 영상과 적외선 영상의 경계 위치"><span class="cmp-line"></span></div></div><div class="cmp-tabs" id="cmp-tabs">${[1,2,3].map(i=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${i===1}">장면 ${i}</button>`).join('')}</div><figcaption><b>무인기의 가시광·적외선 영상 쌍.</b> 같은 장면을 두 대역에서 촬영한 것이며, 경계를 좌우로 옮겨 무인기가 나타나는 양상을 비교한다.</figcaption></figure>`;
+$('#ax-t').innerHTML=AXES.map(a=>`<article class="ax-txt" id="ax-t-${a.k}" hidden><div class="tagrow"><h3 class="tag">${a.ko}</h3>${RET}<i lang="en">${a.en}</i></div><p class="quote">${a.sum}</p><p class="body">${a.body}</p><ul class="items">${a.items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="kw">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
+$('#ax-f').innerHTML=AXES.map(a=>{
+ const g='ax_'+a.k;GAL[g]=[];
+ let main=CMP;
+ if(a.main){const f=F[a.main];GAL[g].push(a.main);main=f.v?`<figure class="mf mv"><div class="plate stack mvp"><button type="button" class="mv-open" data-g="${g}" data-fig="${a.main}" aria-label="확대: ${f.t} (${f.dur})"><video class="mvid" data-k="${a.k}" data-src="${(f.dir??R)+f.v}" poster="${U(f)}" width="${f.w}" height="${f.h}" muted loop playsinline preload="none" aria-label="${f.t}"></video></button><div class="mv-bar"><button type="button" class="mv-tog"></button><span class="num">${f.dur}</span></div></div><figcaption>${cap(f)}</figcaption></figure>`:`<figure class="mf${f.fit?' photo':''}"><button type="button" class="plate stack" data-g="${g}" data-fig="${a.main}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="${f.t}" width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`}
+ return `<div class="ax-fig" id="ax-f-${a.k}" hidden>${main}<div class="thumbs">${a.strip.map(k=>thumb(g,k)).join('')}</div><p class="hint">도판은 선택하면 확대되며, 재생 표시가 있는 항목은 영상이다.</p></div>`}).join('');
+$('#ax-m').innerHTML=AXES.map(a=>{
+ const g='ax_'+a.k;
+ return `<div class="more" id="ax-m-${a.k}" hidden>${(a.subs||[]).map(x=>`<p class="sub">${x[0]}</p><div class="thumbs${x[1].some(k=>F[k].v)?' vrow':''}">${x[1].map(k=>thumb(g,k)).join('')}</div>`).join('')}<div class="rel frame" hidden></div></div>`}).join('');
+$('#amenu').innerHTML=AXES.map(a=>`<button type="button" class="am" data-k="${a.k}" aria-pressed="false"><b class="am-w" lang="en">${a.short}</b><span class="am-k">${KO[a.k]}</span><span class="am-d">${a.ko}</span><i aria-hidden="true"></i></button>`).join('');
+let axis=null;
+const pick=(k,anim)=>{
+ if(k===axis)return;axis=k;
+ AXES.forEach(a=>['t','f','m'].forEach(p=>{$(`#ax-${p}-${a.k}`).hidden=a.k!==k}));
+ $$('.am').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ /* 주 도판이 영상인 축은 한 단 배치(폭 1000px 이하)에서 영상을 글보다 앞에 둔다 */
+ $('#v-research .axis').classList.toggle('vfirst',!!F[AXES.find(a=>a.k===k).main]?.v);
+ if(anim&&!reduce){const el=$('#v-research .axis');el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
+ mvSync();
+};
+$('#amenu').addEventListener('click',e=>{const b=e.target.closest('.am');if(b)location.hash='research-'+b.dataset.k});
+
+/* 주 도판이 영상인 축: 그 축이 화면에 있는 동안 소리 없이 반복 재생한다.
+   멈춤의 선택은 모든 축에 적용되며, 움직임 줄이기 설정에서는 멈춘 상태로 시작한다. */
+let mvOff=reduce;
+const mvSync=()=>{
+ $$('.mvid').forEach(v=>{
+  const on=!mvOff&&root.dataset.view==='research'&&v.dataset.k===axis&&$('#lb').hidden&&!document.hidden;
+  if(on){v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
+ $$('.mv-tog').forEach(b=>{b.innerHTML=`<i aria-hidden="true">${mvOff?TRI_R:PAUSE}</i><span>${mvOff?'재생':'멈춤'}</span>`;b.setAttribute('aria-label',mvOff?'영상 재생':'영상 멈춤')});
+};
+document.addEventListener('click',e=>{if(e.target.closest('.mv-tog')){mvOff=!mvOff;mvSync()}});
+document.addEventListener('visibilitychange',mvSync);
+
+/* comparison slider */
+const cmp=$('#cmp');
+$('#cmp-r').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));
+$('#cmp-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $('#cmp-a').src=`${R}vis${b.dataset.s}.jpg`;$('#cmp-b').src=`${R}ir${b.dataset.s}.jpg`;
+ $$('#cmp-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* projects */
+const PROJ=[
+ ['인공지능 비행제어 특화연구실: 인공지능 기반 표적 정보 감지 및 추적 기술 연구',2020,12,2026,4],
+ ['광역방어 특화센터: 표적정보 융합 및 정밀궤적 추정 기술 연구',2020,12,2027,3],
+ ['안전하고 신뢰받을 수 있는 XAI 기반의 로봇 워크셀 안전 센서 및 제어모듈 개발',2024,4,2027,12],
+ ['저품위 니켈광으로부터 니켈원료 제조공정 개발 및 공정부산물 처리기술 개발',2025,4,2029,12],
+ ['무인이동체의 자율성 향상을 위한 영상기반 환경 적응형 절대 항법 기술 개발',2026,4,2026,12],
+ ['자원안보 대응 한국형 텅스텐 생산 통합기술 개발 및 실증',2026,4,2030,12],
+ ['중소형 공장을 위한 유연생산 실증 작업장 개발',2026,1,2031,12]
+];
+const Y0=2020,Y1=2032,gx=(y,m)=>Math.max(0,Math.min(100,(y+(m-1)/12-Y0)/(Y1-Y0)*100));
+const today=new Date(),nowX=gx(today.getFullYear(),today.getMonth()+1),p2=v=>String(v).padStart(2,'0');
+$('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><div class="g-track">${[2020,2022,2024,2026,2028,2030].filter(y=>Math.abs(gx(y,1)-nowX)>7).map(y=>`<span style="left:${gx(y,1)}%">${y}</span>`).join('')}<span class="now" style="left:${nowX}%">현재</span></div></div>`+
+ PROJ.map(p=>{const a=gx(p[1],p[2]),b=gx(p[3],p[4]+1),done=b<nowX;return `<div class="g-row"><div><b>${p[0]}</b><time>${p[1]}.${p2(p[2])}–${p[3]}.${p2(p[4])}, ${done?'종료':'진행 중'}</time></div><div class="g-track" aria-hidden="true"><span class="g-bar${done?' done':''}" style="left:${a}%;width:${b-a}%"></span><span class="g-now" style="left:${nowX}%"></span></div></div>`}).join('');
+
+/* news: 왼쪽은 목록, 오른쪽은 선택한 항목의 지면 */
+const NEWS=[
+ ['2026.12','연구실 홈페이지 개설','TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.'],
+ ['2026.11','이인호 교수, 국립창원대학교 우주항공공학부 부임','한국생산기술연구원 선임연구원을 거쳐 조교수로 부임하였다.'],
+ ['2026.08','특허 출원: 영상 정합 기반 절대위치 추정 방법','영상 정합 기반 절대위치 추정 방법 및 이를 이용한 통합 항법해 생성 방법 (출원번호 10-2026-0148604)'],
+ ['2026.08','Actuators 논문 게재','“Integrated Performance Prediction Method for Drone Propulsion BLDC Motor Considering Square Wave Current and Mechanical Losses”'],
+ ['2026.07','Mathematics 논문 게재','“Algebraic Elliptical Extent Estimation for Robust Extended Object Tracking from Partial Contour Observations”'],
+ ['2024.12','International Journal of Control, Automation and Systems 논문 게재','“Robust Adaptive Transition Probability Matrix in Interacting Multiple Model With Polynomial Functions and Feedback Structure”'],
+ ['2024.10','ICCAS 2024 Outstanding Paper 수상','“Integrating Detection and Tracking of Infrared Aerial Targets with Random Finite Sets”'],
+ ['2024.08','IEEE Access 논문 게재','“Enhanced Multiple Target Tracking Using a Generalized Multi-Target Smoothing Algorithm With Tracklet Association”','trk_labels'],
+ ['2024.08','IEEE Geoscience and Remote Sensing Letters 논문 게재','“Hybrid Network Based on Hierarchical Multipatch Feature Encoder for Infrared Small Target Detection”','net_hybrid'],
+ ['2023.09','IEEE Geoscience and Remote Sensing Letters 논문 게재','“SAR-to-Virtual Optical Image Translation for Improving SAR Automatic Target Recognition”','sar_pipeline'],
+ ['2023.05','IEEE Transactions on Geoscience and Remote Sensing 논문 게재','“Infrared Small Target Detection Algorithm Using an Augmented Intensity and Density-Based Clustering”','ir_pipeline']
+];
+$('#hero-news').innerHTML=`<small>최근 소식</small><span><time>${NEWS[0][0]}</time>${NEWS[0][1]}</span>`;
+$('#news-all').innerHTML=NEWS.map((v,i)=>{let th='';
+ if(v[3]){const f=F[v[3]];GAL.news.push(v[3]);th=`<button type="button" class="nth" data-g="news" data-fig="${v[3]}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="" width="${f.w}" height="${f.h}" loading="lazy"></button>`}
+ return `<li><button type="button" class="nrow" data-i="${i}" aria-current="false"><time>${v[0]}</time><b>${v[1]}</b><i aria-hidden="true">+</i><small>${v[2]}</small></button>${th}</li>`}).join('');
+const newsPick=i=>{const v=NEWS[i],f=v[3]&&F[v[3]];
+ $$('.nrow').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+ $('#news-view').innerHTML=`<article class="sheet stack">${SEAL}<time>${v[0]}</time><h3>${v[1]}</h3><p>${v[2]}</p>${f?`<figure><button type="button" class="plate" data-g="news" data-fig="${v[3]}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="${f.t}" width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`:''}</article>`};
+$('#news-all').addEventListener('click',e=>{const b=e.target.closest('.nrow');if(b)newsPick(+b.dataset.i)});
+$('#news-all').addEventListener('focusin',e=>{const b=e.target.closest('.nrow');if(b)newsPick(+b.dataset.i)});
+newsPick(Math.max(0,NEWS.findIndex(v=>v[3])));
+
+/* lectures
+   과목 하나가 항목 하나이다. 적은 항목만 지면에 나타난다.
+   desc는 과목 개요 문장이다.
+   info는 [항목, 내용]의 목록이다. 예: ['개설 학기','2027년 1학기'], ['강의 시간','화·목 10:30–11:45'], ['강의실','…'], ['교재','…']
+   files는 [제목, 경로 또는 주소]의 목록이며, 파일은 assets/l/ 아래에 둔다. notes는 공지 문장의 목록이다. */
+const COURSES=[
+ {name:'자동제어',en:'Automatic Control',desc:'',info:[],files:[],notes:[]},
+ {name:'비행역학',en:'Flight Dynamics',desc:'',info:[],files:[],notes:[]}
+];
+$('#courses').innerHTML=COURSES.map(c=>{
+ const info=(c.info||[]).length?`<dl class="tbl">${c.info.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`:'';
+ const files=(c.files||[]).length?`<h4>강의 자료</h4><ul class="files">${c.files.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul>`:'';
+ const notes=(c.notes||[]).length?`<h4>공지</h4><ul>${c.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:'';
+ const empty=c.desc||info||files||notes?'':'<p class="crs-e">과목 정보와 강의 자료는 아직 등록되지 않았다.</p>';
+ return `<article class="crs frame"><p class="crs-en">${c.en||''}</p><h3>${c.name}</h3>${c.desc?`<p>${c.desc}</p>`:''}${info}${files}${notes}${empty}</article>`}).join('');
+
+/* gallery
+   행사 하나가 항목 하나이다. 새 행사는 배열의 맨 앞에 추가한다.
+   사진 파일은 assets/g/ 아래에 두고 photos에 [파일 경로, 설명]을 적는다. 설명은 생략할 수 있다.
+   date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다. */
+const ALBUMS=[
+ {date:'',kind:'연구 활동',title:'쿼드콥터 플랫폼 제작',desc:'쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.',
+  photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]}
+];
+$('#albums').innerHTML=ALBUMS.length?ALBUMS.map((a,i)=>{
+ const g='alb'+i;
+ GAL[g]=a.photos.map((ph,j)=>{const k=g+'_'+j;F[k]={dir:'',src:ph[0],t:ph[1]||a.title,d:ph[1]?a.title+'.':''};return k});
+ return `<section class="alb"><div class="alb-h"><div><p class="alb-meta"><span class="tag">${a.kind}</span>${a.date?`<time>${a.date}</time>`:''}</p><h3>${a.title}</h3>${a.desc?`<p>${a.desc}</p>`:''}</div><div class="ctrl"><span class="num fg2">사진 ${a.photos.length}장</span><button type="button" class="disc" data-reel="${g}" data-d="-1" aria-label="이전 사진">${TRI_L}</button><button type="button" class="disc" data-reel="${g}" data-d="1" aria-label="다음 사진">${TRI_R}</button></div></div><div class="reel" id="reel-${g}" tabindex="0" role="region" aria-label="${a.title} 사진">${GAL[g].map((k,j)=>`<figure class="slide"><button type="button" class="plate" data-g="${g}" data-fig="${k}" aria-label="확대: ${F[k].t}"><img src="${U(F[k])}" alt="${F[k].t}" loading="lazy"></button><figcaption class="bar"><span>${F[k].t}</span><span class="num">${j+1} / ${a.photos.length}</span></figcaption></figure>`).join('')}</div></section>`}).join(''):'<p class="fg2">등록된 사진이 아직 없다.</p>';
+const reelStep=(el,d)=>el.scrollBy({left:d*Math.max(260,el.clientWidth*.6),behavior:reduce?'auto':'smooth'});
+$('#albums').addEventListener('click',e=>{const b=e.target.closest('[data-reel]');if(b)reelStep($('#reel-'+b.dataset.reel),+b.dataset.d)});
+$('#albums').addEventListener('keydown',e=>{const el=e.target.closest('.reel');if(!el||e.target!==el)return;
+ if(e.key==='ArrowRight'){e.preventDefault();reelStep(el,1)}if(e.key==='ArrowLeft'){e.preventDefault();reelStep(el,-1)}});
+
+/* enlarged view */
+const lb=$('#lb');let lbSet=[],lbI=0,lbFrom=null;
+const lbImg=$('#lb-img'),lbVid=$('#lb-vid');
+const lbStop=()=>{lbVid.pause();lbVid.removeAttribute('src');lbVid.removeAttribute('poster');lbVid.load()};
+const lbShow=()=>{const f=F[lbSet[lbI]];lbStop();lbImg.hidden=!!f.v;lbVid.hidden=!f.v;
+ if(f.v){lbImg.removeAttribute('src');lbVid.poster=U(f);lbVid.src=(f.dir??R)+f.v;lbVid.setAttribute('aria-label',f.t);const p=lbVid.play();if(p)p.catch(()=>{})}
+ else{lbImg.src=U(f);lbImg.alt=f.t}
+ $('#lb-count').textContent=`${lbI+1} / ${lbSet.length}`;$('#lb-cap').innerHTML=cap(f)};
+const lbOpen=z=>{lbSet=GAL[z.dataset.g];lbI=Math.max(0,lbSet.indexOf(z.dataset.fig));lbFrom=z;lb.hidden=false;lbShow();mvSync();$('#lb-x').focus()};
+const lbClose=()=>{lbStop();lb.hidden=true;mvSync();if(lbFrom)lbFrom.focus()};
+const lbStep=d=>{lbI=(lbI+d+lbSet.length)%lbSet.length;lbShow()};
+document.addEventListener('click',e=>{const z=e.target.closest('[data-fig]');if(z)lbOpen(z)});
+$('#lb-x').addEventListener('click',lbClose);$('#lb-p').addEventListener('click',()=>lbStep(-1));$('#lb-n').addEventListener('click',()=>lbStep(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lbClose()});
+addEventListener('keydown',e=>{
+ if(lb.hidden)return;
+ if(e.key==='Escape')lbClose();
+ /* 영상에 초점이 있으면 좌우 화살표는 영상의 탐색에 쓰인다 */
+ if(document.activeElement!==lbVid){if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)}
+ if(e.key==='Tab'){const t=lbVid.hidden?[$('#lb-x'),$('#lb-p'),$('#lb-n')]:[$('#lb-x'),$('#lb-p'),lbVid,$('#lb-n')],i=t.indexOf(document.activeElement);e.preventDefault();t[(i+(e.shiftKey?-1:1)+t.length)%t.length].focus()}
+});
+
+/* publications */
+const TAIL=' 및 이를 실행시키기 위하여 기록매체에 기록된 컴퓨터 프로그램';
+const PUBS=[
+ {d:'2026-08-10',k:'특허',t:'영상 정합 기반 절대위치 추정 방법, 시스템, 이를 이용한 통합 항법해 생성 방법, 시스템'+TAIL,v:'출원번호 10-2026-0148604, 2026.08.10 출원'},
+ {d:'2026-08-03',k:'학술지',ax:'ctl',au:'Geun-Ho Park, Soon-O Kwon, Ho-Young Lee, Sung-Hyeok Wi, Kyoung-Soo Cha, In-Ho Lee',t:'Integrated Performance Prediction Method for Drone Propulsion BLDC Motor Considering Square Wave Current and Mechanical Losses',j:'Actuators',v:'vol. 15, no. 8, 420, 2026',doi:'10.3390/act15080420'},
+ {d:'2026-07-29',k:'학술지',ax:'est',au:'In Ho Lee',t:'Algebraic Elliptical Extent Estimation for Robust Extended Object Tracking from Partial Contour Observations',j:'Mathematics',v:'vol. 14, no. 15, 2705, 2026',doi:'10.3390/math14152705'},
+ {d:'2026-07-13',k:'특허',t:'영상 경계 검출 모델의 학습 방법, 시스템, 이를 이용한 영상 경계 검출 방법, 시스템'+TAIL,v:'출원번호 10-2026-0128536, 2026.07.13 출원'},
+ {d:'2025-12-22',k:'특허',t:'적외선 영상 기반 표적 추적 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,v:'출원번호 10-2025-0207021, 2025.12.22 출원'},
+ {d:'2025-11-27',k:'특허',t:'단일 카메라 기반의 3차원 동적 객체 분석 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,v:'출원번호 10-2025-0184212, 2025.11.27 출원'},
+ {d:'2024-12-01',k:'학술지',ax:'est',au:'Yun Keun Choi, In Ho Lee, Chan Gook Park',t:'Robust Adaptive Transition Probability Matrix in Interacting Multiple Model With Polynomial Functions and Feedback Structure',j:'International Journal of Control, Automation and Systems',v:'vol. 22, no. 12, pp. 3547–3558, 2024',doi:'10.1007/s12555-024-0500-5'},
+ {d:'2024-08-02',k:'학술지',ax:'est',au:'In Ho Lee, Chan Gook Park',t:'Enhanced Multiple Target Tracking Using a Generalized Multi-Target Smoothing Algorithm With Tracklet Association',j:'IEEE Access',v:'vol. 12, pp. 139042–139055, 2024',doi:'10.1109/access.2024.3442832'},
+ {d:'2024-08-01',k:'학술지',ax:'det',au:'In Ho Lee, Chan Gook Park',t:'Hybrid Network Based on Hierarchical Multipatch Feature Encoder for Infrared Small Target Detection',j:'IEEE Geoscience and Remote Sensing Letters',v:'vol. 21, pp. 1–5, 2024',doi:'10.1109/lgrs.2024.3449872'},
+ {d:'2023-10-17',k:'학술대회',ax:'det',au:'Lammi Choi, Won Young Chung, In Ho Lee, Chan Gook Park',t:'Comparative Performance of CNN and Transformer Architectures in Infrared Small Target Detection',j:'2023 23rd International Conference on Control, Automation and Systems (ICCAS)',v:'pp. 596–600, 2023',doi:'10.23919/iccas59377.2023.10316931'},
+ {d:'2023-10-02',k:'학술지',ax:'det',au:'In Ho Lee, Won Young Chung, Chan Gook Park',t:'Style transformation super-resolution GAN for extremely small infrared target image',j:'Pattern Recognition Letters',v:'vol. 174, pp. 1–9, 2023',doi:'10.1016/j.patrec.2023.08.013'},
+ {d:'2023-10-01',k:'학술지',ax:'est',au:'In Ho Lee, Chan Gook Park',t:'An Improved Interacting Multiple Model Algorithm With Adaptive Transition Probability Matrix Based on the Situation',j:'International Journal of Control, Automation and Systems',v:'vol. 21, no. 10, pp. 3299–3312, 2023',doi:'10.1007/s12555-022-0989-4'},
+ {d:'2023-09-01',k:'학술지',ax:'det',au:'In Ho Lee, Chan Gook Park',t:'SAR-to-Virtual Optical Image Translation for Improving SAR Automatic Target Recognition',j:'IEEE Geoscience and Remote Sensing Letters',v:'vol. 20, pp. 1–5, 2023',doi:'10.1109/lgrs.2023.3312140'},
+ {d:'2023-05-02',k:'학술지',ax:'det',au:'In Ho Lee, Chan Gook Park',t:'Infrared Small Target Detection Algorithm Using an Augmented Intensity and Density-Based Clustering',j:'IEEE Transactions on Geoscience and Remote Sensing',v:'vol. 61, pp. 1–14, 2023',doi:'10.1109/tgrs.2023.3274757'},
+ {d:'2023-05-01',k:'학술지',ax:'det',au:'Won Young Chung, In Ho Lee, Chan Gook Park',t:'Lightweight Infrared Small Target Detection Network Using Full-Scale Skip Connection U-Net',j:'IEEE Geoscience and Remote Sensing Letters',v:'vol. 20, pp. 1–5, 2023',doi:'10.1109/lgrs.2023.3276326'},
+ {d:'2022-02-28',k:'학술지',ax:'det',au:'In-Ho Lee, Won-Yeung Chung, Chan-Gook Park',t:'Super-resolution Thermal Generative Adversarial Networks for Infrared Image Enhancement',j:'Journal of Institute of Control, Robotics and Systems',v:'vol. 28, no. 2, pp. 153–160, 2022',doi:'10.5302/j.icros.2022.21.0228'}
+];
+const me=a=>a.replace(/In[- ]Ho Lee/,'<b>$&</b>');
+const cite=p=>p.k==='특허'?`“${p.t},” 대한민국 특허 ${p.v}.`:`${me(p.au)}, “${p.t},” <i>${p.j}</i>, ${p.v}. <a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">doi:${p.doi}</a>`;
+const KINDS=['전체','학술지','학술대회','특허'];
+const count=k=>PUBS.filter(p=>k==='전체'||p.k===k).length;
+let kind='전체';
+const drawPubs=()=>{
+ const list=PUBS.filter(p=>kind==='전체'||p.k===kind),years=[...new Set(list.map(p=>p.d.slice(0,4)))];
+ $('#filter').innerHTML=KINDS.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===kind}">${k} ${count(k)}</button>`).join('');
+ $('#years').innerHTML=`<span>연도</span>`+years.map(y=>`<button type="button" class="yb" data-y="${y}" aria-label="${y}년으로 이동">${y}</button>`).join('');
+ $('#pubs').innerHTML=years.map(y=>`<section class="yr" aria-labelledby="y-${y}"><h3 id="y-${y}" tabindex="-1">${y}</h3><ul class="list">${list.filter(p=>p.d.startsWith(y)).map(p=>`<li><span class="k">${p.k}</span><div>${cite(p)}</div></li>`).join('')}</ul></section>`).join('');
+};
+$('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;drawPubs();$(`#filter [data-k="${kind}"]`).focus()});
+$('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=$('#y-'+b.dataset.y);h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});h.focus({preventScroll:true})});
+drawPubs();
+AXES.forEach(a=>{
+ const rel=PUBS.filter(p=>p.ax===a.k),more=$('#ax-m-'+a.k),el=more.querySelector('.rel');
+ if(rel.length){el.hidden=false;el.innerHTML=`<b>관련 논문</b><ol>${rel.map(p=>`<li><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${p.t}</a>, <i>${p.j}</i>, ${p.d.slice(0,4)}.</li>`).join('')}</ol>`}
+ if(!rel.length&&!(a.subs||[]).length)more.dataset.empty='1';
+});
+
+/* night sky: 별은 고정된 난수열로 한 번 그린다 */
+const sky=()=>{const c=$('#stars'),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;
+ const x=c.getContext('2d');x.scale(d,d);let s=20261215;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+ const n=Math.round(w*h/7000);
+ for(let i=0;i<n;i++){const px=rnd()*w,py=Math.pow(rnd(),1.5)*h,r=.3+rnd()*rnd()*1.3,t=rnd();
+  x.globalAlpha=.25+rnd()*.6;x.fillStyle=t>.9?'#F3E8C8':t>.75?'#B9C4F2':'#fff';x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+ x.strokeStyle='#F3E8C8';x.lineWidth=1;
+ for(let i=0;i<7;i++){const px=rnd()*w,py=rnd()*h*.8,r=3+rnd()*4;x.globalAlpha=.35+rnd()*.4;x.beginPath();x.moveTo(px-r,py);x.lineTo(px+r,py);x.moveTo(px,py-r);x.lineTo(px,py+r);x.stroke()}
+};
+sky();let skyT;addEventListener('resize',()=>{clearTimeout(skyT);skyT=setTimeout(sky,200)});
+
+/* menu and routing: 메뉴 하나가 장면 하나이며, 장면이 바뀔 때 막이 한 번 지나간다 */
+const hdr=$('#hdr'),mb=$('#menu'),curtain=$('#curtain');
+const menu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>menu(!hdr.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){menu(false);mb.focus()}});
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>24),{passive:true});
+const VIEWS=['home','research','people','publications','lectures','news','gallery','contact'];
+const TONE={home:'night',research:'night',people:'silver',publications:'silver',lectures:'night',news:'silver',gallery:'night',contact:'silver'};
+const NAME={home:['홈','Home'],research:['연구 분야','Research'],people:['구성원','People'],publications:['논문·특허','Publications'],lectures:['강의','Lectures'],news:['소식','News'],gallery:['갤러리','Gallery'],contact:['연락처','Contact']};
+VIEWS.slice(1).forEach((v,i)=>{const n=VIEWS[(i+2)%VIEWS.length];
+ $(`#v-${v} .wrap`).insertAdjacentHTML('beforeend',`<a class="next" href="#${n}"><span>${n==='home'?'처음으로':'다음 장면'}</span><b>${NAME[n][0]}</b>${CHEV}</a>`)});
+let cur=null,t1,t2;
+const show=(v,ax)=>{
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ root.dataset.tone=TONE[v];root.dataset.view=v;cur=v;
+ $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='research')pick(ax||axis||'det',false);
+ mvSync();
+ scrollTo(0,0);hdr.classList.remove('solid');
+};
+const route=()=>{
+ const h=location.hash.slice(1),m=h.match(/^research-(det|est|nav|ctl)$/),v=m?'research':VIEWS.includes(h)?h:'home';
+ menu(false);
+ if(v===cur){if(m)pick(m[1],true);return}
+ clearTimeout(t1);clearTimeout(t2);
+ if(cur===null||reduce){show(v,m&&m[1]);return}
+ curtain.children[0].textContent=NAME[v][0];curtain.children[1].textContent=NAME[v][1];curtain.classList.add('in');
+ t1=setTimeout(()=>{show(v,m&&m[1]);t2=setTimeout(()=>curtain.classList.remove('in'),440)},240);
+};
+addEventListener('hashchange',route);route();
+
+/* 홈은 한 화면이므로, 더 내려갈 곳이 없을 때 아래로 굴리면 다음 장면으로 넘어간다 */
+let lock=0;
+const onward=()=>{if(cur!=='home'||!lb.hidden||hdr.classList.contains('open')||root.scrollHeight>innerHeight+4||Date.now()<lock)return;lock=Date.now()+1400;location.hash='research'};
+addEventListener('wheel',e=>{if(e.deltaY>24)onward()},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown'].includes(e.key)&&!e.target.closest('input,textarea'))onward()});
+let ty=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(ty!==null&&ty-e.changedTouches[0].clientY>60)onward();ty=null},{passive:true});
+}
+</script>
+</body>
+</html>
