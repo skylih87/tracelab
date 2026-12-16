@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko" data-tone="night">
+<html lang="ko" data-title-en="TRACE Lab | Aerospace Estimation and Control Systems Laboratory, Changwon National University" data-tone="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRACE Lab | 항공우주 추정 제어 시스템 연구실, 국립창원대학교</title>
-<meta name="description" content="국립창원대학교 우주항공공학부 TRACE Lab(항공우주 추정 제어 시스템 연구실)의 홈페이지이다. 탐지, 추정, 항법, 제어의 네 축으로 영상 기반 표적 탐지, 베이지안 상태추정과 다중표적추적, 지도 참조 항법, 비행제어를 연구한다.">
-<link rel="canonical" href="https://skylih87.github.io/tracelab/">
+<meta name="description" content="국립창원대학교 우주항공공학부 TRACE Lab(항공우주 추정 제어 시스템 연구실)의 홈페이지이다. 탐지, 추정, 항법, 제어의 네 축으로 영상 기반 표적 탐지, 베이지안 상태추정과 다중표적추적, 지도 참조 항법, 비행제어를 연구한다." data-en-content="Website of TRACE Lab (Aerospace Estimation and Control Systems Laboratory), School of Aerospace Engineering, Changwon National University. The laboratory studies vision-based target detection, Bayesian state estimation and multi-target tracking, map-referenced navigation, and flight control along four axes: detection, estimation, navigation and control.">
+<link rel="canonical" href="https://skylih87.github.io/tracelab/" data-en-href="https://skylih87.github.io/tracelab/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://skylih87.github.io/tracelab/">
+<link rel="alternate" hreflang="en" href="https://skylih87.github.io/tracelab/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://skylih87.github.io/tracelab/">
 <meta name="theme-color" content="#080B19">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -13,6 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TRACE Lab">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="TRACE Lab | 항공우주 추정 제어 시스템 연구실">
 <meta property="og:description" content="국립창원대학교 우주항공공학부 TRACE Lab(항공우주 추정 제어 시스템 연구실)의 홈페이지이다. 탐지, 추정, 항법, 제어의 네 축으로 영상 기반 표적 탐지, 베이지안 상태추정과 다중표적추적, 지도 참조 항법, 비행제어를 연구한다.">
 <meta property="og:url" content="https://skylih87.github.io/tracelab/">
@@ -30,6 +34,7 @@
    LAYOUT  메뉴 하나가 화면 하나를 채우는 장면이다. 상단 메뉴는 장면 위에 투명하게 얹힌다. 홈은 전면 영상과 자막 형태의 명제 문장,
            연구는 왼쪽의 표제와 오른쪽의 도판, 그 아래의 원형 선택기로 이루어진다. 긴 장면은 문서 전체가 세로로 스크롤된다.
    TYPE    한글 표제와 메뉴의 한글은 Noto Serif KR(본명조, Source Han Serif KR), 라틴 표제와 배경의 윤곽 글자는 Cormorant Garamond, 본문은 TraceLab Sans(Pretendard의 부분 집합),
+           영어판(html[lang=en])의 표제는 Cormorant Garamond,
            워드마크와 숫자는 Barlow.
    SHAPE   단추와 표지는 모서리를 깎은 판, 이동 단추는 크림색 원판, 도판은 뒤에 한 장이 겹친 흰 인화지. 장식은 조준환, 공분산 타원, 눈금선에서 가져온다. */
 @font-face{font-family:"TraceLab Sans";src:url(assets/fonts/tracelab-sans-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2200-22FF,U+0370-03FF}
@@ -534,8 +539,46 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
  .slide img{height:auto;width:min(78vw,420px)}
  .tbl dt{padding-right:18px}
 }
+/* language: 두 언어의 글을 함께 싣고 html[lang]에 따라 한쪽만 보인다 */
+html:not([lang=en]) l-e,html[lang=en] l-k,html:not([lang=en]) .only-en,html[lang=en] .only-ko{display:none}
+.lang{display:flex;flex:none;align-items:center;height:36px;padding:3px;border-radius:18px;background:rgba(8,11,25,.55);box-shadow:inset 0 0 0 1px rgba(243,232,200,.5)}
+.lang button{height:30px;min-width:38px;padding:0 9px;border:0;border-radius:15px;background:none;color:#ECEEF6;font:600 13px/1 var(--num);letter-spacing:.05em;cursor:pointer;transition:background-color .2s,color .2s}
+.lang button:hover{background:rgba(243,232,200,.18)}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+@media(max-width:1300px) and (min-width:1181px){.acts .lnk:nth-of-type(-n+2){display:none}}
+/* 영어판의 글자: 표제는 Cormorant Garamond로 바꾸고, 작게 보이는 만큼 크기를 키운다.
+   :where()로 감싸 원래 규칙과 같은 우선순위를 가지게 한다. */
+:root[lang=en]{--serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
+:where(html[lang=en]) body{line-height:1.7;letter-spacing:0}
+:where(html[lang=en]) .title{font-size:clamp(48px,6.4vw,94px);letter-spacing:-.012em}
+:where(html[lang=en]) .prop{font-size:clamp(28px,2.9vw,46px);line-height:1.22;letter-spacing:-.01em}
+:where(html[lang=en]) h3{font-size:clamp(24px,2.05vw,30px);line-height:1.25;letter-spacing:-.005em}
+:where(html[lang=en]) .quote{font-size:clamp(22px,1.8vw,27px);line-height:1.4;letter-spacing:-.005em}
+:where(html[lang=en]) .creed p{font-size:clamp(21px,1.85vw,27px);line-height:1.55}
+:where(html[lang=en]) .sub{font-size:21px}
+:where(html[lang=en]) .rel b{font-size:21px}
+:where(html[lang=en]) .eye{font-size:20px}
+:where(html[lang=en]) .pi h3{letter-spacing:-.01em}
+:where(html[lang=en]) .pi h3 span{display:block;margin:6px 0 0;font-size:25px}
+:where(html[lang=en]) .pm span{font:500 italic 19px/1.2 var(--latin);letter-spacing:0}
+:where(html[lang=en]) .mhead h3{letter-spacing:-.005em}
+:where(html[lang=en]) .mc h4{font-size:26px;letter-spacing:-.005em}
+:where(html[lang=en]) .years>span{font-size:19px}
+:where(html[lang=en]) .crs h4{font-size:20px}
+:where(html[lang=en]) .hero-news small{font-size:17px}
+:where(html[lang=en]) .next{font-size:18px}
+:where(html[lang=en]) .next b{font-size:28px}
+:where(html[lang=en]) .rhead h2{font-size:clamp(25px,2.3vw,31px)}
+:where(html[lang=en]) .curtain b{letter-spacing:-.01em}
+:where(html[lang=en]) .list li{grid-template-columns:6.4em minmax(0,1fr)}
+html[lang=en] nav a small,html[lang=en] .am-k,html[lang=en] .mhead i,html[lang=en] .crs-en{display:none}
+:where(html[lang=en]) .mc h4 span{font:500 14.5px/1.4 var(--sans)}
+:where(html[lang=en]) .ghost{font-weight:700;letter-spacing:-.04em;text-transform:none}
+@media(max-width:1000px){html[lang=en] .tagrow i{display:none}}
+@media(max-width:560px){:where(html[lang=en]) .list li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<script>try{var q=new URLSearchParams(location.search).get("lang"),v=null;try{v=localStorage.getItem("tl-lang")}catch(e){}if(q==="en"||(q!=="ko"&&v==="en"))document.documentElement.lang="en"}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="seal-c" d="M60 11a49 49 0 1 1-.01 0"/></defs></svg>
@@ -550,14 +593,15 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 
 <header id="hdr">
   <a class="brand" href="#home"><img src="assets/symbol_light.png" width="480" height="428" alt=""><span class="wm"><b>TRACE</b> LAB</span></a>
-  <nav id="nav" aria-label="주 메뉴">
+  <nav id="nav" aria-label="주 메뉴" data-en="Main menu">
     <a href="#home">Home <small>홈</small></a><a href="#research">Research <small>연구</small></a><a href="#people">People <small>구성원</small></a><a href="#publications">Publications <small>논문</small></a><a href="#lectures">Lectures <small>강의</small></a><a href="#news">News <small>소식</small></a><a href="#gallery">Gallery <small>갤러리</small></a><a href="#contact">Contact <small>연락처</small></a>
   </nav>
   <div class="acts">
-    <a class="disc sm lnk" href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener" aria-label="Google Scholar 프로필" title="Google Scholar 프로필"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-4.500"/></svg></a>
-    <a class="disc sm lnk" href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener" aria-label="ORCID 프로필" title="ORCID 프로필"><b aria-hidden="true">iD</b></a>
-    <a class="disc sm lnk" href="#contact" aria-label="연락처와 문의 방법" title="연락처와 문의 방법"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg></a>
-    <button type="button" class="disc sm menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="disc sm lnk" href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener" aria-label="Google Scholar 프로필" title="Google Scholar 프로필" data-en="Google Scholar profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-4.500"/></svg></a>
+    <a class="disc sm lnk" href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener" aria-label="ORCID 프로필" title="ORCID 프로필" data-en="ORCID profile"><b aria-hidden="true">iD</b></a>
+    <a class="disc sm lnk" href="#contact" aria-label="연락처와 문의 방법" title="연락처와 문의 방법" data-en="Contact and inquiries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg></a>
+    <div class="lang" id="lang" role="group" aria-label="언어 선택" data-en="Language"><button type="button" data-l="ko" aria-pressed="true" lang="ko" title="한국어">KO</button><button type="button" data-l="en" aria-pressed="false" lang="en" title="English">EN</button></div>
+    <button type="button" class="disc sm menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴" data-en="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
@@ -565,21 +609,21 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 <!-- HOME -->
 <section id="v-home">
   <div class="hero">
-    <picture class="hero-img"><img src="assets/r/hero_trn.webp" srcset="assets/r/hero_trn_1200.webp 1200w, assets/r/hero_trn.webp 2200w" sizes="100vw" width="2200" height="1238" alt="산악 지형 위를 비행하는 무인기가 아래 지형을 관측하고, 그 관측이 색으로 표현된 수치표고모델과 정합되는 지형 참조 항법의 개념도" fetchpriority="high"></picture>
-    <p class="kicker">국립창원대학교 우주항공공학부 항공우주 추정 제어 시스템 연구실</p>
-    <h1 class="prop"><span>불확실한 관측으로부터 상태를 추정하고,</span> <span>그 추정으로 비행체를 움직인다.</span></h1>
-    <p class="lede">TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성하며, 베이지안 추정 이론을 공통 기반으로 한다.</p>
-    <div class="btns"><a class="btn pri" href="#research"><i aria-hidden="true"></i>연구 분야 보기</a><a class="btn line" href="#contact">구성원 모집 안내</a></div>
+    <picture class="hero-img"><img src="assets/r/hero_trn.webp" srcset="assets/r/hero_trn_1200.webp 1200w, assets/r/hero_trn.webp 2200w" sizes="100vw" width="2200" height="1238" alt="산악 지형 위를 비행하는 무인기가 아래 지형을 관측하고, 그 관측이 색으로 표현된 수치표고모델과 정합되는 지형 참조 항법의 개념도" data-en-alt="Concept illustration of terrain-referenced navigation: a UAV flying over mountainous terrain observes the ground below, and the observation is matched to a color-coded digital elevation model" fetchpriority="high"></picture>
+    <p class="kicker"><l-k>국립창원대학교 우주항공공학부 항공우주 추정 제어 시스템 연구실</l-k><l-e>Aerospace Estimation and Control Systems Laboratory, School of Aerospace Engineering, Changwon National University</l-e></p>
+    <h1 class="prop"><span><l-k>불확실한 관측으로부터 상태를 추정하고,</l-k><l-e>Estimating the state from uncertain observations,</l-e></span> <span><l-k>그 추정으로 비행체를 움직인다.</l-k><l-e>and flying the vehicle by that estimate.</l-e></span></h1>
+    <p class="lede"><l-k>TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성하며, 베이지안 추정 이론을 공통 기반으로 한다.</l-k><l-e>TRACE Lab organizes its research along four axes (detection, estimation, navigation and control) on the common foundation of Bayesian estimation theory.</l-e></p>
+    <div class="btns"><a class="btn pri" href="#research"><i aria-hidden="true"></i><l-k>연구 분야 보기</l-k><l-e>Explore research</l-e></a><a class="btn line" href="#contact"><l-k>구성원 모집 안내</l-k><l-e>Join the lab</l-e></a></div>
     <a class="hero-news" href="#news" id="hero-news"></a>
-    <p class="hero-cap"><b>지형 참조 항법의 개념도.</b> 카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합하여 위성항법 없이 위치를 얻는다.</p>
-    <a class="down" href="#research" aria-label="다음 장면: 연구 분야"><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 3l20 15L42 3"/><path d="M13 3l9 6.800L31 3"/></svg></a>
+    <p class="hero-cap"><l-k><b>지형 참조 항법의 개념도.</b> 카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합하여 위성항법 없이 위치를 얻는다.</l-k><l-e><b>Concept of terrain-referenced navigation.</b> Real-time terrain observations from a camera and inertial sensors are matched to a digital elevation model to obtain position without satellite navigation.</l-e></p>
+    <a class="down" href="#research" aria-label="다음 장면: 연구 분야" data-en="Next scene: Research"><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 3l20 15L42 3"/><path d="M13 3l9 6.800L31 3"/></svg></a>
   </div>
 </section>
 
 <!-- RESEARCH -->
 <section id="v-research" class="scene"><div class="wrap">
-  <div class="rhead"><h2>연구 분야</h2><p>TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성한다.</p></div>
-  <div class="amenu" id="amenu" role="group" aria-label="연구 축 선택"></div>
+  <div class="rhead"><h2><l-k>연구 분야</l-k><l-e>Research areas</l-e></h2><p><l-k>TRACE Lab은 탐지, 추정, 항법, 제어의 네 축으로 연구를 구성한다.</l-k><l-e>TRACE Lab organizes its research along four axes: detection, estimation, navigation and control.</l-e></p></div>
+  <div class="amenu" id="amenu" role="group" aria-label="연구 축 선택" data-en="Select a research axis"></div>
   <div class="axis">
     <div id="ax-t"></div>
     <div id="ax-f"></div>
@@ -587,72 +631,72 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
   <div id="ax-m"></div>
   <div class="creed">
     <svg viewBox="0 0 104 80" fill="none" stroke="currentColor" aria-hidden="true"><g transform="translate(52 40) rotate(-32)"><ellipse rx="48" ry="25"/><ellipse rx="33" ry="16"/><ellipse rx="18" ry="7.500"/><circle r="2" fill="currentColor" stroke="none"/></g></svg>
-    <p>연구실의 작업은 영상과 관성 센서의 관측이 남긴 흔적으로부터 표적과 자기 위치의 궤적을 재구성하고, 그 결과를 비행체의 유도·제어에 환류하는 것으로 요약된다. 네 연구 축은 관측에서 제어 입력에 이르는 하나의 신호 흐름을 이룬다.</p>
+    <p><l-k>연구실의 작업은 영상과 관성 센서의 관측이 남긴 흔적으로부터 표적과 자기 위치의 궤적을 재구성하고, 그 결과를 비행체의 유도·제어에 환류하는 것으로 요약된다. 네 연구 축은 관측에서 제어 입력에 이르는 하나의 신호 흐름을 이룬다.</l-k><l-e>The work of the laboratory can be summarized as reconstructing the trajectories of targets and of the vehicle itself from the traces left by imaging and inertial sensor observations, and feeding the result back into guidance and control. The four research axes form a single signal flow from observation to control input.</l-e></p>
   </div>
   <div class="block">
-    <div class="bhead"><h3>수행 연구 과제</h3><p>막대는 과제 기간을 나타낸다. 진행 여부는 과제 기간과 오늘 날짜의 비교에 따른다.</p></div>
+    <div class="bhead"><h3><l-k>수행 연구 과제</l-k><l-e>Research projects</l-e></h3><p><l-k>막대는 과제 기간을 나타낸다. 진행 여부는 과제 기간과 오늘 날짜의 비교에 따른다.</l-k><l-e>Bars indicate project periods. Status follows from comparing each period with today’s date. Project titles are unofficial translations from Korean.</l-e></p></div>
     <div id="gantt"></div>
   </div>
 </div></section>
 
 <!-- PEOPLE -->
 <section id="v-people" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">People</span><h2 class="title">구성원</h2><i class="fl"></i></div><p>지도교수는 2026년 11월 국립창원대학교에 부임하였다. 연구실은 대학원생과 학부 연구생을 모집하고 있다.</p></div>
-  <div class="pmenu" id="pmenu" role="group" aria-label="구성원 구분">
-    <a class="pm" href="#people" data-k="pi"><b lang="en">Professor</b><span>지도교수</span></a>
-    <a class="pm" href="#people-members" data-k="members"><b lang="en">Members</b><span>대학원생·학부 연구생</span></a>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>People</l-k><l-e lang="ko">구성원</l-e></span><h2 class="title"><l-k>구성원</l-k><l-e>People</l-e></h2><i class="fl"></i></div><p><l-k>지도교수는 2026년 11월 국립창원대학교에 부임하였다. 연구실은 대학원생과 학부 연구생을 모집하고 있다.</l-k><l-e>The principal investigator joined Changwon National University in November 2026. The laboratory is recruiting graduate students and undergraduate researchers.</l-e></p></div>
+  <div class="pmenu" id="pmenu" role="group" aria-label="구성원 구분" data-en="Member categories">
+    <a class="pm" href="#people" data-k="pi"><b lang="en">Professor</b><span><l-k>지도교수</l-k><l-e>Faculty</l-e></span></a>
+    <a class="pm" href="#people-members" data-k="members"><b lang="en">Members</b><span><l-k>대학원생·학부 연구생</l-k><l-e>Students</l-e></span></a>
   </div>
   <div id="p-pi" class="ptab">
   <div class="pi">
     <div class="pi-photo stack">
-      <div class="plate"><img src="assets/pi.jpg" width="709" height="992" alt="이인호 교수"></div>
+      <div class="plate"><img src="assets/pi.jpg" width="709" height="992" alt="이인호 교수" data-en-alt="Professor In Ho Lee"></div>
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59" fill="#EEF0F4" stroke="currentColor"/><circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-dasharray="1 4"/><text fill="currentColor" font-family="Barlow,sans-serif" font-weight="600" font-size="7.400"><textPath href="#seal-c" textLength="300" lengthAdjust="spacing">TRACE LAB · AEROSPACE ESTIMATION AND CONTROL SYSTEMS LABORATORY ·</textPath></text><image href="assets/symbol.png" x="33" y="35" width="54" height="48"/></svg>
     </div>
     <div>
-      <p class="eye">지도교수</p>
-      <h3>이인호<span>조교수</span></h3>
-      <ul class="chips" aria-label="전문 분야"><li>베이지안 필터링</li><li>다중표적추적</li><li>딥러닝 기반 객체 탐지 및 식별</li><li>영상처리</li><li>센서 신호처리</li><li>정보융합</li></ul>
+      <p class="eye"><l-k>지도교수</l-k><l-e>Principal Investigator</l-e></p>
+      <h3><l-k>이인호</l-k><l-e>In Ho Lee</l-e><span><l-k>조교수</l-k><l-e>Assistant Professor</l-e></span></h3>
+      <ul class="chips" aria-label="전문 분야" data-en="Areas of expertise"><li><l-k>베이지안 필터링</l-k><l-e>Bayesian filtering</l-e></li><li><l-k>다중표적추적</l-k><l-e>Multi-target tracking</l-e></li><li><l-k>딥러닝 기반 객체 탐지 및 식별</l-k><l-e>Deep-learning-based object detection and recognition</l-e></li><li><l-k>영상처리</l-k><l-e>Image processing</l-e></li><li><l-k>센서 신호처리</l-k><l-e>Sensor signal processing</l-e></li><li><l-k>정보융합</l-k><l-e>Information fusion</l-e></li></ul>
       <dl class="tbl">
-        <dt>소속</dt><dd>국립창원대학교 우주항공공학부</dd>
-        <dt>연구실</dt><dd>사천우주항공캠퍼스 206호 (경상남도 사천시 사남면 방지로 70)</dd>
-        <dt>주 전공</dt><dd>항공우주공학, 동역학 및 제어</dd>
-        <dt>세부 전공</dt><dd>비행·항법제어, 머신러닝, 신호처리, 비전 AI</dd>
-        <dt>담당 과목</dt><dd>자동제어, 비행역학</dd>
-        <dt>전자우편</dt><dd class="num">skylih@cwnu.ac.kr</dd>
-        <dt>전화</dt><dd class="num">055-852-3543</dd>
-        <dt>프로필</dt><dd><a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID 0000-0002-6186-4879</a></dd>
+        <dt><l-k>소속</l-k><l-e>Affiliation</l-e></dt><dd><l-k>국립창원대학교 우주항공공학부</l-k><l-e>School of Aerospace Engineering, Changwon National University</l-e></dd>
+        <dt><l-k>연구실</l-k><l-e>Office</l-e></dt><dd><l-k>사천우주항공캠퍼스 206호 (경상남도 사천시 사남면 방지로 70)</l-k><l-e>Room 206, Sacheon Aerospace Campus (70 Bangji-ro, Sanam-myeon, Sacheon-si, Gyeongsangnam-do, Republic of Korea)</l-e></dd>
+        <dt><l-k>주 전공</l-k><l-e>Field</l-e></dt><dd><l-k>항공우주공학, 동역학 및 제어</l-k><l-e>Aerospace engineering; dynamics and control</l-e></dd>
+        <dt><l-k>세부 전공</l-k><l-e>Specialization</l-e></dt><dd><l-k>비행·항법제어, 머신러닝, 신호처리, 비전 AI</l-k><l-e>Flight and navigation control, machine learning, signal processing, vision AI</l-e></dd>
+        <dt><l-k>담당 과목</l-k><l-e>Courses</l-e></dt><dd><l-k>자동제어, 비행역학</l-k><l-e>Automatic Control, Flight Dynamics</l-e></dd>
+        <dt><l-k>전자우편</l-k><l-e>Email</l-e></dt><dd class="num">skylih@cwnu.ac.kr</dd>
+        <dt><l-k>전화</l-k><l-e>Phone</l-e></dt><dd class="num"><l-k>055-852-3543</l-k><l-e>+82-55-852-3543</l-e></dd>
+        <dt><l-k>프로필</l-k><l-e>Profiles</l-e></dt><dd><a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID 0000-0002-6186-4879</a></dd>
       </dl>
     </div>
   </div>
   <div class="cv">
     <div>
-      <h3>학력</h3>
+      <h3><l-k>학력</l-k><l-e>Education</l-e></h3>
       <ul class="tl">
-        <li><time>2025.02</time>서울대학교 대학원<small>항공우주공학 박사</small></li>
-        <li><time>2015.02</time>한국항공대학교 대학원<small>항공우주 및 기계공학 석사</small></li>
-        <li><time>2010.02</time>한국항공대학교 공과대학<small>항공우주 및 기계공학 학사</small></li>
+        <li><time>2025.02</time><l-k>서울대학교 대학원</l-k><l-e>Seoul National University</l-e><small><l-k>항공우주공학 박사</l-k><l-e>Ph.D. in Aerospace Engineering</l-e></small></li>
+        <li><time>2015.02</time><l-k>한국항공대학교 대학원</l-k><l-e>Korea Aerospace University</l-e><small><l-k>항공우주 및 기계공학 석사</l-k><l-e>M.S. in Aerospace and Mechanical Engineering</l-e></small></li>
+        <li><time>2010.02</time><l-k>한국항공대학교 공과대학</l-k><l-e>Korea Aerospace University</l-e><small><l-k>항공우주 및 기계공학 학사</l-k><l-e>B.S. in Aerospace and Mechanical Engineering</l-e></small></li>
       </ul>
-      <h3 style="margin-top:24px">수상</h3>
+      <h3 style="margin-top:24px"><l-k>수상</l-k><l-e>Awards</l-e></h3>
       <ul class="tl">
         <li><time>2024.10.31</time>Outstanding Paper, ICCAS 2024<small>“Integrating Detection and Tracking of Infrared Aerial Targets with Random Finite Sets”</small></li>
       </ul>
     </div>
     <div>
-      <h3>경력</h3>
+      <h3><l-k>경력</l-k><l-e>Experience</l-e></h3>
       <ul class="tl">
-        <li class="now"><time>2026.11–현재</time>국립창원대학교<small>조교수</small></li>
-        <li><time>2025.07–2026.10</time>한국생산기술연구원<small>선임연구원</small></li>
-        <li><time>2025.03–2025.07</time>한국과학기술연구원<small>박사후연구원</small></li>
-        <li><time>2024.09–2025.02</time>충남대학교<small>강사 (비행역학)</small></li>
-        <li><time>2015–2021</time>한화에어로스페이스<small>선임연구원</small></li>
-        <li><time>2010–2013</time>공군 장교<small>방공포병 유도탄 사격통제장교</small></li>
+        <li class="now"><time>2026.11–<l-k>현재</l-k><l-e>present</l-e></time><l-k>국립창원대학교</l-k><l-e>Changwon National University</l-e><small><l-k>조교수</l-k><l-e>Assistant Professor</l-e></small></li>
+        <li><time>2025.07–2026.10</time><l-k>한국생산기술연구원</l-k><l-e>Korea Institute of Industrial Technology (KITECH)</l-e><small><l-k>선임연구원</l-k><l-e>Senior Researcher</l-e></small></li>
+        <li><time>2025.03–2025.07</time><l-k>한국과학기술연구원</l-k><l-e>Korea Institute of Science and Technology (KIST)</l-e><small><l-k>박사후연구원</l-k><l-e>Postdoctoral Researcher</l-e></small></li>
+        <li><time>2024.09–2025.02</time><l-k>충남대학교</l-k><l-e>Chungnam National University</l-e><small><l-k>강사 (비행역학)</l-k><l-e>Lecturer (Flight Dynamics)</l-e></small></li>
+        <li><time>2015–2021</time><l-k>한화에어로스페이스</l-k><l-e>Hanwha Aerospace</l-e><small><l-k>선임연구원</l-k><l-e>Senior Researcher</l-e></small></li>
+        <li><time>2010–2013</time><l-k>공군 장교</l-k><l-e>Republic of Korea Air Force officer</l-e><small><l-k>방공포병 유도탄 사격통제장교</l-k><l-e>Missile fire control officer, air defense artillery</l-e></small></li>
       </ul>
     </div>
   </div>
   <div class="box">
     <svg viewBox="0 0 640 640" aria-hidden="true"><g transform="translate(320 320) rotate(-32)" fill="none" stroke="#F3E8C8" stroke-opacity=".14" stroke-width="1.500"><ellipse rx="300" ry="160"/><ellipse rx="225" ry="112"/><ellipse rx="150" ry="66"/></g></svg>
-    <h3>대학원생·학부 연구생</h3>
-    <div><p>대학원생과 학부 연구생은 별도의 화면에서 소개한다. 본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집하고 있다.</p><div class="btns"><a class="btn pri" href="#people-members"><i aria-hidden="true"></i>구성원 소개 보기</a><a class="btn line" href="#contact">문의 방법 보기</a></div></div>
+    <h3><l-k>대학원생·학부 연구생</l-k><l-e>Graduate and Undergraduate Researchers</l-e></h3>
+    <div><p><l-k>대학원생과 학부 연구생은 별도의 화면에서 소개한다. 본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집하고 있다.</l-k><l-e>Graduate students and undergraduate researchers are introduced on a separate screen. The laboratory is recruiting graduate students and undergraduate researchers interested in estimation theory, flight control and computer vision.</l-e></p><div class="btns"><a class="btn pri" href="#people-members"><i aria-hidden="true"></i><l-k>구성원 소개 보기</l-k><l-e>Meet the members</l-e></a><a class="btn line" href="#contact"><l-k>문의 방법 보기</l-k><l-e>How to inquire</l-e></a></div></div>
   </div>
   </div>
   <div id="p-members" class="ptab" hidden></div>
@@ -660,29 +704,29 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 
 <!-- PUBLICATIONS -->
 <section id="v-publications" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Publications</span><h2 class="title">논문·특허</h2><i class="fl"></i></div><p>논문과 특허는 연도별로 묶어 일자의 역순으로 싣는다. 전체 목록과 인용 정보는 <a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> 및 <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID</a> 프로필에서 확인할 수 있다.</p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>Publications</l-k><l-e lang="ko">논문·특허</l-e></span><h2 class="title"><l-k>논문·특허</l-k><l-e>Publications</l-e></h2><i class="fl"></i></div><p><l-k>논문과 특허는 연도별로 묶어 일자의 역순으로 싣는다. 전체 목록과 인용 정보는 <a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar</a> 및 <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID</a> 프로필에서 확인할 수 있다.</l-k><l-e>Papers and patents are grouped by year in reverse chronological order. The full list and citation data are available on the <a href="https://scholar.google.com/citations?user=jQnZyYYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0002-6186-4879" target="_blank" rel="noopener">ORCID</a> profiles.</l-e></p></div>
   <div class="tools">
-    <div class="filter" id="filter" role="group" aria-label="실적 구분"></div>
-    <div class="years" id="years" role="group" aria-label="연도 이동"></div>
+    <div class="filter" id="filter" role="group" aria-label="실적 구분" data-en="Publication type"></div>
+    <div class="years" id="years" role="group" aria-label="연도 이동" data-en="Jump to year"></div>
   </div>
   <div id="pubs"></div>
-  <p class="note">논문의 서지 정보는 Crossref 등록 기록에, 특허의 출원 정보는 지도교수 프로필에 따른다.</p>
+  <p class="note"><l-k>논문의 서지 정보는 Crossref 등록 기록에, 특허의 출원 정보는 지도교수 프로필에 따른다.</l-k><l-e>Bibliographic data for papers follow Crossref records, and patent application data follow the principal investigator’s profile. Patent titles are unofficial translations from Korean.</l-e></p>
 </div></section>
 
 <!-- LECTURES -->
 <section id="v-lectures" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Lectures</span><h2 class="title">강의</h2><i class="fl"></i></div><p>지도교수가 담당하는 교과목과 과목별 정보, 강의 자료를 싣는다.</p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>Lectures</l-k><l-e lang="ko">강의</l-e></span><h2 class="title"><l-k>강의</l-k><l-e>Lectures</l-e></h2><i class="fl"></i></div><p><l-k>지도교수가 담당하는 교과목과 과목별 정보, 강의 자료를 싣는다.</l-k><l-e>Courses taught by the principal investigator, with course information and lecture materials.</l-e></p></div>
   <div class="crs-g" id="courses"></div>
   <div class="past">
-    <h3>이전 강의 경력</h3>
-    <ul class="tl"><li><time>2024.09–2025.02</time>충남대학교<small>비행역학 (강사)</small></li></ul>
+    <h3><l-k>이전 강의 경력</l-k><l-e>Previous teaching</l-e></h3>
+    <ul class="tl"><li><time>2024.09–2025.02</time><l-k>충남대학교</l-k><l-e>Chungnam National University</l-e><small><l-k>비행역학 (강사)</l-k><l-e>Flight Dynamics (Lecturer)</l-e></small></li></ul>
   </div>
-  <p class="note">담당 교과목은 국립창원대학교 우주항공공학부 교수진 안내에 따른다.</p>
+  <p class="note"><l-k>담당 교과목은 국립창원대학교 우주항공공학부 교수진 안내에 따른다.</l-k><l-e>Courses follow the faculty directory of the School of Aerospace Engineering, Changwon National University.</l-e></p>
 </div></section>
 
 <!-- NEWS -->
 <section id="v-news" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">News</span><h2 class="title">소식</h2><i class="fl"></i></div><p>논문 게재, 특허 출원, 수상, 구성원 변동 사항을 기록한다. <span class="wide">항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</span></p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>News</l-k><l-e lang="ko">소식</l-e></span><h2 class="title"><l-k>소식</l-k><l-e>News</l-e></h2><i class="fl"></i></div><p><l-k>논문 게재, 특허 출원, 수상, 구성원 변동 사항을 기록한다.</l-k><l-e>A record of publications, patent applications, awards and changes in membership.</l-e> <span class="wide"><l-k>항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</l-k><l-e>Select an item to show its details and figure on the right.</l-e></span></p></div>
   <div class="newsg">
     <ul class="nrows" id="news-all"></ul>
     <div class="nview stack" id="news-view" aria-live="polite"></div>
@@ -691,38 +735,38 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 
 <!-- GALLERY -->
 <section id="v-gallery" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Gallery</span><h2 class="title">갤러리</h2><i class="fl"></i></div><p>연구 활동과 연구실 행사의 사진을 싣는다. 사진은 선택하면 확대된다.</p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>Gallery</l-k><l-e lang="ko">갤러리</l-e></span><h2 class="title"><l-k>갤러리</l-k><l-e>Gallery</l-e></h2><i class="fl"></i></div><p><l-k>연구 활동과 연구실 행사의 사진을 싣는다. 사진은 선택하면 확대된다.</l-k><l-e>Photographs of research activities and laboratory events. Select a photograph to enlarge it.</l-e></p></div>
   <div id="albums"></div>
-  <p class="note">연구실 MT와 행사의 사진은 개최 후 이 면에 추가한다.</p>
+  <p class="note"><l-k>연구실 MT와 행사의 사진은 개최 후 이 면에 추가한다.</l-k><l-e>Photographs of laboratory retreats and events will be added here after they take place.</l-e></p>
 </div></section>
 
 <!-- CONTACT -->
 <section id="v-contact" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">Contact</span><h2 class="title">연락처</h2><i class="fl"></i></div><p>연구 협력, 대학원 진학, 학부 연구 참여에 관한 문의는 전자우편으로 접수한다.</p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>Contact</l-k><l-e lang="ko">연락처</l-e></span><h2 class="title"><l-k>연락처</l-k><l-e>Contact</l-e></h2><i class="fl"></i></div><p><l-k>연구 협력, 대학원 진학, 학부 연구 참여에 관한 문의는 전자우편으로 접수한다.</l-k><l-e>Inquiries about research collaboration, graduate admission and undergraduate research are received by email.</l-e></p></div>
   <div class="two">
     <div>
       <dl class="tbl">
-        <dt>연구실</dt><dd>TRACE Lab (항공우주 추정 제어 시스템 연구실)</dd>
-        <dt>소속</dt><dd>국립창원대학교 우주항공공학부</dd>
-        <dt>지도교수</dt><dd>이인호 조교수</dd>
-        <dt>위치</dt><dd>국립창원대학교 사천우주항공캠퍼스 206호</dd>
-        <dt>주소</dt><dd>경상남도 사천시 사남면 방지로 70</dd>
-        <dt>전자우편</dt><dd class="num"><a href="mailto:skylih@cwnu.ac.kr">skylih@cwnu.ac.kr</a></dd>
-        <dt>전화</dt><dd class="num">055-852-3543</dd>
+        <dt><l-k>연구실</l-k><l-e>Laboratory</l-e></dt><dd><l-k>TRACE Lab (항공우주 추정 제어 시스템 연구실)</l-k><l-e>TRACE Lab (Aerospace Estimation and Control Systems Laboratory)</l-e></dd>
+        <dt><l-k>소속</l-k><l-e>Affiliation</l-e></dt><dd><l-k>국립창원대학교 우주항공공학부</l-k><l-e>School of Aerospace Engineering, Changwon National University</l-e></dd>
+        <dt><l-k>지도교수</l-k><l-e>Principal investigator</l-e></dt><dd><l-k>이인호 조교수</l-k><l-e>In Ho Lee, Assistant Professor</l-e></dd>
+        <dt><l-k>위치</l-k><l-e>Location</l-e></dt><dd><l-k>국립창원대학교 사천우주항공캠퍼스 206호</l-k><l-e>Room 206, Sacheon Aerospace Campus, Changwon National University</l-e></dd>
+        <dt><l-k>주소</l-k><l-e>Address</l-e></dt><dd><l-k>경상남도 사천시 사남면 방지로 70</l-k><l-e>70 Bangji-ro, Sanam-myeon, Sacheon-si, Gyeongsangnam-do, Republic of Korea</l-e></dd>
+        <dt><l-k>전자우편</l-k><l-e>Email</l-e></dt><dd class="num"><a href="mailto:skylih@cwnu.ac.kr">skylih@cwnu.ac.kr</a></dd>
+        <dt><l-k>전화</l-k><l-e>Phone</l-e></dt><dd class="num"><l-k>055-852-3543</l-k><l-e>+82-55-852-3543</l-e></dd>
       </dl>
-      <div class="maps"><a class="btn pri sm" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">네이버 지도에서 보기</a><a class="btn pri sm" href="https://map.kakao.com/link/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
-      <p class="note">호실과 전화번호는 국립창원대학교 우주항공공학부 교수진 안내에 따른다. 주소는 사천우주항공캠퍼스가 자리한 사천 산업단지 복합문화센터의 도로명 주소이다.</p>
+      <div class="maps"><a class="btn pri sm only-en" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">View on Google Maps</a><a class="btn pri sm" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener"><l-k>네이버 지도에서 보기</l-k><l-e>View on Naver Map</l-e></a><a class="btn pri sm only-ko" href="https://map.kakao.com/link/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%82%AC%EC%B2%9C%EC%8B%9C%20%EC%82%AC%EB%82%A8%EB%A9%B4%20%EB%B0%A9%EC%A7%80%EB%A1%9C%2070" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+      <p class="note"><l-k>호실과 전화번호는 국립창원대학교 우주항공공학부 교수진 안내에 따른다. 주소는 사천우주항공캠퍼스가 자리한 사천 산업단지 복합문화센터의 도로명 주소이다.</l-k><l-e>The room and telephone number follow the faculty directory of the School of Aerospace Engineering, Changwon National University. The address is the street address of the Sacheon Industrial Complex Culture Center, which houses the Sacheon Aerospace Campus.</l-e></p>
     </div>
     <div>
-      <img class="lockup" src="assets/logo_lockup_t.png" width="735" height="826" alt="TRACE LAB, Aerospace Estimation and Control Systems Laboratory 로고" loading="lazy">
+      <img class="lockup" src="assets/logo_lockup_t.png" width="735" height="826" alt="TRACE LAB, Aerospace Estimation and Control Systems Laboratory 로고" data-en-alt="TRACE LAB, Aerospace Estimation and Control Systems Laboratory logo" loading="lazy">
       <div class="side frame">
-        <h3>진학 문의 시 첨부 자료</h3>
+        <h3><l-k>진학 문의 시 첨부 자료</l-k><l-e>Documents to attach to an admission inquiry</l-e></h3>
         <ul>
-          <li>이력서 (연구 및 프로젝트 경험 포함)</li>
-          <li>학부 및 대학원 성적증명서</li>
-          <li>관심 연구 축과 지원 동기를 기술한 1쪽 분량의 문서</li>
+          <li><l-k>이력서 (연구 및 프로젝트 경험 포함)</l-k><l-e>Curriculum vitae (including research and project experience)</l-e></li>
+          <li><l-k>학부 및 대학원 성적증명서</l-k><l-e>Undergraduate and graduate transcripts</l-e></li>
+          <li><l-k>관심 연구 축과 지원 동기를 기술한 1쪽 분량의 문서</l-k><l-e>A one-page statement of the research axis of interest and the motivation for applying</l-e></li>
         </ul>
-        <p>본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집한다. 선형대수, 확률론, 제어공학의 기초 지식과 C++ 또는 Python 구현 경험이 요구된다.</p>
+        <p><l-k>본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집한다. 선형대수, 확률론, 제어공학의 기초 지식과 C++ 또는 Python 구현 경험이 요구된다.</l-k><l-e>The laboratory recruits graduate students and undergraduate researchers interested in estimation theory, flight control and computer vision. A basic knowledge of linear algebra, probability theory and control engineering, and implementation experience in C++ or Python, are required.</l-e></p>
       </div>
     </div>
   </div>
@@ -731,17 +775,17 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 
 <footer><div class="wrap">
   <img class="f-l" src="assets/symbol_light.png" width="480" height="428" alt=""><img class="f-d" src="assets/symbol.png" width="480" height="428" alt="">
-  <div><span class="wm"><b>TRACE</b> LAB</span>Aerospace Estimation and Control Systems Laboratory<br>국립창원대학교 우주항공공학부, 경상남도 사천시 사남면 방지로 70</div>
+  <div><span class="wm"><b>TRACE</b> LAB</span>Aerospace Estimation and Control Systems Laboratory<br><l-k>국립창원대학교 우주항공공학부, 경상남도 사천시 사남면 방지로 70</l-k><l-e>School of Aerospace Engineering, Changwon National University<br>70 Bangji-ro, Sanam-myeon, Sacheon-si, Gyeongsangnam-do, Republic of Korea</l-e></div>
   <div class="r">Tracking, Referenced navigation, Aerospace Control and Estimation</div>
 </div></footer>
 
 <div class="curtain" id="curtain" aria-hidden="true"><b></b><small></small><i></i></div>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="도판과 영상 보기">
-  <div class="lb-bar"><span class="num fg2" id="lb-count"></span><button type="button" class="chip" id="lb-x">닫기</button></div>
-  <button type="button" class="disc" id="lb-p" aria-label="이전 도판"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12l-8-6z" fill="currentColor" stroke="none"/></svg></button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="도판과 영상 보기" data-en="Figure and video viewer">
+  <div class="lb-bar"><span class="num fg2" id="lb-count"></span><button type="button" class="chip" id="lb-x"><l-k>닫기</l-k><l-e>Close</l-e></button></div>
+  <button type="button" class="disc" id="lb-p" aria-label="이전 도판" data-en="Previous figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12l-8-6z" fill="currentColor" stroke="none"/></svg></button>
   <figure><img id="lb-img" alt=""><video id="lb-vid" controls playsinline loop muted preload="metadata" hidden></video><figcaption id="lb-cap"></figcaption></figure>
-  <button type="button" class="disc" id="lb-n" aria-label="다음 도판"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l8-6z" fill="currentColor" stroke="none"/></svg></button>
+  <button type="button" class="disc" id="lb-n" aria-label="다음 도판" data-en="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l8-6z" fill="currentColor" stroke="none"/></svg></button>
 </div>
 
 <script>
@@ -750,58 +794,190 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R='assets/r/';
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 언어
+   한국어(ko)가 기본이며 상단 오른쪽 끝의 선택 칸으로 영어(en)를 고른다. 두 언어의 글은 <l-k>와 <l-e>에 함께 싣고,
+   html[lang]에 따라 한쪽만 보인다(CSS). 주소의 ?lang=en과 저장된 선택(localStorage)이 처음 언어를 정한다(<head>의 스크립트).
+   E는 한국어 문장을 열쇠로 하는 영어 문장의 표이다. 표에 없는 문장은 한국어 그대로 보이므로, 문장을 더하거나 고치면 표에도 같은 열쇠로 적는다.
+   도판의 영어 제목과 설명은 F의 te와 de에 적는다.
+   T(문장)은 표를 찾아 두 언어의 글을, P(한국어, 영어)는 주어진 두 글을 낸다. AL과 ALT는 aria-label과 alt를 두 언어로 낸다. */
+let L=root.lang==='en'?'en':'ko';
+const E={
+ "영상 기반 표적 탐지·인식":"Vision-based target detection and recognition",
+ "전자광학·적외선 영상에서 공중 및 지상 표적을 검출하고 식별한다.":"Aerial and ground targets are detected and recognized in electro-optical and infrared imagery.",
+ "탑재 영상 센서의 관측은 추정 계통의 입력이 된다. 본 축은 소형·원거리 표적의 검출, 검출 결과의 불확실성 정량화, 탑재 컴퓨터에서의 실시간 추론을 다룬다.":"Observations from onboard imaging sensors are the input to the estimation chain. This axis addresses the detection of small and distant targets, the quantification of detection uncertainty, and real-time inference on onboard computers.",
+ "적외선 소형 표적 검출: 밀도 기반 군집화, 경량 U-Net, 하이브리드 신경망":"Infrared small-target detection: density-based clustering, lightweight <span style=\"white-space:nowrap\">U-Net</span>, hybrid networks",
+ "적외선 영상 초해상화와 SAR 영상 변환 기반 자동표적인식":"Infrared image super-resolution, and automatic target recognition based on SAR image translation",
+ "검출 신뢰도와 측정 잡음 모델의 연계 및 탑재 실시간 추론":"Linking detection confidence to measurement-noise models, and onboard real-time inference",
+ "군집화 기반 검출의 단계":"Stages of clustering-based detection",
+ "검출 성능 비교":"Detection performance comparison",
+ "SAR 자동표적인식":"SAR automatic target recognition",
+ "다수 표적의 군집화 검출":"Clustering-based detection of multiple targets",
+ "베이지안 상태추정·다중표적추적":"Bayesian state estimation and multi-target tracking",
+ "잡음과 오경보가 섞인 관측으로부터 표적의 상태와 개수를 추정한다.":"The states and the number of targets are estimated from observations corrupted by noise and false alarms.",
+ "본 축은 연구실의 이론적 근간이다. 관측이 누적됨에 따라 사후분포의 공분산이 수렴하는 필터의 거동을 해석하고, 부분 윤곽 관측으로부터 표적의 타원형 형상을 추정하는 확장표적추적으로 확장한다.":"This axis is the theoretical foundation of the laboratory. It analyzes the behavior of filters whose posterior covariance converges as observations accumulate, and extends to extended object tracking, in which the elliptical extent of a target is estimated from partial contour observations.",
+ "상호작용 다중모델(IMM) 필터의 적응형 전이확률행렬":"Adaptive transition probability matrices for the interacting multiple model (IMM) filter",
+ "다중표적 평활과 트랙렛 연관":"Multi-target smoothing and tracklet association",
+ "확장표적추적: 부분 윤곽 관측으로부터의 타원 형상 추정":"Extended object tracking: elliptical extent estimation from partial contour observations",
+ "적외선 영상에서의 표적 추적":"Target tracking in infrared imagery",
+ "가시광 영상에서의 다중표적 추적":"Multi-target tracking in visible imagery",
+ "INS·지도 참조 절대항법":"INS and map-referenced absolute navigation",
+ "위성항법이 제한되는 환경에서 기준 지도와의 대조로 절대 위치를 얻는다.":"Where satellite navigation is limited, absolute position is obtained by comparison with reference maps.",
+ "관성항법의 누적 오차는 외부 기준에 의해 보정되어야 한다. 본 축은 지형 고도, 위성 영상, 해안선 등 기준 지도와 탑재 센서 관측을 정합하여 절대 위치를 산출하고 이를 관성항법과 결합한다.":"The accumulated error of inertial navigation must be corrected by an external reference. This axis computes absolute position by matching onboard sensor observations to reference maps such as terrain elevation, satellite imagery and coastlines, and fuses it with inertial navigation.",
+ "영상 정합 기반 절대위치 추정과 통합 항법해 생성":"Absolute position estimation by image matching, and generation of an integrated navigation solution",
+ "지형·영상 참조 항법과 신뢰도 적응 필터":"Terrain- and image-referenced navigation with confidence-adaptive filtering",
+ "위성항법 음영 환경에서의 무결성 평가":"Integrity assessment in GNSS-denied environments",
+ "비행체 플랫폼·비행제어":"Flight platforms and flight control",
+ "추정 결과를 유도·제어 루프에 환류하여 자율 비행을 실현한다.":"Estimates are fed back into the guidance and control loop to achieve autonomous flight.",
+ "본 축은 연구실의 현재 확장 방향이다. 추정 불확실성을 고려한 유도·제어 법칙을 설계하고, 무인 비행체 플랫폼에 탑재하여 비행시험으로 검증한다.":"This axis is the current direction of expansion of the laboratory. Guidance and control laws that account for estimation uncertainty are designed, implemented on unmanned aircraft platforms and validated in flight tests.",
+ "고정익·회전익 무인기의 비행제어 법칙 설계":"Flight control law design for fixed-wing and rotary-wing UAVs",
+ "추정 불확실성을 고려한 유도 및 경로 계획":"Guidance and path planning under estimation uncertainty",
+ "드론 추진 계통의 성능 예측, HILS 및 비행시험 기반 검증":"Performance prediction of drone propulsion systems, and validation by HILS and flight tests",
+ "영상 기반 지상 표적 추적 유도 제어":"Vision-based guidance and control for ground-target tracking",
+ "쿼드콥터 플랫폼 제작":"Building the quadcopter platform",
+ "도판은 선택하면 확대되며, 재생 표시가 있는 항목은 영상이다.":"Select a figure to enlarge it; items with a play mark are videos.",
+ "가시광":"Visible",
+ "적외선":"Infrared",
+ "무인기의 적외선 영상":"Infrared image of a UAV",
+ "같은 장면의 가시광 영상":"Visible image of the same scene",
+ "가시광 영상과 적외선 영상의 경계 위치":"Position of the boundary between the visible and infrared images",
+ "장면":"Scene",
+ "<b>무인기의 가시광·적외선 영상 쌍.</b> 같은 장면을 두 대역에서 촬영한 것이며, 경계를 좌우로 옮겨 무인기가 나타나는 양상을 비교한다.":"<b>Visible and infrared image pairs of a UAV.</b> The same scene is captured in two bands; move the boundary left and right to compare how the UAV appears.",
+ "재생":"Play",
+ "멈춤":"Pause",
+ "영상 재생":"Play video",
+ "영상 멈춤":"Pause video",
+ "확대":"Enlarge",
+ "관련 논문":"Related publications",
+ "현재":"Now",
+ "종료":"completed",
+ "진행 중":"ongoing",
+ "인공지능 비행제어 특화연구실: 인공지능 기반 표적 정보 감지 및 추적 기술 연구":"Specialized Research Laboratory for AI Flight Control: AI-based sensing and tracking of target information",
+ "광역방어 특화센터: 표적정보 융합 및 정밀궤적 추정 기술 연구":"Specialized Research Center for Wide-Area Defense: target information fusion and precise trajectory estimation",
+ "안전하고 신뢰받을 수 있는 XAI 기반의 로봇 워크셀 안전 센서 및 제어모듈 개발":"Development of XAI-based safety sensors and control modules for safe and trustworthy robot workcells",
+ "저품위 니켈광으로부터 니켈원료 제조공정 개발 및 공정부산물 처리기술 개발":"Development of a process for producing nickel feedstock from low-grade nickel ore, and of treatment technology for process by-products",
+ "무인이동체의 자율성 향상을 위한 영상기반 환경 적응형 절대 항법 기술 개발":"Development of vision-based, environment-adaptive absolute navigation for improved autonomy of unmanned vehicles",
+ "자원안보 대응 한국형 텅스텐 생산 통합기술 개발 및 실증":"Development and demonstration of integrated Korean tungsten production technology for resource security",
+ "중소형 공장을 위한 유연생산 실증 작업장 개발":"Development of a flexible-manufacturing demonstration workshop for small and medium-sized factories",
+ "최근 소식":"Latest news",
+ "연구실 홈페이지 개설":"Laboratory website launched",
+ "TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.":"The research areas, members and publication list of TRACE Lab are now public.",
+ "이인호 교수, 국립창원대학교 우주항공공학부 부임":"Prof. In Ho Lee joins the School of Aerospace Engineering, Changwon National University",
+ "한국생산기술연구원 선임연구원을 거쳐 조교수로 부임하였다.":"He was appointed Assistant Professor after serving as a Senior Researcher at the Korea Institute of Industrial Technology.",
+ "특허 출원: 영상 정합 기반 절대위치 추정 방법":"Patent application: absolute position estimation based on image matching",
+ "영상 정합 기반 절대위치 추정 방법 및 이를 이용한 통합 항법해 생성 방법 (출원번호 10-2026-0148604)":"Method for absolute position estimation based on image matching, and method for generating an integrated navigation solution using the same (application no. 10-2026-0148604)",
+ "Actuators 논문 게재":"Paper published in Actuators",
+ "Mathematics 논문 게재":"Paper published in Mathematics",
+ "International Journal of Control, Automation and Systems 논문 게재":"Paper published in International Journal of Control, Automation and Systems",
+ "ICCAS 2024 Outstanding Paper 수상":"Outstanding Paper award at ICCAS 2024",
+ "IEEE Access 논문 게재":"Paper published in IEEE Access",
+ "IEEE Geoscience and Remote Sensing Letters 논문 게재":"Paper published in IEEE Geoscience and Remote Sensing Letters",
+ "IEEE Transactions on Geoscience and Remote Sensing 논문 게재":"Paper published in IEEE Transactions on Geoscience and Remote Sensing",
+ "강의 자료":"Lecture materials",
+ "공지":"Announcements",
+ "과목 정보와 강의 자료는 아직 등록되지 않았다.":"Course information and lecture materials have not been posted yet.",
+ "연구 활동":"Research activity",
+ "행사":"Event",
+ "MT":"Retreat",
+ "쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.":"The build process of the quadcopter, from preparing the parts to installing the onboard computer.",
+ "기체 구성 부품":"Airframe components",
+ "프레임과 모터의 조립":"Assembling the frame and motors",
+ "조립된 기체":"Assembled airframe",
+ "탑재 컴퓨터와 전원 모듈":"Onboard computer and power module",
+ "이전 사진":"Previous photo",
+ "다음 사진":"Next photo",
+ "사진":"Photos",
+ "등록된 사진이 아직 없다.":"No photographs have been posted yet.",
+ "전체":"All",
+ "학술지":"Journal",
+ "학술대회":"Conference",
+ "특허":"Patent",
+ "연도":"Year",
+ "대학원생":"Graduate Students",
+ "학부 연구생":"Undergraduate Researchers",
+ "졸업생":"Alumni",
+ "석사과정과 박사과정의 대학원생이다.":"Graduate students in the master’s and doctoral programs.",
+ "학부 과정에서 연구에 참여하는 학생이다.":"Undergraduate students taking part in research.",
+ "연구실을 거쳐 간 졸업생이다.":"Graduates of the laboratory.",
+ "석사과정·박사과정":"M.S. and Ph.D. students",
+ "박사과정":"Ph.D. student",
+ "석사과정":"M.S. student",
+ "석박사통합과정":"Integrated M.S.–Ph.D. student",
+ "모집 중":"Open position",
+ "문의 방법 보기":"How to inquire",
+ "명단은 구성원의 합류 시점에 맞추어 기재한다.":"Members will be listed as they join the laboratory.",
+ "다음 장면":"Next scene",
+ "처음으로":"Back to start",
+ "홈":"Home",
+ "연구 분야":"Research",
+ "구성원":"People",
+ "논문·특허":"Publications",
+ "강의":"Lectures",
+ "소식":"News",
+ "갤러리":"Gallery",
+ "연락처":"Contact",
+ "자동제어":"Automatic Control",
+ "비행역학":"Flight Dynamics"
+};
+const en=s=>E[s]??s;
+const D=(k,e)=>`<l-k>${k}</l-k><l-e>${e}</l-e>`;
+const P=(k,e)=>e&&e!==k?D(k,e):k;
+const T=s=>P(s,E[s]);
+const AL=(k,e)=>` aria-label="${L==='en'?e:k}" data-ko="${k}" data-en="${e}"`;
+const ALT=(k,e)=>` alt="${L==='en'?e:k}" data-ko-alt="${k}" data-en-alt="${e}"`;
 const TRI_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12l-8-6z" fill="currentColor" stroke="none"/></svg>';
 const TRI_R='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l8-6z" fill="currentColor" stroke="none"/></svg>';
 const CHEV='<svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 3l20 15L42 3"/><path d="M13 3l9 6.8L31 3"/></svg>';
 const RET='<svg class="ret" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
 const SEAL='<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59" fill="none" stroke="currentColor"/><circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-dasharray="1 4"/><text fill="currentColor" font-family="Barlow,sans-serif" font-weight="600" font-size="7.4"><textPath href="#seal-c" textLength="300" lengthAdjust="spacing">TRACE LAB · AEROSPACE ESTIMATION AND CONTROL SYSTEMS LABORATORY ·</textPath></text><image href="assets/symbol.png" x="33" y="35" width="54" height="48"/></svg>';
 
-/* figure registry: t 제목, d 설명 */
+/* figure registry: t 제목, d 설명, te 영어 제목, de 영어 설명 */
 const F={
- ir_grid:{src:'ir_grid.jpg',w:463,h:463,fit:'cover',t:'적외선 소형 표적 영상',d:'표적은 수 화소 크기이며 구름, 건물, 수목 등의 클러터 속에 놓인다.'},
- ir_pipeline:{src:'ir_pipeline.webp',w:1500,h:978,t:'소형 표적 검출 절차',d:'증강 강도와 밀도 기반 군집화(DBSCAN)로 전처리, 영역 인식, 표적 선별을 수행한다.'},
- ir_surface:{src:'ir_surface.webp',w:1500,h:902,t:'표적 주변의 강도 분포',d:'강도를 3차원 곡면과 2차원 지도로 나타낸 것이며 점선 원은 표적 위치이다.'},
- ir_cluster:{src:'ir_cluster.webp',w:1300,h:1083,t:'강도 분포와 군집화 결과',d:'(a)는 단일 첨두가 나타나는 단순 배경, (b)는 다수의 군집이 형성되는 구름 배경이다.'},
- ir_objects:{src:'ir_objects.jpg',w:526,h:313,fit:'cover',t:'객체 후보의 분류',d:'군집화로 분류된 객체 후보를 경계 상자로 표시한다.'},
- net_hybrid:{src:'net_hybrid.webp',w:1600,h:687,t:'하이브리드 신경망의 구조',d:'계층적 다중 패치 특징 부호기, 복호기, 심층 감독으로 구성된다.'},
- net_multipatch:{src:'net_multipatch.webp',w:1600,h:620,t:'계층적 다중 패치 분할',d:'(a)는 4배에서 32배에 이르는 패치 분할, (b)는 특징 텐서의 재구성이다.'},
- gan_arch:{src:'gan_arch.webp',w:1500,h:706,t:'적외선 영상 생성 신경망',d:'가시광 영상으로부터 적외선 영상을 생성하는 생성기와 판별기의 구조이다.'},
- sar_geometry:{src:'sar_geometry.webp',w:1500,h:809,t:'SAR와 광학 카메라의 영상 획득 기하',d:'두 센서의 관측 기하를 나란히 비교한다.'},
- sar_pairs:{src:'sar_pairs.jpg',w:1205,h:717,t:'SAR 영상과 가상 광학 영상의 쌍',d:'BTR70, 2S1, M35의 세 표적을 나타낸다.'},
- sar_pipeline:{src:'sar_pipeline.webp',w:1472,h:851,t:'SAR 자동표적인식 절차',d:'SAR 영상을 가상 광학 영상으로 변환한 뒤 식별한다.'},
- sar_detect:{src:'sar_detect.jpg',w:1100,h:1221,fit:'cover',t:'SAR 표적 검출 및 식별 결과',d:'장면 안에서 검출된 표적의 위치와 식별 결과를 표시한다.'},
- trk_frames:{src:'trk_frames.jpg',w:1600,h:363,t:'적외선 영상 열에서의 다중표적 추적',d:'k = 100에서 400까지 근접한 두 표적을 추적한 결과이다.'},
- trk_labels:{src:'trk_labels.webp',w:1500,h:906,t:'트랙 레이블 연관',d:'각 열은 한 시점의 관측 집합이며 같은 색의 표식은 동일 트랙에 속한다.'},
- trk_smooth:{src:'trk_smooth.webp',w:830,h:635,t:'순방향 트랙과 평활 트랙의 비교',d:'순방향 추정 결과와 역방향 평활 결과를 함께 나타낸다.'},
- nav_trn:{src:'nav_trn.jpg',w:1600,h:900,fit:'cover',t:'지형 참조 항법의 개념도',d:'카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합한다.'},
- nav_coast:{src:'nav_coast.jpg',w:1600,h:893,fit:'cover',t:'영상 기반 절대항법의 개념도',d:'위성 지도 및 해안선 정합과 관성항법의 결합을 나타낸다.'},
- flight_path:{src:'flight_path.webp',w:1600,h:910,t:'비행시험의 3차원 비행 궤적',d:'활주로를 기준으로 한 북, 동, 고도 좌표에서 기체의 경로를 나타낸다.'},
- flight_uav:{src:'flight_uav.jpg',w:1172,h:781,fit:'cover',t:'비행 중인 고정익 무인기',d:'비행시험 중인 기체이다.'},
- flight_runway:{src:'flight_card.jpg',w:1242,h:828,fit:'cover',t:'탑재 카메라의 활주로 영상',d:'비행시험 중 탑재 카메라가 촬영한 활주로와 주변 지형이다.'},
- ir_dbscan:{src:'ir_dbscan.webp',w:721,h:707,t:'밀도 기반 군집화의 원리',d:'반경 ε 안의 이웃 점 수에 따라 점들을 군집 C1, C2, C3와 잡음점으로 구분한다.'},
- ir_blocks:{src:'ir_blocks.webp',w:1600,h:850,t:'표적 블록과 배경 블록의 구성',d:'중앙의 표적 블록 T1–T16과 이를 둘러싼 여덟 배경 블록으로 영상을 나눈다. (a)와 (b)는 서로 다른 배경의 예이다.'},
- ir_intensity:{src:'ir_intensity.webp',w:537,h:310,t:'강도 지도의 예',d:'같은 장면에 대한 두 가지 지도이며 표적은 중앙의 점으로 나타난다.'},
- ir_regions:{src:'ir_regions.webp',w:796,h:532,fit:'cover',t:'여섯 장면의 군집화 결과',d:'군집으로 분류된 화소를 색으로 구분하여 원 영상 위에 표시한다.'},
- ir_clusters:{src:'ir_clusters.webp',w:644,h:436,t:'군집화에 의한 화소 분류',d:'잡음과 여섯 군집으로 분류된 화소를 색으로 표시한다.'},
- ir_candidates:{src:'ir_candidates.webp',w:578,h:421,fit:'cover',t:'후보 영역의 설정',d:'군집마다 경계 상자를 두어 열세 개의 후보 영역을 얻는다. 좌상단은 표적 주변의 확대 영상이다.'},
- ir_select:{src:'ir_select.webp',w:971,h:360,t:'표적 선별',d:'(a)의 세 후보 가운데 (b)의 최종 표적 하나가 남는다.'},
- cmp_a:{src:'cmp_a.webp',w:1800,h:1530,t:'검출 기법별 결과 비교 (데이터 1–3)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
- cmp_b:{src:'cmp_b.webp',w:1600,h:1074,t:'검출 기법별 결과 비교 (데이터 4–5)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
- cmp_c:{src:'cmp_c.webp',w:1600,h:1235,t:'검출 기법별 결과 비교 (데이터 6)',d:'세 부분 데이터에서 기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.'},
- ir_roc:{src:'ir_roc.webp',w:1351,h:816,t:'수신자 조작 특성 곡선',d:'여섯 데이터에서 오경보율에 대한 검출 확률을 기법별로 비교한다.'},
- sar_train:{src:'sar_train.webp',w:1600,h:707,t:'SAR 영상 변환 신경망의 학습 과정',d:'SAR 영상과 가상 광학 영상의 표본, 학습 중의 손실 곡선, 학습 단계별 원본과 생성 결과를 나타낸다.'},
- nav_kaze:{src:'nav_kaze.webp',w:1565,h:973,t:'KAZE 특징점 정합과 강인 추정',d:'비율 검정을 통과한 66개의 대응점에서 RANSAC으로 17개의 인라이어를 얻고, RANSAC, MLESAC, MAGSAC++로 추정한 항공 영상의 영역을 위성 영상 위에 투영한다.'},
- nav_match:{src:'nav_match.webp',w:609,h:428,fit:'cover',t:'항공 영상과 위성 영상의 특징점 정합',d:'좌측 항공 영상의 특징점과 우측 위성 영상의 대응점을 선으로 잇는다.'},
- nav_ransac:{src:'nav_ransac.webp',w:1256,h:501,t:'RANSAC 적용 후의 대응점',d:'두 시점에서 촬영한 영상 사이에 51쌍(17.3%)의 인라이어가 남는다.'},
- nav_roi:{src:'nav_roi.webp',w:1232,h:470,t:'호모그래피에 의한 관심 영역의 투영',d:'첫째 영상의 관심 영역(좌)을 추정된 호모그래피로 둘째 영상에 투영한다(우).'},
- nav_ins:{src:'nav_ins.webp',w:310,h:228,t:'관성항법과 GPS 보정 항법의 궤적 비교',d:'순수 관성항법(INS) 해, GPS로 보정한 확장 칼만 필터(EKF) 해, GPS 측정을 3차원 궤적으로 나타낸다.'},
- uav_parts:{src:'uav_parts.jpg',w:451,h:452,fit:'cover',t:'쿼드콥터 기체의 구성 부품',d:'프레임 판과 암, 모터, 프로펠러, 착륙 장치 등 조립 전의 부품이다.'},
- uav_frame:{src:'uav_frame.jpg',w:408,h:347,fit:'cover',t:'조립 중인 쿼드콥터 기체',d:'X자형 프레임에 모터 네 기와 전원 배선을 장착한 상태이다.'},
- uav_built:{src:'uav_built.jpg',w:447,h:447,fit:'cover',t:'조립된 쿼드콥터 기체',d:'배터리와 탑재 장비를 장착한 상태이다.'},
- uav_computer:{src:'uav_computer.jpg',w:595,h:519,fit:'cover',t:'탑재 컴퓨터와 전원 모듈',d:'기체 상판에 방열 팬이 달린 탑재 컴퓨터를, 그 아래에 전원 모듈을 장착하였다.'}
+ ir_grid:{src:'ir_grid.jpg',w:463,h:463,fit:'cover',t:'적외선 소형 표적 영상',d:'표적은 수 화소 크기이며 구름, 건물, 수목 등의 클러터 속에 놓인다.',te:"Infrared small-target images",de:"Each target spans only a few pixels and lies among clutter such as clouds, buildings and trees."},
+ ir_pipeline:{src:'ir_pipeline.webp',w:1500,h:978,t:'소형 표적 검출 절차',d:'증강 강도와 밀도 기반 군집화(DBSCAN)로 전처리, 영역 인식, 표적 선별을 수행한다.',te:"Small-target detection procedure",de:"Augmented intensity and density-based clustering (DBSCAN) carry out preprocessing, region recognition and target selection."},
+ ir_surface:{src:'ir_surface.webp',w:1500,h:902,t:'표적 주변의 강도 분포',d:'강도를 3차원 곡면과 2차원 지도로 나타낸 것이며 점선 원은 표적 위치이다.',te:"Intensity distribution around a target",de:"Intensity is shown as a three-dimensional surface and a two-dimensional map; the dashed circle marks the target position."},
+ ir_cluster:{src:'ir_cluster.webp',w:1300,h:1083,t:'강도 분포와 군집화 결과',d:'(a)는 단일 첨두가 나타나는 단순 배경, (b)는 다수의 군집이 형성되는 구름 배경이다.',te:"Intensity distribution and clustering result",de:"(a) A simple background with a single peak; (b) a cloud background in which many clusters form."},
+ ir_objects:{src:'ir_objects.jpg',w:526,h:313,fit:'cover',t:'객체 후보의 분류',d:'군집화로 분류된 객체 후보를 경계 상자로 표시한다.',te:"Classification of object candidates",de:"Object candidates classified by clustering are marked with bounding boxes."},
+ net_hybrid:{src:'net_hybrid.webp',w:1600,h:687,t:'하이브리드 신경망의 구조',d:'계층적 다중 패치 특징 부호기, 복호기, 심층 감독으로 구성된다.',te:"Architecture of the hybrid network",de:"It consists of a hierarchical multipatch feature encoder, a decoder and deep supervision."},
+ net_multipatch:{src:'net_multipatch.webp',w:1600,h:620,t:'계층적 다중 패치 분할',d:'(a)는 4배에서 32배에 이르는 패치 분할, (b)는 특징 텐서의 재구성이다.',te:"Hierarchical multipatch partitioning",de:"(a) Patch partitioning from 4× to 32×; (b) reconstruction of the feature tensor."},
+ gan_arch:{src:'gan_arch.webp',w:1500,h:706,t:'적외선 영상 생성 신경망',d:'가시광 영상으로부터 적외선 영상을 생성하는 생성기와 판별기의 구조이다.',te:"Infrared image generation network",de:"Structure of the generator and the discriminator that produce infrared images from visible images."},
+ sar_geometry:{src:'sar_geometry.webp',w:1500,h:809,t:'SAR와 광학 카메라의 영상 획득 기하',d:'두 센서의 관측 기하를 나란히 비교한다.',te:"Imaging geometry of SAR and an optical camera",de:"The observation geometries of the two sensors are compared side by side."},
+ sar_pairs:{src:'sar_pairs.jpg',w:1205,h:717,t:'SAR 영상과 가상 광학 영상의 쌍',d:'BTR70, 2S1, M35의 세 표적을 나타낸다.',te:"Pairs of SAR images and virtual optical images",de:"Three targets are shown: BTR70, 2S1 and M35."},
+ sar_pipeline:{src:'sar_pipeline.webp',w:1472,h:851,t:'SAR 자동표적인식 절차',d:'SAR 영상을 가상 광학 영상으로 변환한 뒤 식별한다.',te:"SAR automatic target recognition procedure",de:"SAR images are translated into virtual optical images and then classified."},
+ sar_detect:{src:'sar_detect.jpg',w:1100,h:1221,fit:'cover',t:'SAR 표적 검출 및 식별 결과',d:'장면 안에서 검출된 표적의 위치와 식별 결과를 표시한다.',te:"SAR target detection and recognition results",de:"Positions and recognition results of the targets detected in the scene."},
+ trk_frames:{src:'trk_frames.jpg',w:1600,h:363,t:'적외선 영상 열에서의 다중표적 추적',d:'k = 100에서 400까지 근접한 두 표적을 추적한 결과이다.',te:"Multi-target tracking in an infrared image sequence",de:"Two closely spaced targets tracked from k = 100 to 400."},
+ trk_labels:{src:'trk_labels.webp',w:1500,h:906,t:'트랙 레이블 연관',d:'각 열은 한 시점의 관측 집합이며 같은 색의 표식은 동일 트랙에 속한다.',te:"Track label association",de:"Each column is the measurement set at one time step; markers of the same color belong to the same track."},
+ trk_smooth:{src:'trk_smooth.webp',w:830,h:635,t:'순방향 트랙과 평활 트랙의 비교',d:'순방향 추정 결과와 역방향 평활 결과를 함께 나타낸다.',te:"Forward tracks and smoothed tracks",de:"Forward estimates are shown together with the backward-smoothed results."},
+ nav_trn:{src:'nav_trn.jpg',w:1600,h:900,fit:'cover',t:'지형 참조 항법의 개념도',d:'카메라와 관성센서의 실시간 지형 관측을 수치표고모델과 정합한다.',te:"Concept of terrain-referenced navigation",de:"Real-time terrain observations from a camera and inertial sensors are matched to a digital elevation model."},
+ nav_coast:{src:'nav_coast.jpg',w:1600,h:893,fit:'cover',t:'영상 기반 절대항법의 개념도',d:'위성 지도 및 해안선 정합과 관성항법의 결합을 나타낸다.',te:"Concept of vision-based absolute navigation",de:"Matching to satellite maps and coastlines is combined with inertial navigation."},
+ flight_path:{src:'flight_path.webp',w:1600,h:910,t:'비행시험의 3차원 비행 궤적',d:'활주로를 기준으로 한 북, 동, 고도 좌표에서 기체의 경로를 나타낸다.',te:"Three-dimensional flight trajectory from a flight test",de:"The path of the aircraft in north, east and altitude coordinates referenced to the runway."},
+ flight_uav:{src:'flight_uav.jpg',w:1172,h:781,fit:'cover',t:'비행 중인 고정익 무인기',d:'비행시험 중인 기체이다.',te:"Fixed-wing UAV in flight",de:"The aircraft during a flight test."},
+ flight_runway:{src:'flight_card.jpg',w:1242,h:828,fit:'cover',t:'탑재 카메라의 활주로 영상',d:'비행시험 중 탑재 카메라가 촬영한 활주로와 주변 지형이다.',te:"Runway seen by the onboard camera",de:"The runway and surrounding terrain captured by the onboard camera during a flight test."},
+ ir_dbscan:{src:'ir_dbscan.webp',w:721,h:707,t:'밀도 기반 군집화의 원리',d:'반경 ε 안의 이웃 점 수에 따라 점들을 군집 C1, C2, C3와 잡음점으로 구분한다.',te:"Principle of density-based clustering",de:"Points are divided into clusters C1, C2 and C3 and noise points according to the number of neighbors within radius ε."},
+ ir_blocks:{src:'ir_blocks.webp',w:1600,h:850,t:'표적 블록과 배경 블록의 구성',d:'중앙의 표적 블록 T1–T16과 이를 둘러싼 여덟 배경 블록으로 영상을 나눈다. (a)와 (b)는 서로 다른 배경의 예이다.',te:"Target blocks and background blocks",de:"The image is divided into the central target blocks T1–T16 and the eight surrounding background blocks. (a) and (b) are examples with different backgrounds."},
+ ir_intensity:{src:'ir_intensity.webp',w:537,h:310,t:'강도 지도의 예',d:'같은 장면에 대한 두 가지 지도이며 표적은 중앙의 점으로 나타난다.',te:"Examples of intensity maps",de:"Two maps of the same scene; the target appears as the point at the center."},
+ ir_regions:{src:'ir_regions.webp',w:796,h:532,fit:'cover',t:'여섯 장면의 군집화 결과',d:'군집으로 분류된 화소를 색으로 구분하여 원 영상 위에 표시한다.',te:"Clustering results for six scenes",de:"Pixels assigned to clusters are color-coded and overlaid on the original images."},
+ ir_clusters:{src:'ir_clusters.webp',w:644,h:436,t:'군집화에 의한 화소 분류',d:'잡음과 여섯 군집으로 분류된 화소를 색으로 표시한다.',te:"Pixel classification by clustering",de:"Pixels classified as noise and as six clusters are shown in color."},
+ ir_candidates:{src:'ir_candidates.webp',w:578,h:421,fit:'cover',t:'후보 영역의 설정',d:'군집마다 경계 상자를 두어 열세 개의 후보 영역을 얻는다. 좌상단은 표적 주변의 확대 영상이다.',te:"Candidate regions",de:"A bounding box around each cluster yields thirteen candidate regions. The upper left shows an enlarged view around the target."},
+ ir_select:{src:'ir_select.webp',w:971,h:360,t:'표적 선별',d:'(a)의 세 후보 가운데 (b)의 최종 표적 하나가 남는다.',te:"Target selection",de:"Of the three candidates in (a), the single final target in (b) remains."},
+ cmp_a:{src:'cmp_a.webp',w:1800,h:1530,t:'검출 기법별 결과 비교 (데이터 1–3)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.',te:"Comparison of detection methods (data 1–3)",de:"Detection results of ten existing methods and the proposed method, side by side."},
+ cmp_b:{src:'cmp_b.webp',w:1600,h:1074,t:'검출 기법별 결과 비교 (데이터 4–5)',d:'기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.',te:"Comparison of detection methods (data 4–5)",de:"Detection results of ten existing methods and the proposed method, side by side."},
+ cmp_c:{src:'cmp_c.webp',w:1600,h:1235,t:'검출 기법별 결과 비교 (데이터 6)',d:'세 부분 데이터에서 기존 기법 열 가지와 제안 기법의 검출 결과를 나란히 나타낸다.',te:"Comparison of detection methods (data 6)",de:"Detection results of ten existing methods and the proposed method on three subsets, side by side."},
+ ir_roc:{src:'ir_roc.webp',w:1351,h:816,t:'수신자 조작 특성 곡선',d:'여섯 데이터에서 오경보율에 대한 검출 확률을 기법별로 비교한다.',te:"Receiver operating characteristic curves",de:"Detection probability versus false-alarm rate, compared across methods on six data sets."},
+ sar_train:{src:'sar_train.webp',w:1600,h:707,t:'SAR 영상 변환 신경망의 학습 과정',d:'SAR 영상과 가상 광학 영상의 표본, 학습 중의 손실 곡선, 학습 단계별 원본과 생성 결과를 나타낸다.',te:"Training of the SAR image translation network",de:"Samples of SAR and virtual optical images, loss curves during training, and originals and generated results at successive training stages."},
+ nav_kaze:{src:'nav_kaze.webp',w:1565,h:973,t:'KAZE 특징점 정합과 강인 추정',d:'비율 검정을 통과한 66개의 대응점에서 RANSAC으로 17개의 인라이어를 얻고, RANSAC, MLESAC, MAGSAC++로 추정한 항공 영상의 영역을 위성 영상 위에 투영한다.',te:"KAZE feature matching and robust estimation",de:"RANSAC yields 17 inliers from the 66 correspondences that pass the ratio test; the aerial-image footprints estimated by RANSAC, MLESAC and MAGSAC++ are projected onto the satellite image."},
+ nav_match:{src:'nav_match.webp',w:609,h:428,fit:'cover',t:'항공 영상과 위성 영상의 특징점 정합',d:'좌측 항공 영상의 특징점과 우측 위성 영상의 대응점을 선으로 잇는다.',te:"Feature matching between an aerial image and a satellite image",de:"Lines connect feature points in the aerial image (left) with their correspondences in the satellite image (right)."},
+ nav_ransac:{src:'nav_ransac.webp',w:1256,h:501,t:'RANSAC 적용 후의 대응점',d:'두 시점에서 촬영한 영상 사이에 51쌍(17.3%)의 인라이어가 남는다.',te:"Correspondences after RANSAC",de:"Between images taken from two viewpoints, 51 inlier pairs (17.3%) remain."},
+ nav_roi:{src:'nav_roi.webp',w:1232,h:470,t:'호모그래피에 의한 관심 영역의 투영',d:'첫째 영상의 관심 영역(좌)을 추정된 호모그래피로 둘째 영상에 투영한다(우).',te:"Projection of a region of interest by homography",de:"The region of interest in the first image (left) is projected onto the second image by the estimated homography (right)."},
+ nav_ins:{src:'nav_ins.webp',w:310,h:228,t:'관성항법과 GPS 보정 항법의 궤적 비교',d:'순수 관성항법(INS) 해, GPS로 보정한 확장 칼만 필터(EKF) 해, GPS 측정을 3차원 궤적으로 나타낸다.',te:"Trajectories from inertial navigation and GPS-aided navigation",de:"The pure inertial navigation (INS) solution, the GPS-aided extended Kalman filter (EKF) solution and the GPS measurements, shown as three-dimensional trajectories."},
+ uav_parts:{src:'uav_parts.jpg',w:451,h:452,fit:'cover',t:'쿼드콥터 기체의 구성 부품',d:'프레임 판과 암, 모터, 프로펠러, 착륙 장치 등 조립 전의 부품이다.',te:"Components of the quadcopter airframe",de:"Frame plates and arms, motors, propellers, landing gear and other parts before assembly."},
+ uav_frame:{src:'uav_frame.jpg',w:408,h:347,fit:'cover',t:'조립 중인 쿼드콥터 기체',d:'X자형 프레임에 모터 네 기와 전원 배선을 장착한 상태이다.',te:"Quadcopter airframe during assembly",de:"Four motors and the power wiring mounted on the X-shaped frame."},
+ uav_built:{src:'uav_built.jpg',w:447,h:447,fit:'cover',t:'조립된 쿼드콥터 기체',d:'배터리와 탑재 장비를 장착한 상태이다.',te:"Assembled quadcopter",de:"With the battery and onboard equipment installed."},
+ uav_computer:{src:'uav_computer.jpg',w:595,h:519,fit:'cover',t:'탑재 컴퓨터와 전원 모듈',d:'기체 상판에 방열 팬이 달린 탑재 컴퓨터를, 그 아래에 전원 모듈을 장착하였다.',te:"Onboard computer and power module",de:"An onboard computer with a cooling fan is mounted on the top plate, with the power module beneath it."}
 };
 const U=f=>(f.dir??R)+f.src;
-const cap=f=>`<b>${f.t}.</b> ${f.d||''}`;
+const cap=f=>`<b>${P(f.t,f.te)}.</b> ${f.d?P(f.d,f.de):''}`;
+const ft=f=>L==='en'?f.te||f.t:f.t;
 
 const AXES=[
  {k:'det',no:'01',short:'Detection',card:'ir3.jpg',cw:687,ch:515,alt:'무인기의 적외선 영상',ko:'영상 기반 표적 탐지·인식',en:'Vision-based detection',sum:'전자광학·적외선 영상에서 공중 및 지상 표적을 검출하고 식별한다.',
@@ -826,27 +1002,27 @@ const AXES=[
    영상을 더하려면 mp4와 표지 jpg를 assets/v/에 넣고 아래에 항목을 추가한 뒤, 해당 축의 strip이나 subs에 열쇠를 넣는다. */
 const V='assets/v/';
 Object.assign(F,{
- det_pipe:{src:'det_pipe.webp',w:1896,h:959,t:'다수 표적 검출의 처리 단계',d:'회색조 영상에서 평균과 표준편차, 가우시안 라플라시안(LoG) 핵으로 윤곽을 검출하고, 밀도 기반 군집화로 표적마다 레이블을 부여한다.'},
- trk_concept:{src:'trk_concept.webp',w:836,h:949,t:'다중표적추적의 개념도',d:'관측 공간의 검출과 잡음으로부터 상태 공간의 트랙을 추정한다. 색은 트랙 식별자를 나타낸다.'},
- trk_plot:{src:'trk_plot.webp',w:858,h:428,t:'두 표적의 화소 좌표 추정 결과',d:'시간 단계에 따른 세로 및 가로 화소 좌표이다. 검은 선은 실제 값, 붉은 선과 푸른 선은 두 표적의 추정값, 회색 표식은 관측이다.'},
- vtt_concept:{src:'vtt_concept.webp',w:686,h:500,t:'영상 기반 지상 표적 추적 유도 제어의 개념도',d:'지상 운용자가 무인기에서 전송된 카메라 영상에서 표적을 식별하고 그 화소 위치를 지정한다.'},
- v_ir_flir:{dir:V,src:'ir_flir.jpg',v:'ir_flir.mp4',dur:'0:10',w:812,h:608,t:'적외선 카메라로 촬영한 공중 표적',d:'구름과 지상 구조물이 있는 배경에서 표적이 밝은 영역으로 나타난다.'},
- v_det_form:{dir:V,src:'det_form.jpg',v:'det_form.mp4',dur:'0:30',w:960,h:976,t:'편대 비행 항공기의 군집화 검출',d:'위는 회색조 영상에서 군집으로 분류된 화소, 아래는 원 영상에 표시한 경계 상자이다.'},
- v_det_airshow:{dir:V,src:'det_airshow.jpg',v:'det_airshow.mp4',dur:'0:25',w:878,h:1000,t:'대규모 편대의 군집화 검출',d:'구름 배경에서 편대를 이룬 항공기를 군집별로 구분한다.'},
- v_det_balloon:{dir:V,src:'det_balloon.jpg',v:'det_balloon.mp4',dur:'0:27',w:878,h:1000,t:'풍선 무리의 군집화 검출',d:'서로 다른 방향으로 움직이는 다수의 풍선을 군집별로 구분한다.'},
- v_det_flock:{dir:V,src:'det_flock.jpg',v:'det_flock.mp4',dur:'0:10',w:878,h:1000,t:'밀집한 소형 표적의 군집화 검출',d:'하늘 배경에 밀집한 다수의 소형 표적을 군집별로 구분한다.'},
- v_trk_ir2:{dir:V,src:'trk_ir2.jpg',v:'trk_ir2.mp4',dur:'1:00',w:560,h:420,t:'적외선 영상 열에서의 두 표적 추적',d:'근접하여 교차하는 두 표적에 대하여 실선 원은 추정 위치, 노란 점선 원은 실제 위치를 나타낸다.'},
- v_trk_ir1:{dir:V,src:'trk_ir1.jpg',v:'trk_ir1.mp4',dur:'0:05',w:560,h:420,t:'지상 배경 적외선 영상에서의 표적 추적',d:'붉은 원은 추정 위치, 푸른 원은 실제 위치이다.'},
- v_trk_heli:{dir:V,src:'trk_heli.jpg',v:'trk_heli.mp4',dur:'0:30',w:900,h:720,t:'적외선 영상에서의 헬리콥터 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.'},
- v_trk_plane:{dir:V,src:'trk_plane.jpg',v:'trk_plane.mp4',dur:'0:03',w:960,h:720,t:'적외선 영상에서의 원거리 비행체 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.'},
- v_trk_drone:{dir:V,src:'trk_drone.jpg',v:'trk_drone.mp4',dur:'0:18',w:716,h:720,t:'적외선 영상에서의 쿼드콥터 추적',d:'붉은 표식은 추정된 표적의 위치를 나타낸다.'},
- v_trk_form:{dir:V,src:'trk_form.jpg',v:'trk_form.mp4',dur:'0:30',w:960,h:544,t:'편대 비행 항공기의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
- v_trk_airshow:{dir:V,src:'trk_airshow.jpg',v:'trk_airshow.mp4',dur:'0:25',w:960,h:544,t:'대규모 편대의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
- v_trk_balloon:{dir:V,src:'trk_balloon.jpg',v:'trk_balloon.mp4',dur:'0:27',w:960,h:544,t:'풍선 무리의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.'},
- v_vtt_flight:{dir:V,src:'vtt_flight.jpg',v:'vtt_flight.mp4',dur:'3:10',w:854,h:444,t:'지상 표적 추적 유도 제어의 비행시험',d:'지상국 화면의 녹화이다. 좌측은 탑재 카메라 영상, 우측은 지도 위에 표시한 무인기의 비행 궤적이다.'},
- v_vtt_sim2d:{dir:V,src:'vtt_sim2d.jpg',v:'vtt_sim2d.mp4',dur:'2:38',w:848,h:300,t:'지상 표적 추적 유도 제어의 모의실험',d:'좌측은 북동 평면에서의 무인기 궤적, 우측은 탑재 카메라 영상에 투영된 지면 격자와 표적이다.'},
- v_vtt_sim3d:{dir:V,src:'vtt_sim3d.jpg',v:'vtt_sim3d.mp4',dur:'0:37',w:854,h:304,t:'두 지상 표적 추적 유도 제어의 3차원 모의실험',d:'좌측은 무인기와 표적을 잇는 시선, 우측은 탑재 카메라 영상이다.'},
- v_nav_match:{dir:V,src:'nav_match.jpg',v:'nav_match.mp4',dur:'1:08',w:960,h:626,t:'항공 영상과 위성 영상의 정합에 의한 위치 추정',d:'좌측 위의 항공 영상을 KAZE 특징점으로 위성 영상에 정합한다. 노란 사각형은 항공 영상이 투영된 영역, 붉은 선은 정합으로 추정한 위치의 궤적, 푸른 선은 GPS로 보정한 확장 칼만 필터(EKF)의 해이다.'}
+ det_pipe:{src:'det_pipe.webp',w:1896,h:959,t:'다수 표적 검출의 처리 단계',d:'회색조 영상에서 평균과 표준편차, 가우시안 라플라시안(LoG) 핵으로 윤곽을 검출하고, 밀도 기반 군집화로 표적마다 레이블을 부여한다.',te:"Processing stages of multi-target detection",de:"Contours are detected in the grayscale image using the mean, the standard deviation and a Laplacian-of-Gaussian (LoG) kernel, and density-based clustering assigns a label to each target."},
+ trk_concept:{src:'trk_concept.webp',w:836,h:949,t:'다중표적추적의 개념도',d:'관측 공간의 검출과 잡음으로부터 상태 공간의 트랙을 추정한다. 색은 트랙 식별자를 나타낸다.',te:"Concept of multi-target tracking",de:"Tracks in the state space are estimated from detections and clutter in the measurement space. Colors denote track identities."},
+ trk_plot:{src:'trk_plot.webp',w:858,h:428,t:'두 표적의 화소 좌표 추정 결과',d:'시간 단계에 따른 세로 및 가로 화소 좌표이다. 검은 선은 실제 값, 붉은 선과 푸른 선은 두 표적의 추정값, 회색 표식은 관측이다.',te:"Estimated pixel coordinates of two targets",de:"Vertical and horizontal pixel coordinates over time steps. Black lines are the true values, red and blue lines the estimates for the two targets, and gray markers the measurements."},
+ vtt_concept:{src:'vtt_concept.webp',w:686,h:500,t:'영상 기반 지상 표적 추적 유도 제어의 개념도',d:'지상 운용자가 무인기에서 전송된 카메라 영상에서 표적을 식별하고 그 화소 위치를 지정한다.',te:"Concept of vision-based guidance and control for ground-target tracking",de:"A ground operator identifies the target in the camera video transmitted from the UAV and designates its pixel position."},
+ v_ir_flir:{dir:V,src:'ir_flir.jpg',v:'ir_flir.mp4',dur:'0:10',w:812,h:608,t:'적외선 카메라로 촬영한 공중 표적',d:'구름과 지상 구조물이 있는 배경에서 표적이 밝은 영역으로 나타난다.',te:"Aerial target captured by an infrared camera",de:"The target appears as a bright region against a background of clouds and ground structures."},
+ v_det_form:{dir:V,src:'det_form.jpg',v:'det_form.mp4',dur:'0:30',w:960,h:976,t:'편대 비행 항공기의 군집화 검출',d:'위는 회색조 영상에서 군집으로 분류된 화소, 아래는 원 영상에 표시한 경계 상자이다.',te:"Clustering-based detection of aircraft in formation",de:"Top: pixels assigned to clusters in the grayscale image. Bottom: bounding boxes drawn on the original image."},
+ v_det_airshow:{dir:V,src:'det_airshow.jpg',v:'det_airshow.mp4',dur:'0:25',w:878,h:1000,t:'대규모 편대의 군집화 검출',d:'구름 배경에서 편대를 이룬 항공기를 군집별로 구분한다.',te:"Clustering-based detection of a large formation",de:"Aircraft flying in formation against clouds are separated cluster by cluster."},
+ v_det_balloon:{dir:V,src:'det_balloon.jpg',v:'det_balloon.mp4',dur:'0:27',w:878,h:1000,t:'풍선 무리의 군집화 검출',d:'서로 다른 방향으로 움직이는 다수의 풍선을 군집별로 구분한다.',te:"Clustering-based detection of a group of balloons",de:"Many balloons moving in different directions are separated cluster by cluster."},
+ v_det_flock:{dir:V,src:'det_flock.jpg',v:'det_flock.mp4',dur:'0:10',w:878,h:1000,t:'밀집한 소형 표적의 군집화 검출',d:'하늘 배경에 밀집한 다수의 소형 표적을 군집별로 구분한다.',te:"Clustering-based detection of dense small targets",de:"Many small targets densely distributed against the sky are separated cluster by cluster."},
+ v_trk_ir2:{dir:V,src:'trk_ir2.jpg',v:'trk_ir2.mp4',dur:'1:00',w:560,h:420,t:'적외선 영상 열에서의 두 표적 추적',d:'근접하여 교차하는 두 표적에 대하여 실선 원은 추정 위치, 노란 점선 원은 실제 위치를 나타낸다.',te:"Tracking two targets in an infrared image sequence",de:"For two targets that approach and cross, solid circles mark the estimated positions and yellow dashed circles the true positions."},
+ v_trk_ir1:{dir:V,src:'trk_ir1.jpg',v:'trk_ir1.mp4',dur:'0:05',w:560,h:420,t:'지상 배경 적외선 영상에서의 표적 추적',d:'붉은 원은 추정 위치, 푸른 원은 실제 위치이다.',te:"Target tracking in infrared imagery with a ground background",de:"Red circles mark the estimated position and blue circles the true position."},
+ v_trk_heli:{dir:V,src:'trk_heli.jpg',v:'trk_heli.mp4',dur:'0:30',w:900,h:720,t:'적외선 영상에서의 헬리콥터 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.',te:"Tracking a helicopter in infrared imagery",de:"The red ellipse shows the estimated position and extent of the target."},
+ v_trk_plane:{dir:V,src:'trk_plane.jpg',v:'trk_plane.mp4',dur:'0:03',w:960,h:720,t:'적외선 영상에서의 원거리 비행체 추적',d:'붉은 타원은 추정된 표적의 위치와 범위를 나타낸다.',te:"Tracking a distant aircraft in infrared imagery",de:"The red ellipse shows the estimated position and extent of the target."},
+ v_trk_drone:{dir:V,src:'trk_drone.jpg',v:'trk_drone.mp4',dur:'0:18',w:716,h:720,t:'적외선 영상에서의 쿼드콥터 추적',d:'붉은 표식은 추정된 표적의 위치를 나타낸다.',te:"Tracking a quadcopter in infrared imagery",de:"The red marker shows the estimated position of the target."},
+ v_trk_form:{dir:V,src:'trk_form.jpg',v:'trk_form.mp4',dur:'0:30',w:960,h:544,t:'편대 비행 항공기의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.',te:"Multi-target tracking of aircraft in formation",de:"Red boxes are detections, and colored lines are the estimated trajectory of each target."},
+ v_trk_airshow:{dir:V,src:'trk_airshow.jpg',v:'trk_airshow.mp4',dur:'0:25',w:960,h:544,t:'대규모 편대의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.',te:"Multi-target tracking of a large formation",de:"Red boxes are detections, and colored lines are the estimated trajectory of each target."},
+ v_trk_balloon:{dir:V,src:'trk_balloon.jpg',v:'trk_balloon.mp4',dur:'0:27',w:960,h:544,t:'풍선 무리의 다중표적 추적',d:'붉은 상자는 검출 결과, 색 선은 표적별 추정 궤적이다.',te:"Multi-target tracking of a group of balloons",de:"Red boxes are detections, and colored lines are the estimated trajectory of each target."},
+ v_vtt_flight:{dir:V,src:'vtt_flight.jpg',v:'vtt_flight.mp4',dur:'3:10',w:854,h:444,t:'지상 표적 추적 유도 제어의 비행시험',d:'지상국 화면의 녹화이다. 좌측은 탑재 카메라 영상, 우측은 지도 위에 표시한 무인기의 비행 궤적이다.',te:"Flight test of guidance and control for ground-target tracking",de:"A recording of the ground-station display. Left: onboard camera video. Right: the UAV flight trajectory plotted on a map."},
+ v_vtt_sim2d:{dir:V,src:'vtt_sim2d.jpg',v:'vtt_sim2d.mp4',dur:'2:38',w:848,h:300,t:'지상 표적 추적 유도 제어의 모의실험',d:'좌측은 북동 평면에서의 무인기 궤적, 우측은 탑재 카메라 영상에 투영된 지면 격자와 표적이다.',te:"Simulation of guidance and control for ground-target tracking",de:"Left: the UAV trajectory in the north–east plane. Right: the ground grid and the target projected into the onboard camera image."},
+ v_vtt_sim3d:{dir:V,src:'vtt_sim3d.jpg',v:'vtt_sim3d.mp4',dur:'0:37',w:854,h:304,t:'두 지상 표적 추적 유도 제어의 3차원 모의실험',d:'좌측은 무인기와 표적을 잇는 시선, 우측은 탑재 카메라 영상이다.',te:"Three-dimensional simulation of guidance and control for tracking two ground targets",de:"Left: lines of sight connecting the UAV and the targets. Right: the onboard camera image."},
+ v_nav_match:{dir:V,src:'nav_match.jpg',v:'nav_match.mp4',dur:'1:08',w:960,h:626,t:'항공 영상과 위성 영상의 정합에 의한 위치 추정',d:'좌측 위의 항공 영상을 KAZE 특징점으로 위성 영상에 정합한다. 노란 사각형은 항공 영상이 투영된 영역, 붉은 선은 정합으로 추정한 위치의 궤적, 푸른 선은 GPS로 보정한 확장 칼만 필터(EKF)의 해이다.',te:"Position estimation by matching aerial and satellite images",de:"The aerial image at the upper left is matched to the satellite image using KAZE features. The yellow quadrilateral is the projected footprint of the aerial image, the red line the trajectory of positions estimated by matching, and the blue line the GPS-aided extended Kalman filter (EKF) solution."}
 });
 {const ax=k=>AXES.find(a=>a.k===k),det=ax('det'),est=ax('est'),nav=ax('nav'),ctl=ax('ctl');
  det.strip.splice(1,0,'v_ir_flir');
@@ -865,20 +1041,20 @@ const GAL={news:[]};
 
 /* research: 축마다 글, 주 도판, 세부 도판의 세 조각을 만들고 선택기로 바꾼다 */
 const thumb=(g,k)=>{GAL[g].push(k);const f=F[k],im=`<img src="${U(f)}" alt="" width="${f.w}" height="${f.h}" loading="lazy" style="object-fit:${f.fit||'contain'}">`;
- return f.v?`<button type="button" class="tv" data-g="${g}" data-fig="${k}" aria-label="재생: ${f.t} (${f.dur})"><span class="ph">${im}<i aria-hidden="true">${TRI_R}</i><em>${f.dur}</em></span><span>${f.t}</span></button>`
-  :`<button type="button" data-g="${g}" data-fig="${k}" aria-label="확대: ${f.t}">${im}<span>${f.t}</span></button>`};
+ return f.v?`<button type="button" class="tv" data-g="${g}" data-fig="${k}" ${AL(`재생: ${f.t} (${f.dur})`,`Play: ${f.te||f.t} (${f.dur})`)}><span class="ph">${im}<i aria-hidden="true">${TRI_R}</i><em>${f.dur}</em></span><span>${P(f.t,f.te)}</span></button>`
+  :`<button type="button" data-g="${g}" data-fig="${k}"${AL(`확대: ${f.t}`,`Enlarge: ${f.te||f.t}`)}>${im}<span>${P(f.t,f.te)}</span></button>`};
 const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" fill="currentColor" stroke="none"/></svg>';
-const CMP=`<figure class="mf cmp"><div class="plate stack"><div class="cmp-lab" aria-hidden="true"><span>가시광</span><span>적외선</span></div><div class="cmp-view" id="cmp"><img id="cmp-b" src="${R}ir1.jpg" alt="무인기의 적외선 영상" width="687" height="515"><div class="cmp-top"><img id="cmp-a" src="${R}vis1.jpg" alt="같은 장면의 가시광 영상" width="687" height="515"></div><input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="가시광 영상과 적외선 영상의 경계 위치"><span class="cmp-line"></span></div></div><div class="cmp-tabs" id="cmp-tabs">${[1,2,3].map(i=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${i===1}">장면 ${i}</button>`).join('')}</div><figcaption><b>무인기의 가시광·적외선 영상 쌍.</b> 같은 장면을 두 대역에서 촬영한 것이며, 경계를 좌우로 옮겨 무인기가 나타나는 양상을 비교한다.</figcaption></figure>`;
-$('#ax-t').innerHTML=AXES.map(a=>`<article class="ax-txt" id="ax-t-${a.k}" hidden><div class="tagrow"><h3 class="tag">${a.ko}</h3>${RET}<i lang="en">${a.en}</i></div><p class="quote">${a.sum}</p><p class="body">${a.body}</p><ul class="items">${a.items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="kw">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
+const CMP=`<figure class="mf cmp"><div class="plate stack"><div class="cmp-lab" aria-hidden="true"><span>${T('가시광')}</span><span>${T('적외선')}</span></div><div class="cmp-view" id="cmp"><img id="cmp-b" src="${R}ir1.jpg"${ALT('무인기의 적외선 영상',en('무인기의 적외선 영상'))} width="687" height="515"><div class="cmp-top"><img id="cmp-a" src="${R}vis1.jpg"${ALT('같은 장면의 가시광 영상',en('같은 장면의 가시광 영상'))} width="687" height="515"></div><input type="range" id="cmp-r" min="0" max="100" value="50"${AL('가시광 영상과 적외선 영상의 경계 위치',en('가시광 영상과 적외선 영상의 경계 위치'))}><span class="cmp-line"></span></div></div><div class="cmp-tabs" id="cmp-tabs">${[1,2,3].map(i=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${i===1}">${T('장면')} ${i}</button>`).join('')}</div><figcaption>${T('<b>무인기의 가시광·적외선 영상 쌍.</b> 같은 장면을 두 대역에서 촬영한 것이며, 경계를 좌우로 옮겨 무인기가 나타나는 양상을 비교한다.')}</figcaption></figure>`;
+$('#ax-t').innerHTML=AXES.map(a=>`<article class="ax-txt" id="ax-t-${a.k}" hidden><div class="tagrow"><h3 class="tag">${T(a.ko)}</h3>${RET}<i lang="en">${a.en}</i></div><p class="quote">${T(a.sum)}</p><p class="body">${T(a.body)}</p><ul class="items">${a.items.map(i=>`<li>${T(i)}</li>`).join('')}</ul><div class="kw">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
 $('#ax-f').innerHTML=AXES.map(a=>{
  const g='ax_'+a.k;GAL[g]=[];
  let main=CMP;
- if(a.main){const f=F[a.main];GAL[g].push(a.main);main=f.v?`<figure class="mf mv"><div class="plate stack mvp"><button type="button" class="mv-open" data-g="${g}" data-fig="${a.main}" aria-label="확대: ${f.t} (${f.dur})"><video class="mvid" data-k="${a.k}" data-src="${(f.dir??R)+f.v}" poster="${U(f)}" width="${f.w}" height="${f.h}" muted loop playsinline preload="none" aria-label="${f.t}"></video></button><div class="mv-bar"><button type="button" class="mv-tog"></button><span class="num">${f.dur}</span></div></div><figcaption>${cap(f)}</figcaption></figure>`:`<figure class="mf${f.fit?' photo':''}"><button type="button" class="plate stack" data-g="${g}" data-fig="${a.main}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="${f.t}" width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`}
- return `<div class="ax-fig" id="ax-f-${a.k}" hidden>${main}<div class="thumbs">${a.strip.map(k=>thumb(g,k)).join('')}</div><p class="hint">도판은 선택하면 확대되며, 재생 표시가 있는 항목은 영상이다.</p></div>`}).join('');
+ if(a.main){const f=F[a.main];GAL[g].push(a.main);main=f.v?`<figure class="mf mv"><div class="plate stack mvp"><button type="button" class="mv-open" data-g="${g}" data-fig="${a.main}"${AL(`확대: ${f.t} (${f.dur})`,`Enlarge: ${f.te||f.t} (${f.dur})`)}><video class="mvid" data-k="${a.k}" data-src="${(f.dir??R)+f.v}" poster="${U(f)}" width="${f.w}" height="${f.h}" muted loop playsinline preload="none"${AL(f.t,f.te||f.t)}></video></button><div class="mv-bar"><button type="button" class="mv-tog"></button><span class="num">${f.dur}</span></div></div><figcaption>${cap(f)}</figcaption></figure>`:`<figure class="mf${f.fit?' photo':''}"><button type="button" class="plate stack" data-g="${g}" data-fig="${a.main}"${AL(`확대: ${f.t}`,`Enlarge: ${f.te||f.t}`)}><img src="${U(f)}"${ALT(f.t,f.te||f.t)} width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`}
+ return `<div class="ax-fig" id="ax-f-${a.k}" hidden>${main}<div class="thumbs">${a.strip.map(k=>thumb(g,k)).join('')}</div><p class="hint">${T('도판은 선택하면 확대되며, 재생 표시가 있는 항목은 영상이다.')}</p></div>`}).join('');
 $('#ax-m').innerHTML=AXES.map(a=>{
  const g='ax_'+a.k;
- return `<div class="more" id="ax-m-${a.k}" hidden>${(a.subs||[]).map(x=>`<p class="sub">${x[0]}</p><div class="thumbs${x[1].some(k=>F[k].v)?' vrow':''}">${x[1].map(k=>thumb(g,k)).join('')}</div>`).join('')}<div class="rel frame" hidden></div></div>`}).join('');
-$('#amenu').innerHTML=AXES.map(a=>`<button type="button" class="am" data-k="${a.k}" aria-pressed="false"><b class="am-w" lang="en">${a.short}</b><span class="am-k">${KO[a.k]}</span><span class="am-d">${a.ko}</span><i aria-hidden="true"></i></button>`).join('');
+ return `<div class="more" id="ax-m-${a.k}" hidden>${(a.subs||[]).map(x=>`<p class="sub">${T(x[0])}</p><div class="thumbs${x[1].some(k=>F[k].v)?' vrow':''}">${x[1].map(k=>thumb(g,k)).join('')}</div>`).join('')}<div class="rel frame" hidden></div></div>`}).join('');
+$('#amenu').innerHTML=AXES.map(a=>`<button type="button" class="am" data-k="${a.k}" aria-pressed="false"><b class="am-w" lang="en">${a.short}</b><span class="am-k">${KO[a.k]}</span><span class="am-d">${T(a.ko)}</span><i aria-hidden="true"></i></button>`).join('');
 let axis=null;
 const pick=(k,anim)=>{
  if(k===axis)return;axis=k;
@@ -898,7 +1074,7 @@ const mvSync=()=>{
  $$('.mvid').forEach(v=>{
   const on=!mvOff&&root.dataset.view==='research'&&v.dataset.k===axis&&$('#lb').hidden&&!document.hidden;
   if(on){v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
- $$('.mv-tog').forEach(b=>{b.innerHTML=`<i aria-hidden="true">${mvOff?TRI_R:PAUSE}</i><span>${mvOff?'재생':'멈춤'}</span>`;b.setAttribute('aria-label',mvOff?'영상 재생':'영상 멈춤')});
+ $$('.mv-tog').forEach(b=>{const k=mvOff?'영상 재생':'영상 멈춤';b.innerHTML=`<i aria-hidden="true">${mvOff?TRI_R:PAUSE}</i><span>${T(mvOff?'재생':'멈춤')}</span>`;b.dataset.ko=k;b.dataset.en=en(k);b.setAttribute('aria-label',L==='en'?en(k):k)});
 };
 document.addEventListener('click',e=>{if(e.target.closest('.mv-tog')){mvOff=!mvOff;mvSync()}});
 document.addEventListener('visibilitychange',mvSync);
@@ -922,8 +1098,8 @@ const PROJ=[
 ];
 const Y0=2020,Y1=2032,gx=(y,m)=>Math.max(0,Math.min(100,(y+(m-1)/12-Y0)/(Y1-Y0)*100));
 const today=new Date(),nowX=gx(today.getFullYear(),today.getMonth()+1),p2=v=>String(v).padStart(2,'0');
-$('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><div class="g-track">${[2020,2022,2024,2026,2028,2030].filter(y=>Math.abs(gx(y,1)-nowX)>7).map(y=>`<span style="left:${gx(y,1)}%">${y}</span>`).join('')}<span class="now" style="left:${nowX}%">현재</span></div></div>`+
- PROJ.map(p=>{const a=gx(p[1],p[2]),b=gx(p[3],p[4]+1),done=b<nowX;return `<div class="g-row"><div><b>${p[0]}</b><time>${p[1]}.${p2(p[2])}–${p[3]}.${p2(p[4])}, ${done?'종료':'진행 중'}</time></div><div class="g-track" aria-hidden="true"><span class="g-bar${done?' done':''}" style="left:${a}%;width:${b-a}%"></span><span class="g-now" style="left:${nowX}%"></span></div></div>`}).join('');
+$('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><div class="g-track">${[2020,2022,2024,2026,2028,2030].filter(y=>Math.abs(gx(y,1)-nowX)>7).map(y=>`<span style="left:${gx(y,1)}%">${y}</span>`).join('')}<span class="now" style="left:${nowX}%">${T('현재')}</span></div></div>`+
+ PROJ.map(p=>{const a=gx(p[1],p[2]),b=gx(p[3],p[4]+1),done=b<nowX;return `<div class="g-row"><div><b>${T(p[0])}</b><time>${p[1]}.${p2(p[2])}–${p[3]}.${p2(p[4])}, ${T(done?'종료':'진행 중')}</time></div><div class="g-track" aria-hidden="true"><span class="g-bar${done?' done':''}" style="left:${a}%;width:${b-a}%"></span><span class="g-now" style="left:${nowX}%"></span></div></div>`}).join('');
 
 /* news: 왼쪽은 목록, 오른쪽은 선택한 항목의 지면 */
 const NEWS=[
@@ -939,20 +1115,20 @@ const NEWS=[
  ['2023.09','IEEE Geoscience and Remote Sensing Letters 논문 게재','“SAR-to-Virtual Optical Image Translation for Improving SAR Automatic Target Recognition”','sar_pipeline'],
  ['2023.05','IEEE Transactions on Geoscience and Remote Sensing 논문 게재','“Infrared Small Target Detection Algorithm Using an Augmented Intensity and Density-Based Clustering”','ir_pipeline']
 ];
-$('#hero-news').innerHTML=`<small>최근 소식</small><span><time>${NEWS[0][0]}</time>${NEWS[0][1]}</span>`;
+$('#hero-news').innerHTML=`<small>${T('최근 소식')}</small><span><time>${NEWS[0][0]}</time>${T(NEWS[0][1])}</span>`;
 $('#news-all').innerHTML=NEWS.map((v,i)=>{let th='';
- if(v[3]){const f=F[v[3]];GAL.news.push(v[3]);th=`<button type="button" class="nth" data-g="news" data-fig="${v[3]}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="" width="${f.w}" height="${f.h}" loading="lazy"></button>`}
- return `<li><button type="button" class="nrow" data-i="${i}" aria-current="false"><time>${v[0]}</time><b>${v[1]}</b><i aria-hidden="true">+</i><small>${v[2]}</small></button>${th}</li>`}).join('');
+ if(v[3]){const f=F[v[3]];GAL.news.push(v[3]);th=`<button type="button" class="nth" data-g="news" data-fig="${v[3]}"${AL(`확대: ${f.t}`,`Enlarge: ${f.te||f.t}`)}><img src="${U(f)}" alt="" width="${f.w}" height="${f.h}" loading="lazy"></button>`}
+ return `<li><button type="button" class="nrow" data-i="${i}" aria-current="false"><time>${v[0]}</time><b>${T(v[1])}</b><i aria-hidden="true">+</i><small>${T(v[2])}</small></button>${th}</li>`}).join('');
 const newsPick=i=>{const v=NEWS[i],f=v[3]&&F[v[3]];
  $$('.nrow').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
- $('#news-view').innerHTML=`<article class="sheet stack">${SEAL}<time>${v[0]}</time><h3>${v[1]}</h3><p>${v[2]}</p>${f?`<figure><button type="button" class="plate" data-g="news" data-fig="${v[3]}" aria-label="확대: ${f.t}"><img src="${U(f)}" alt="${f.t}" width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`:''}</article>`};
+ $('#news-view').innerHTML=`<article class="sheet stack">${SEAL}<time>${v[0]}</time><h3>${T(v[1])}</h3><p>${T(v[2])}</p>${f?`<figure><button type="button" class="plate" data-g="news" data-fig="${v[3]}"${AL(`확대: ${f.t}`,`Enlarge: ${f.te||f.t}`)}><img src="${U(f)}"${ALT(f.t,f.te||f.t)} width="${f.w}" height="${f.h}"></button><figcaption>${cap(f)}</figcaption></figure>`:''}</article>`};
 $('#news-all').addEventListener('click',e=>{const b=e.target.closest('.nrow');if(b)newsPick(+b.dataset.i)});
 $('#news-all').addEventListener('focusin',e=>{const b=e.target.closest('.nrow');if(b)newsPick(+b.dataset.i)});
 newsPick(Math.max(0,NEWS.findIndex(v=>v[3])));
 
 /* lectures
    과목 하나가 항목 하나이다. 적은 항목만 지면에 나타난다.
-   desc는 과목 개요 문장이다.
+   desc는 과목 개요 문장이다. 영어판의 문장은 E 표에 같은 한국어 문장을 열쇠로 적는다.
    info는 [항목, 내용]의 목록이다. 예: ['개설 학기','2027년 1학기'], ['강의 시간','화·목 10:30–11:45'], ['강의실','…'], ['교재','…']
    files는 [제목, 경로 또는 주소]의 목록이며, 파일은 assets/l/ 아래에 둔다. notes는 공지 문장의 목록이다. */
 const COURSES=[
@@ -960,24 +1136,25 @@ const COURSES=[
  {name:'비행역학',en:'Flight Dynamics',desc:'',info:[],files:[],notes:[]}
 ];
 $('#courses').innerHTML=COURSES.map(c=>{
- const info=(c.info||[]).length?`<dl class="tbl">${c.info.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`:'';
- const files=(c.files||[]).length?`<h4>강의 자료</h4><ul class="files">${c.files.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul>`:'';
- const notes=(c.notes||[]).length?`<h4>공지</h4><ul>${c.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:'';
- const empty=c.desc||info||files||notes?'':'<p class="crs-e">과목 정보와 강의 자료는 아직 등록되지 않았다.</p>';
- return `<article class="crs frame"><p class="crs-en">${c.en||''}</p><h3>${c.name}</h3>${c.desc?`<p>${c.desc}</p>`:''}${info}${files}${notes}${empty}</article>`}).join('');
+ const info=(c.info||[]).length?`<dl class="tbl">${c.info.map(r=>`<dt>${T(r[0])}</dt><dd>${T(r[1])}</dd>`).join('')}</dl>`:'';
+ const files=(c.files||[]).length?`<h4>${T('강의 자료')}</h4><ul class="files">${c.files.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${T(f[0])}</a></li>`).join('')}</ul>`:'';
+ const notes=(c.notes||[]).length?`<h4>${T('공지')}</h4><ul>${c.notes.map(n=>`<li>${T(n)}</li>`).join('')}</ul>`:'';
+ const empty=c.desc||info||files||notes?'':`<p class="crs-e">${T('과목 정보와 강의 자료는 아직 등록되지 않았다.')}</p>`;
+ return `<article class="crs frame"><p class="crs-en">${c.en||''}</p><h3>${P(c.name,c.en)}</h3>${c.desc?`<p>${T(c.desc)}</p>`:''}${info}${files}${notes}${empty}</article>`}).join('');
 
 /* gallery
    행사 하나가 항목 하나이다. 새 행사는 배열의 맨 앞에 추가한다.
    사진 파일은 assets/g/ 아래에 두고 photos에 [파일 경로, 설명]을 적는다. 설명은 생략할 수 있다.
-   date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다. */
+   date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다.
+   영어판의 제목, 설명, 사진 설명은 E 표에 같은 한국어 문장을 열쇠로 적는다. */
 const ALBUMS=[
  {date:'',kind:'연구 활동',title:'쿼드콥터 플랫폼 제작',desc:'쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.',
   photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]}
 ];
 $('#albums').innerHTML=ALBUMS.length?ALBUMS.map((a,i)=>{
  const g='alb'+i;
- GAL[g]=a.photos.map((ph,j)=>{const k=g+'_'+j;F[k]={dir:'',src:ph[0],t:ph[1]||a.title,d:ph[1]?a.title+'.':''};return k});
- return `<section class="alb"><div class="alb-h"><div><p class="alb-meta"><span class="tag">${a.kind}</span>${a.date?`<time>${a.date}</time>`:''}</p><h3>${a.title}</h3>${a.desc?`<p>${a.desc}</p>`:''}</div><div class="ctrl"><span class="num fg2">사진 ${a.photos.length}장</span><button type="button" class="disc" data-reel="${g}" data-d="-1" aria-label="이전 사진">${TRI_L}</button><button type="button" class="disc" data-reel="${g}" data-d="1" aria-label="다음 사진">${TRI_R}</button></div></div><div class="reel" id="reel-${g}" tabindex="0" role="region" aria-label="${a.title} 사진">${GAL[g].map((k,j)=>`<figure class="slide"><button type="button" class="plate" data-g="${g}" data-fig="${k}" aria-label="확대: ${F[k].t}"><img src="${U(F[k])}" alt="${F[k].t}" loading="lazy"></button><figcaption class="bar"><span>${F[k].t}</span><span class="num">${j+1} / ${a.photos.length}</span></figcaption></figure>`).join('')}</div></section>`}).join(''):'<p class="fg2">등록된 사진이 아직 없다.</p>';
+ GAL[g]=a.photos.map((ph,j)=>{const k=g+'_'+j;F[k]={dir:'',src:ph[0],t:ph[1]||a.title,d:ph[1]?a.title+'.':'',te:en(ph[1]||a.title),de:ph[1]?en(a.title)+'.':''};return k});
+ return `<section class="alb"><div class="alb-h"><div><p class="alb-meta"><span class="tag">${T(a.kind)}</span>${a.date?`<time>${a.date}</time>`:''}</p><h3>${T(a.title)}</h3>${a.desc?`<p>${T(a.desc)}</p>`:''}</div><div class="ctrl"><span class="num fg2">${D(`사진 ${a.photos.length}장`,`${a.photos.length} photos`)}</span><button type="button" class="disc" data-reel="${g}" data-d="-1"${AL('이전 사진',en('이전 사진'))}>${TRI_L}</button><button type="button" class="disc" data-reel="${g}" data-d="1"${AL('다음 사진',en('다음 사진'))}>${TRI_R}</button></div></div><div class="reel" id="reel-${g}" tabindex="0" role="region"${AL(`${a.title} 사진`,`Photos: ${en(a.title)}`)}>${GAL[g].map((k,j)=>`<figure class="slide"><button type="button" class="plate" data-g="${g}" data-fig="${k}"${AL(`확대: ${F[k].t}`,`Enlarge: ${F[k].te}`)}><img src="${U(F[k])}"${ALT(F[k].t,F[k].te)} loading="lazy"></button><figcaption class="bar"><span>${P(F[k].t,F[k].te)}</span><span class="num">${j+1} / ${a.photos.length}</span></figcaption></figure>`).join('')}</div></section>`}).join(''):`<p class="fg2">${T('등록된 사진이 아직 없다.')}</p>`;
 const reelStep=(el,d)=>el.scrollBy({left:d*Math.max(260,el.clientWidth*.6),behavior:reduce?'auto':'smooth'});
 $('#albums').addEventListener('click',e=>{const b=e.target.closest('[data-reel]');if(b)reelStep($('#reel-'+b.dataset.reel),+b.dataset.d)});
 $('#albums').addEventListener('keydown',e=>{const el=e.target.closest('.reel');if(!el||e.target!==el)return;
@@ -988,8 +1165,8 @@ const lb=$('#lb');let lbSet=[],lbI=0,lbFrom=null;
 const lbImg=$('#lb-img'),lbVid=$('#lb-vid');
 const lbStop=()=>{lbVid.pause();lbVid.removeAttribute('src');lbVid.removeAttribute('poster');lbVid.load()};
 const lbShow=()=>{const f=F[lbSet[lbI]];lbStop();lbImg.hidden=!!f.v;lbVid.hidden=!f.v;
- if(f.v){lbImg.removeAttribute('src');lbVid.poster=U(f);lbVid.src=(f.dir??R)+f.v;lbVid.setAttribute('aria-label',f.t);const p=lbVid.play();if(p)p.catch(()=>{})}
- else{lbImg.src=U(f);lbImg.alt=f.t}
+ if(f.v){lbImg.removeAttribute('src');lbVid.poster=U(f);lbVid.src=(f.dir??R)+f.v;lbVid.setAttribute('aria-label',ft(f));const p=lbVid.play();if(p)p.catch(()=>{})}
+ else{lbImg.src=U(f);lbImg.alt=ft(f)}
  $('#lb-count').textContent=`${lbI+1} / ${lbSet.length}`;$('#lb-cap').innerHTML=cap(f)};
 const lbOpen=z=>{lbSet=GAL[z.dataset.g];lbI=Math.max(0,lbSet.indexOf(z.dataset.fig));lbFrom=z;lb.hidden=false;lbShow();mvSync();$('#lb-x').focus()};
 const lbClose=()=>{lbStop();lb.hidden=true;mvSync();if(lbFrom)lbFrom.focus()};
@@ -1007,13 +1184,15 @@ addEventListener('keydown',e=>{
 
 /* publications */
 const TAIL=' 및 이를 실행시키기 위하여 기록매체에 기록된 컴퓨터 프로그램';
+const TAIL_E=', and computer program recorded on a recording medium for executing the same';
+/* 특허의 te는 영어판에 보이는 제목(비공식 번역)이다. */
 const PUBS=[
- {d:'2026-08-10',k:'특허',t:'영상 정합 기반 절대위치 추정 방법, 시스템, 이를 이용한 통합 항법해 생성 방법, 시스템'+TAIL,v:'출원번호 10-2026-0148604, 2026.08.10 출원'},
+ {d:'2026-08-10',k:'특허',t:'영상 정합 기반 절대위치 추정 방법, 시스템, 이를 이용한 통합 항법해 생성 방법, 시스템'+TAIL,te:"Method and system for absolute position estimation based on image matching, and method and system for generating an integrated navigation solution using the same"+TAIL_E,v:'출원번호 10-2026-0148604, 2026.08.10 출원'},
  {d:'2026-08-03',k:'학술지',ax:'ctl',au:'Geun-Ho Park, Soon-O Kwon, Ho-Young Lee, Sung-Hyeok Wi, Kyoung-Soo Cha, In-Ho Lee',t:'Integrated Performance Prediction Method for Drone Propulsion BLDC Motor Considering Square Wave Current and Mechanical Losses',j:'Actuators',v:'vol. 15, no. 8, 420, 2026',doi:'10.3390/act15080420'},
  {d:'2026-07-29',k:'학술지',ax:'est',au:'In Ho Lee',t:'Algebraic Elliptical Extent Estimation for Robust Extended Object Tracking from Partial Contour Observations',j:'Mathematics',v:'vol. 14, no. 15, 2705, 2026',doi:'10.3390/math14152705'},
- {d:'2026-07-13',k:'특허',t:'영상 경계 검출 모델의 학습 방법, 시스템, 이를 이용한 영상 경계 검출 방법, 시스템'+TAIL,v:'출원번호 10-2026-0128536, 2026.07.13 출원'},
- {d:'2025-12-22',k:'특허',t:'적외선 영상 기반 표적 추적 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,v:'출원번호 10-2025-0207021, 2025.12.22 출원'},
- {d:'2025-11-27',k:'특허',t:'단일 카메라 기반의 3차원 동적 객체 분석 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,v:'출원번호 10-2025-0184212, 2025.11.27 출원'},
+ {d:'2026-07-13',k:'특허',t:'영상 경계 검출 모델의 학습 방법, 시스템, 이를 이용한 영상 경계 검출 방법, 시스템'+TAIL,te:"Method and system for training an image boundary detection model, and method and system for image boundary detection using the same"+TAIL_E,v:'출원번호 10-2026-0128536, 2026.07.13 출원'},
+ {d:'2025-12-22',k:'특허',t:'적외선 영상 기반 표적 추적 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,te:"System and method for infrared-image-based target tracking, and monitoring system and method using the same"+TAIL_E,v:'출원번호 10-2025-0207021, 2025.12.22 출원'},
+ {d:'2025-11-27',k:'특허',t:'단일 카메라 기반의 3차원 동적 객체 분석 시스템, 방법, 이를 이용한 모니터링 시스템, 방법'+TAIL,te:"System and method for single-camera-based three-dimensional dynamic object analysis, and monitoring system and method using the same"+TAIL_E,v:'출원번호 10-2025-0184212, 2025.11.27 출원'},
  {d:'2024-12-01',k:'학술지',ax:'est',au:'Yun Keun Choi, In Ho Lee, Chan Gook Park',t:'Robust Adaptive Transition Probability Matrix in Interacting Multiple Model With Polynomial Functions and Feedback Structure',j:'International Journal of Control, Automation and Systems',v:'vol. 22, no. 12, pp. 3547–3558, 2024',doi:'10.1007/s12555-024-0500-5'},
  {d:'2024-08-02',k:'학술지',ax:'est',au:'In Ho Lee, Chan Gook Park',t:'Enhanced Multiple Target Tracking Using a Generalized Multi-Target Smoothing Algorithm With Tracklet Association',j:'IEEE Access',v:'vol. 12, pp. 139042–139055, 2024',doi:'10.1109/access.2024.3442832'},
  {d:'2024-08-01',k:'학술지',ax:'det',au:'In Ho Lee, Chan Gook Park',t:'Hybrid Network Based on Hierarchical Multipatch Feature Encoder for Infrared Small Target Detection',j:'IEEE Geoscience and Remote Sensing Letters',v:'vol. 21, pp. 1–5, 2024',doi:'10.1109/lgrs.2024.3449872'},
@@ -1026,22 +1205,23 @@ const PUBS=[
  {d:'2022-02-28',k:'학술지',ax:'det',au:'In-Ho Lee, Won-Yeung Chung, Chan-Gook Park',t:'Super-resolution Thermal Generative Adversarial Networks for Infrared Image Enhancement',j:'Journal of Institute of Control, Robotics and Systems',v:'vol. 28, no. 2, pp. 153–160, 2022',doi:'10.5302/j.icros.2022.21.0228'}
 ];
 const me=a=>a.replace(/In[- ]Ho Lee/,'<b>$&</b>');
-const cite=p=>p.k==='특허'?`“${p.t},” 대한민국 특허 ${p.v}.`:`${me(p.au)}, “${p.t},” <i>${p.j}</i>, ${p.v}. <a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">doi:${p.doi}</a>`;
+const patV=v=>v.replace(/출원번호 ([\d-]+), ([\d.]+) 출원/,'application no. $1, filed $2');
+const cite=p=>p.k==='특허'?D(`“${p.t},” 대한민국 특허 ${p.v}.`,`“${p.te||p.t},” Republic of Korea patent ${patV(p.v)}.`):`${me(p.au)}, “${p.t},” <i>${p.j}</i>, ${p.v}. <a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">doi:${p.doi}</a>`;
 const KINDS=['전체','학술지','학술대회','특허'];
 const count=k=>PUBS.filter(p=>k==='전체'||p.k===k).length;
 let kind='전체';
 const drawPubs=()=>{
  const list=PUBS.filter(p=>kind==='전체'||p.k===kind),years=[...new Set(list.map(p=>p.d.slice(0,4)))];
- $('#filter').innerHTML=KINDS.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===kind}">${k} ${count(k)}</button>`).join('');
- $('#years').innerHTML=`<span>연도</span>`+years.map(y=>`<button type="button" class="yb" data-y="${y}" aria-label="${y}년으로 이동">${y}</button>`).join('');
- $('#pubs').innerHTML=years.map(y=>`<section class="yr" aria-labelledby="y-${y}"><h3 id="y-${y}" tabindex="-1">${y}</h3><ul class="list">${list.filter(p=>p.d.startsWith(y)).map(p=>`<li><span class="k">${p.k}</span><div>${cite(p)}</div></li>`).join('')}</ul></section>`).join('');
+ $('#filter').innerHTML=KINDS.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===kind}">${T(k)} ${count(k)}</button>`).join('');
+ $('#years').innerHTML=`<span>${T('연도')}</span>`+years.map(y=>`<button type="button" class="yb" data-y="${y}"${AL(`${y}년으로 이동`,`Go to ${y}`)}>${y}</button>`).join('');
+ $('#pubs').innerHTML=years.map(y=>`<section class="yr" aria-labelledby="y-${y}"><h3 id="y-${y}" tabindex="-1">${y}</h3><ul class="list">${list.filter(p=>p.d.startsWith(y)).map(p=>`<li><span class="k">${T(p.k)}</span><div>${cite(p)}</div></li>`).join('')}</ul></section>`).join('');
 };
 $('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;drawPubs();$(`#filter [data-k="${kind}"]`).focus()});
 $('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=$('#y-'+b.dataset.y);h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});h.focus({preventScroll:true})});
 drawPubs();
 AXES.forEach(a=>{
  const rel=PUBS.filter(p=>p.ax===a.k),more=$('#ax-m-'+a.k),el=more.querySelector('.rel');
- if(rel.length){el.hidden=false;el.innerHTML=`<b>관련 논문</b><ol>${rel.map(p=>`<li><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${p.t}</a>, <i>${p.j}</i>, ${p.d.slice(0,4)}.</li>`).join('')}</ol>`}
+ if(rel.length){el.hidden=false;el.innerHTML=`<b>${T('관련 논문')}</b><ol>${rel.map(p=>`<li><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${p.t}</a>, <i>${p.j}</i>, ${p.d.slice(0,4)}.</li>`).join('')}</ol>`}
  if(!rel.length&&!(a.subs||[]).length)more.dataset.empty='1';
 });
 
@@ -1064,6 +1244,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open
 addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>24),{passive:true});
 /* 구성원 명단. 구성원이 합류하면 항목을 추가한다(사진은 assets/p/에 두며, 없으면 성의 첫 글자를 대신 보인다).
    {g:'grad'|'ug'|'alumni', role:'석사과정', name:'이름', en:'English Name', since:'2027.03', topic:'관심 연구 분야', email:'', photo:'assets/p/파일.jpg', note:'졸업생의 학위 연도와 현 소속'}
+   영어판에는 en(영문 이름)과 roleE, topicE, noteE(과정, 관심 분야, 비고의 영어)가 보이며, 없으면 한국어가 그대로 보인다.
    모집을 마치면 RECRUITING을 false로 바꾼다. */
 const MEMBERS=[];
 const RECRUITING=true;
@@ -1071,13 +1252,13 @@ const MGRP=[
  {g:'grad',ko:'대학원생',en:'Graduate Students',d:'석사과정과 박사과정의 대학원생이다.',slot:'석사과정·박사과정'},
  {g:'ug',ko:'학부 연구생',en:'Undergraduate Researchers',d:'학부 과정에서 연구에 참여하는 학생이다.',slot:'학부 연구생'},
  {g:'alumni',ko:'졸업생',en:'Alumni',d:'연구실을 거쳐 간 졸업생이다.'}];
-const mcard=m=>`<li class="mc"><div class="mc-ph">${m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<span aria-hidden="true">${m.name.slice(0,1)}</span>`}</div><p class="mc-r">${m.role||''}${m.since?`<time>${m.since}</time>`:''}</p><h4>${m.name}${m.en?`<span lang="en">${m.en}</span>`:''}</h4>${m.topic?`<p class="mc-t">${m.topic}</p>`:''}${m.note?`<p class="mc-t">${m.note}</p>`:''}${m.email?`<p class="mc-e num">${m.email}</p>`:''}</li>`;
-const mslot=G=>`<li class="mc slot"><a href="#contact"><div class="mc-ph"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 41 22 22 41 3 22Z"/><path d="M22 15v14M15 22h14"/></svg></div><p class="mc-r">모집 중</p><h4>${G.slot}</h4><p class="mc-t">문의 방법 보기</p></a></li>`;
+const mcard=m=>`<li class="mc"><div class="mc-ph">${m.photo?`<img src="${m.photo}"${ALT(m.name,m.en||m.name)} loading="lazy">`:`<span aria-hidden="true">${P(m.name.slice(0,1),m.en&&m.en.trim().split(/\s+/).pop().slice(0,1))}</span>`}</div><p class="mc-r">${P(m.role||'',m.roleE||E[m.role])}${m.since?`<time>${m.since}</time>`:''}</p><h4>${P(m.name,m.en)}${m.en?`<span>${D(m.en,m.name)}</span>`:''}</h4>${m.topic?`<p class="mc-t">${P(m.topic,m.topicE||E[m.topic])}</p>`:''}${m.note?`<p class="mc-t">${P(m.note,m.noteE||E[m.note])}</p>`:''}${m.email?`<p class="mc-e num">${m.email}</p>`:''}</li>`;
+const mslot=G=>`<li class="mc slot"><a href="#contact"><div class="mc-ph"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 41 22 22 41 3 22Z"/><path d="M22 15v14M15 22h14"/></svg></div><p class="mc-r">${T('모집 중')}</p><h4>${T(G.slot)}</h4><p class="mc-t">${T('문의 방법 보기')}</p></a></li>`;
 $('#p-members').innerHTML=MGRP.map(G=>{
  const L=MEMBERS.filter(m=>m.g===G.g),open=RECRUITING&&G.slot;
  if(!L.length&&!open)return'';
- return `<section class="mgrp"><div class="mhead"><h3>${G.ko}${L.length?`<span>${L.length}</span>`:''}</h3><i lang="en">${G.en}</i><p>${G.d}</p></div><ul class="mgrid">${L.map(mcard).join('')}${open?mslot(G):''}</ul></section>`}).join('')
- +(MEMBERS.length?'':'<p class="mnote">명단은 구성원의 합류 시점에 맞추어 기재한다.</p>');
+ return `<section class="mgrp"><div class="mhead"><h3>${P(G.ko,G.en)}${L.length?`<span>${L.length}</span>`:''}</h3><i lang="en">${G.en}</i><p>${T(G.d)}</p></div><ul class="mgrid">${L.map(mcard).join('')}${open?mslot(G):''}</ul></section>`}).join('')
+ +(MEMBERS.length?'':`<p class="mnote">${T('명단은 구성원의 합류 시점에 맞추어 기재한다.')}</p>`);
 let ptab=null;
 const pickP=(k,anim)=>{
  if(k===ptab)return;ptab=k;
@@ -1092,7 +1273,7 @@ const VIEWS=['home','research','people','publications','lectures','news','galler
 const TONE={home:'night',research:'night',people:'silver',publications:'silver',lectures:'night',news:'silver',gallery:'night',contact:'silver'};
 const NAME={home:['홈','Home'],research:['연구 분야','Research'],people:['구성원','People'],publications:['논문·특허','Publications'],lectures:['강의','Lectures'],news:['소식','News'],gallery:['갤러리','Gallery'],contact:['연락처','Contact']};
 VIEWS.slice(1).forEach((v,i)=>{const n=VIEWS[(i+2)%VIEWS.length];
- $(`#v-${v} .wrap`).insertAdjacentHTML('beforeend',`<a class="next" href="#${n}"><span>${n==='home'?'처음으로':'다음 장면'}</span><b>${NAME[n][0]}</b>${CHEV}</a>`)});
+ $(`#v-${v} .wrap`).insertAdjacentHTML('beforeend',`<a class="next" href="#${n}"><span>${T(n==='home'?'처음으로':'다음 장면')}</span><b>${D(NAME[n][0],NAME[n][1])}</b>${CHEV}</a>`)});
 let cur=null,t1,t2;
 const show=(v,ax)=>{
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
@@ -1109,10 +1290,27 @@ const route=()=>{
  if(v===cur){if(m)pick(m[1],true);if(v==='people')pickP(pm?'members':'pi',true);return}
  clearTimeout(t1);clearTimeout(t2);
  if(cur===null||reduce){show(v,m&&m[1]);return}
- curtain.children[0].textContent=NAME[v][0];curtain.children[1].textContent=NAME[v][1];curtain.classList.add('in');
+ curtain.children[0].textContent=NAME[v][L==='en'?1:0];curtain.children[1].textContent=L==='en'?'':NAME[v][1];curtain.classList.add('in');
  t1=setTimeout(()=>{show(v,m&&m[1]);t2=setTimeout(()=>curtain.classList.remove('in'),440)},240);
 };
 addEventListener('hashchange',route);route();
+
+/* 언어 선택: 다시 불러오지 않고 바꾼다. 선택은 저장하고, 독립된 창에서는 주소의 ?lang=에도 적는다. */
+const T0=document.title,MD=$('meta[name=description]'),CAN=$('link[rel=canonical]');
+const setLang=(l,save)=>{
+ L=l;root.lang=l;
+ $$('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $$('[data-en]').forEach(el=>{if(el.dataset.ko==null)el.dataset.ko=el.getAttribute('aria-label')||'';const v=l==='en'?el.dataset.en:el.dataset.ko;el.setAttribute('aria-label',v);if(el.hasAttribute('title'))el.title=v});
+ $$('[data-en-alt]').forEach(el=>{if(el.dataset.koAlt==null)el.dataset.koAlt=el.alt;el.alt=l==='en'?el.dataset.enAlt:el.dataset.koAlt});
+ document.title=l==='en'&&root.dataset.titleEn?root.dataset.titleEn:T0;
+ if(MD&&MD.dataset.enContent){if(MD.dataset.koContent==null)MD.dataset.koContent=MD.content;MD.content=l==='en'?MD.dataset.enContent:MD.dataset.koContent}
+ if(CAN&&CAN.dataset.enHref){if(CAN.dataset.koHref==null)CAN.dataset.koHref=CAN.getAttribute('href');CAN.setAttribute('href',l==='en'?CAN.dataset.enHref:CAN.dataset.koHref)}
+ if(!save)return;
+ try{localStorage.setItem('tl-lang',l)}catch(e){}
+ if(self===top)try{const u=new URL(location.href);l==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+};
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==L)setLang(b.dataset.l,true)});
+setLang(L,false);
 
 /* 홈은 한 화면이므로, 더 내려갈 곳이 없을 때 아래로 굴리면 다음 장면으로 넘어간다 */
 let lock=0;
