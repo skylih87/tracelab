@@ -314,6 +314,47 @@ dl.tbl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;bor
 .box h3{font-size:clamp(28px,3vw,40px)}
 .box p{color:#C3C8DA;margin-bottom:20px}
 .box .btn.pri{--b-bg:var(--cream);--b-fg:var(--ink)}
+.box .btns{justify-content:flex-start;margin-top:0}
+.box .btn.line{--b-bg:rgba(255,255,255,.06);--b-fg:#ECEEF6;--c:rgba(205,212,238,.46)}
+.box .btn.line:hover{--c:#ECEEF6}
+/* people: 지도교수(#people)와 대학원생·학부 연구생(#people-members)의 두 화면 */
+.pmenu{display:flex;gap:clamp(28px,4.4vw,64px);margin:0 0 clamp(30px,4vw,52px);border-bottom:1px solid var(--line2)}
+.pm{position:relative;display:grid;justify-items:start;padding:0 2px 18px;color:var(--fg2);text-decoration:none;transition:color .25s}
+.pm b{font:600 clamp(28px,3.1vw,42px)/1.08 var(--latin);letter-spacing:-.005em;opacity:.6;transition:opacity .25s}
+.pm span{margin-top:5px;font:600 15.5px/1.2 var(--serif);letter-spacing:.06em}
+.pm::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--mark);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.pm:hover{color:var(--fg)}
+.pm:hover b{opacity:.85}
+.pm[aria-current]{color:var(--fg)}
+.pm[aria-current] b{opacity:1}
+.pm[aria-current]::after{transform:none}
+.ptab.swap{animation:rise .5s var(--ease) both}
+.mgrp{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:22px clamp(40px,6vw,92px);align-items:start;padding:clamp(28px,3.6vw,48px) 0}
+.mgrp:first-child{padding-top:6px}
+.mgrp+.mgrp{border-top:1px solid var(--line)}
+.mhead h3{font:700 clamp(28px,2.6vw,36px)/1.25 var(--serif);letter-spacing:-.025em}
+.mhead h3 span{margin-left:12px;font:500 21px/1 var(--num);letter-spacing:0;color:var(--fg2)}
+.mhead i{display:block;margin-top:4px;font:500 italic 20px/1.3 var(--latin);color:var(--fg2)}
+.mhead p{margin:14px 0 0;font-size:15px;line-height:1.7;color:var(--fg2)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:36px 26px;list-style:none;margin:0;padding:0}
+.mc{min-width:0}
+.mc>a{display:block;color:inherit;text-decoration:none}
+.mc-ph{display:grid;place-items:center;aspect-ratio:4/5;padding:6px;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2),0 22px 34px -26px rgba(17,21,42,.5);overflow:hidden}
+.mc-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.mc-ph>span{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(160deg,#EEF0F4,#D3D7E1);font:700 clamp(52px,5vw,72px)/1 var(--serif);color:rgba(17,21,42,.26)}
+.mc-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 4px;font:600 13.5px/1.4 var(--sans);color:var(--mark)}
+.mc-r time{font:500 14px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--fg2)}
+.mc h4{font:700 23px/1.3 var(--serif);letter-spacing:-.02em}
+.mc h4 span{display:block;font:500 italic 17.5px/1.3 var(--latin);letter-spacing:0;color:var(--fg2)}
+.mc-t{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--fg2)}
+.mc-e{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--fg2);overflow-wrap:anywhere}
+.slot .mc-ph{background:none;box-shadow:none;border:1.5px dashed var(--line2);transition:border-color .2s,background-color .2s}
+.slot .mc-ph svg{width:44px;height:44px;fill:none;stroke:var(--mark);stroke-width:1.4}
+.slot a:hover .mc-ph{border-color:var(--mark);background:var(--panel)}
+.slot .mc-t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.mnote{margin:0;padding-top:20px;border-top:1px solid var(--line2);font-size:15px;color:var(--fg2);max-width:none}
+@media(max-width:1000px){.mgrp{grid-template-columns:minmax(0,1fr)}.mhead p{margin-top:8px}}
+@media(max-width:560px){.pmenu{gap:26px}.pm span{font-size:14px;letter-spacing:.02em}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.mc h4{font-size:20px}}
 .box a:focus-visible{outline-color:var(--cream)}
 
 /* publications */
@@ -557,6 +598,11 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
 <!-- PEOPLE -->
 <section id="v-people" class="scene"><div class="wrap">
   <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true">People</span><h2 class="title">구성원</h2><i class="fl"></i></div><p>지도교수는 2026년 11월 국립창원대학교에 부임하였다. 연구실은 대학원생과 학부 연구생을 모집하고 있다.</p></div>
+  <div class="pmenu" id="pmenu" role="group" aria-label="구성원 구분">
+    <a class="pm" href="#people" data-k="pi"><b lang="en">Professor</b><span>지도교수</span></a>
+    <a class="pm" href="#people-members" data-k="members"><b lang="en">Members</b><span>대학원생·학부 연구생</span></a>
+  </div>
+  <div id="p-pi" class="ptab">
   <div class="pi">
     <div class="pi-photo stack">
       <div class="plate"><img src="assets/pi.jpg" width="709" height="992" alt="이인호 교수"></div>
@@ -606,8 +652,10 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
   <div class="box">
     <svg viewBox="0 0 640 640" aria-hidden="true"><g transform="translate(320 320) rotate(-32)" fill="none" stroke="#F3E8C8" stroke-opacity=".14" stroke-width="1.500"><ellipse rx="300" ry="160"/><ellipse rx="225" ry="112"/><ellipse rx="150" ry="66"/></g></svg>
     <h3>대학원생·학부 연구생</h3>
-    <div><p>명단은 구성원의 합류 시점에 맞추어 기재한다. 본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집하고 있다.</p><a class="btn pri" href="#contact"><i aria-hidden="true"></i>문의 방법 보기</a></div>
+    <div><p>대학원생과 학부 연구생은 별도의 화면에서 소개한다. 본 연구실은 추정 이론, 비행제어, 컴퓨터 비전에 관심이 있는 대학원생과 학부 연구생을 모집하고 있다.</p><div class="btns"><a class="btn pri" href="#people-members"><i aria-hidden="true"></i>구성원 소개 보기</a><a class="btn line" href="#contact">문의 방법 보기</a></div></div>
   </div>
+  </div>
+  <div id="p-members" class="ptab" hidden></div>
 </div></section>
 
 <!-- PUBLICATIONS -->
@@ -1014,6 +1062,32 @@ const menu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)
 mb.addEventListener('click',()=>menu(!hdr.classList.contains('open')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){menu(false);mb.focus()}});
 addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>24),{passive:true});
+/* 구성원 명단. 구성원이 합류하면 항목을 추가한다(사진은 assets/p/에 두며, 없으면 성의 첫 글자를 대신 보인다).
+   {g:'grad'|'ug'|'alumni', role:'석사과정', name:'이름', en:'English Name', since:'2027.03', topic:'관심 연구 분야', email:'', photo:'assets/p/파일.jpg', note:'졸업생의 학위 연도와 현 소속'}
+   모집을 마치면 RECRUITING을 false로 바꾼다. */
+const MEMBERS=[];
+const RECRUITING=true;
+const MGRP=[
+ {g:'grad',ko:'대학원생',en:'Graduate Students',d:'석사과정과 박사과정의 대학원생이다.',slot:'석사과정·박사과정'},
+ {g:'ug',ko:'학부 연구생',en:'Undergraduate Researchers',d:'학부 과정에서 연구에 참여하는 학생이다.',slot:'학부 연구생'},
+ {g:'alumni',ko:'졸업생',en:'Alumni',d:'연구실을 거쳐 간 졸업생이다.'}];
+const mcard=m=>`<li class="mc"><div class="mc-ph">${m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<span aria-hidden="true">${m.name.slice(0,1)}</span>`}</div><p class="mc-r">${m.role||''}${m.since?`<time>${m.since}</time>`:''}</p><h4>${m.name}${m.en?`<span lang="en">${m.en}</span>`:''}</h4>${m.topic?`<p class="mc-t">${m.topic}</p>`:''}${m.note?`<p class="mc-t">${m.note}</p>`:''}${m.email?`<p class="mc-e num">${m.email}</p>`:''}</li>`;
+const mslot=G=>`<li class="mc slot"><a href="#contact"><div class="mc-ph"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 41 22 22 41 3 22Z"/><path d="M22 15v14M15 22h14"/></svg></div><p class="mc-r">모집 중</p><h4>${G.slot}</h4><p class="mc-t">문의 방법 보기</p></a></li>`;
+$('#p-members').innerHTML=MGRP.map(G=>{
+ const L=MEMBERS.filter(m=>m.g===G.g),open=RECRUITING&&G.slot;
+ if(!L.length&&!open)return'';
+ return `<section class="mgrp"><div class="mhead"><h3>${G.ko}${L.length?`<span>${L.length}</span>`:''}</h3><i lang="en">${G.en}</i><p>${G.d}</p></div><ul class="mgrid">${L.map(mcard).join('')}${open?mslot(G):''}</ul></section>`}).join('')
+ +(MEMBERS.length?'':'<p class="mnote">명단은 구성원의 합류 시점에 맞추어 기재한다.</p>');
+let ptab=null;
+const pickP=(k,anim)=>{
+ if(k===ptab)return;ptab=k;
+ $('#p-pi').hidden=k!=='pi';$('#p-members').hidden=k!=='members';
+ $$('.pm').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ if(!anim)return;
+ if($('#pmenu').getBoundingClientRect().top<0)scrollTo(0,0);
+ if(!reduce){const el=$('#p-'+k);el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
+};
+
 const VIEWS=['home','research','people','publications','lectures','news','gallery','contact'];
 const TONE={home:'night',research:'night',people:'silver',publications:'silver',lectures:'night',news:'silver',gallery:'night',contact:'silver'};
 const NAME={home:['홈','Home'],research:['연구 분야','Research'],people:['구성원','People'],publications:['논문·특허','Publications'],lectures:['강의','Lectures'],news:['소식','News'],gallery:['갤러리','Gallery'],contact:['연락처','Contact']};
@@ -1025,13 +1099,14 @@ const show=(v,ax)=>{
  root.dataset.tone=TONE[v];root.dataset.view=v;cur=v;
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='research')pick(ax||axis||'det',false);
+ if(v==='people')pickP(location.hash==='#people-members'?'members':'pi',false);
  mvSync();
  scrollTo(0,0);hdr.classList.remove('solid');
 };
 const route=()=>{
- const h=location.hash.slice(1),m=h.match(/^research-(det|est|nav|ctl)$/),v=m?'research':VIEWS.includes(h)?h:'home';
+ const h=location.hash.slice(1),m=h.match(/^research-(det|est|nav|ctl)$/),pm=h==='people-members',v=m?'research':pm?'people':VIEWS.includes(h)?h:'home';
  menu(false);
- if(v===cur){if(m)pick(m[1],true);return}
+ if(v===cur){if(m)pick(m[1],true);if(v==='people')pickP(pm?'members':'pi',true);return}
  clearTimeout(t1);clearTimeout(t2);
  if(cur===null||reduce){show(v,m&&m[1]);return}
  curtain.children[0].textContent=NAME[v][0];curtain.children[1].textContent=NAME[v][1];curtain.classList.add('in');
