@@ -879,6 +879,18 @@ const E={
  "연구 활동":"Research activity",
  "행사":"Event",
  "MT":"Retreat",
+ "오픈캠퍼스 전공 소개 강의":"Open Campus lecture introducing the major",
+ "오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.":"At an Open Campus event, a lecture introducing the major was given to students from nearby high schools.",
+ "강의 도입":"Opening of the lecture",
+ "강의실과 시연 장비":"Lecture room and demonstration equipment",
+ "실시간 객체 검출 시연":"Live object detection demonstration",
+ "검출 결과의 설명":"Explaining the detection results",
+ "주행 로봇 시연":"Ground robot demonstration",
+ "주행 로봇의 동작 설명":"Explaining how the ground robot works",
+ "디지털 영상에 관한 강의":"Lecture on digital images",
+ "참여형 검출 시연":"Interactive detection demonstration",
+ "우주항공공학 소개":"Introduction to aerospace engineering",
+ "비행의 원리 설명":"Explaining the principles of flight",
  "쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.":"The build process of the quadcopter, from preparing the parts to installing the onboard computer.",
  "기체 구성 부품":"Airframe components",
  "프레임과 모터의 조립":"Assembling the frame and motors",
@@ -1148,6 +1160,8 @@ $('#courses').innerHTML=COURSES.map(c=>{
    date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다.
    영어판의 제목, 설명, 사진 설명은 E 표에 같은 한국어 문장을 열쇠로 적는다. */
 const ALBUMS=[
+ {date:'2026.12',kind:'행사',title:'오픈캠퍼스 전공 소개 강의',desc:'오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.',
+  photos:[['assets/g/opencampus-2026-12/01.jpg','강의 도입'],['assets/g/opencampus-2026-12/02.jpg','강의실과 시연 장비'],['assets/g/opencampus-2026-12/03.jpg','실시간 객체 검출 시연'],['assets/g/opencampus-2026-12/04.jpg','검출 결과의 설명'],['assets/g/opencampus-2026-12/05.jpg','주행 로봇 시연'],['assets/g/opencampus-2026-12/06.jpg','주행 로봇의 동작 설명'],['assets/g/opencampus-2026-12/07.jpg','디지털 영상에 관한 강의'],['assets/g/opencampus-2026-12/08.jpg','참여형 검출 시연'],['assets/g/opencampus-2026-12/09.jpg','우주항공공학 소개'],['assets/g/opencampus-2026-12/10.jpg','비행의 원리 설명']]},
  {date:'',kind:'연구 활동',title:'쿼드콥터 플랫폼 제작',desc:'쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.',
   photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]}
 ];
