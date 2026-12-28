@@ -501,7 +501,7 @@ footer .cr{flex-basis:100%;font-size:13.5px;margin:0;max-width:none;padding-top:
  .nrow{cursor:default}
  .nrow i{display:none}
  .nth{display:block;width:190px;margin:0 0 16px 34px;padding:0;border:0;background:none;cursor:zoom-in}
- .nth img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2)}
+ .nth img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--plate);box-shadow:0 0 0 1px rgba(17,21,42,.2)}
  .pi-photo{max-width:230px}
  footer .r{margin-left:0}
  .lb{grid-template-columns:50px minmax(0,1fr) 50px}
@@ -732,7 +732,7 @@ html[lang=en] nav a small,html[lang=en] .am-k,html[lang=en] .mhead i,html[lang=e
 
 <!-- NEWS -->
 <section id="v-news" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>News</l-k><l-e lang="ko">소식</l-e></span><h2 class="title"><l-k>소식</l-k><l-e>News</l-e></h2><i class="fl"></i></div><p><l-k>논문 게재, 특허 출원, 수상, 구성원 변동 사항을 기록한다.</l-k><l-e>A record of publications, patent applications, awards and changes in membership.</l-e> <span class="wide"><l-k>항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</l-k><l-e>Select an item to show its details and figure on the right.</l-e></span></p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>News</l-k><l-e lang="ko">소식</l-e></span><h2 class="title"><l-k>소식</l-k><l-e>News</l-e></h2><i class="fl"></i></div><p><l-k>논문 게재, 특허 출원, 수상, 행사, 갤러리 게시, 구성원 변동 사항을 기록한다.</l-k><l-e>A record of publications, patent applications, awards, events, gallery postings and changes in membership.</l-e> <span class="wide"><l-k>항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</l-k><l-e>Select an item to show its details and figure on the right.</l-e></span></p></div>
   <div class="newsg">
     <ul class="nrows" id="news-all"></ul>
     <div class="nview stack" id="news-view" aria-live="polite"></div>
@@ -866,6 +866,10 @@ const E={
  "자원안보 대응 한국형 텅스텐 생산 통합기술 개발 및 실증":"Development and demonstration of integrated Korean tungsten production technology for resource security",
  "중소형 공장을 위한 유연생산 실증 작업장 개발":"Development of a flexible-manufacturing demonstration workshop for small and medium-sized factories",
  "최근 소식":"Latest news",
+ "갤러리에 천체사진 게재":"Astrophotographs added to the gallery",
+ "호주 퍼스 일대에서 촬영한 남반구의 밤하늘 사진 14장을 갤러리에 실었다.":"Fourteen photographs of the southern night sky taken around Perth, Australia, were added to the gallery.",
+ "오픈캠퍼스 전공 소개 강의 진행":"Lecture introducing the major given at Open Campus",
+ "오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.":"At an Open Campus event, a lecture introducing the major was given to students from nearby high schools. Ten photographs and a video of the drone flight demonstration are in the gallery.",
  "연구실 홈페이지 개설":"Laboratory website launched",
  "TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.":"The research areas, members and publication list of TRACE Lab are now public.",
  "이인호 교수, 국립창원대학교 우주항공공학부 부임":"Prof. In Ho Lee joins the School of Aerospace Engineering, Changwon National University",
@@ -1137,8 +1141,18 @@ const today=new Date(),nowX=gx(today.getFullYear(),today.getMonth()+1),p2=v=>Str
 $('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><div class="g-track">${[2020,2022,2024,2026,2028,2030].filter(y=>Math.abs(gx(y,1)-nowX)>7).map(y=>`<span style="left:${gx(y,1)}%">${y}</span>`).join('')}<span class="now" style="left:${nowX}%">${T('현재')}</span></div></div>`+
  PROJ.map(p=>{const a=gx(p[1],p[2]),b=gx(p[3],p[4]+1),done=b<nowX;return `<div class="g-row"><div><b>${T(p[0])}</b><time>${p[1]}.${p2(p[2])}–${p[3]}.${p2(p[4])}, ${T(done?'종료':'진행 중')}</time></div><div class="g-track" aria-hidden="true"><span class="g-bar${done?' done':''}" style="left:${a}%;width:${b-a}%"></span><span class="g-now" style="left:${nowX}%"></span></div></div>`}).join('');
 
-/* news: 왼쪽은 목록, 오른쪽은 선택한 항목의 지면 */
+/* news: 왼쪽은 목록, 오른쪽은 선택한 항목의 지면
+   항목은 [연월, 제목, 설명, 도판 이름(생략 가능)]이며 최근 것이 앞이다. 맨 앞 항목이 첫 화면의 '최근 소식'에 나타난다.
+   부임(2026.11) 이후에 연구 실적(논문, 특허, 수상), 갤러리 게시, 구성원 합류를 이 사이트에 올리면 여기에도 한 줄을 더한다.
+   갤러리 게시는 사진 한 장을 아래 NEWS_F에 등록하고 항목의 넷째 값에 그 이름을 적는다. */
+const NEWS_F={
+ nw_perth:{dir:'',src:'assets/g/perth-nightsky/14.jpg',w:1600,h:1078,t:'은하수 중심부',d:'호주 퍼스의 밤하늘.'},
+ nw_opencampus:{dir:'',src:'assets/g/opencampus-2026-12/01.jpg',w:1600,h:1200,t:'강의 도입',d:'오픈캠퍼스 전공 소개 강의.'}
+};
+for(const k in NEWS_F){const f=NEWS_F[k];f.te=en(f.t);f.de=en(f.d.slice(0,-1))+'.';F[k]=f}
 const NEWS=[
+ ['2026.12','갤러리에 천체사진 게재','호주 퍼스 일대에서 촬영한 남반구의 밤하늘 사진 14장을 갤러리에 실었다.','nw_perth'],
+ ['2026.12','오픈캠퍼스 전공 소개 강의 진행','오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.','nw_opencampus'],
  ['2026.12','연구실 홈페이지 개설','TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.'],
  ['2026.11','이인호 교수, 국립창원대학교 우주항공공학부 부임','한국생산기술연구원 선임연구원을 거쳐 조교수로 부임하였다.'],
  ['2026.08','특허 출원: 영상 정합 기반 절대위치 추정 방법','영상 정합 기반 절대위치 추정 방법 및 이를 이용한 통합 항법해 생성 방법 (출원번호 10-2026-0148604)'],
