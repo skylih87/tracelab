@@ -885,6 +885,7 @@ const E={
  "연구 활동":"Research activity",
  "행사":"Event",
  "MT":"Retreat",
+ "천체사진":"Astrophotography",
  "오픈캠퍼스 전공 소개 강의":"Open Campus lecture introducing the major",
  "오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.":"At an Open Campus event, a lecture introducing the major was given to students from nearby high schools.",
  "강의 도입":"Opening of the lecture",
@@ -898,6 +899,21 @@ const E={
  "우주항공공학 소개":"Introduction to aerospace engineering",
  "비행의 원리 설명":"Explaining the principles of flight",
  "드론 비행 시연":"Drone flight demonstration",
+ "호주 퍼스의 밤하늘":"Night sky around Perth, Australia",
+ "2014년 7월 호주 퍼스 일대에서 촬영한 남반구의 밤하늘이다. 은하수와 마젤란 은하, 별의 일주 운동, 황도광을 담았다.":"The southern night sky photographed around Perth, Australia, in July 2014: the Milky Way, the Magellanic Clouds, star trails and the zodiacal light.",
+ "은하수 아치와 마젤란 은하":"Milky Way arch and the Magellanic Clouds",
+ "은하수 중심부":"Central region of the Milky Way",
+ "은하수 파노라마":"Milky Way panorama",
+ "석회암 기둥 위의 일주 운동":"Star trails over limestone pinnacles",
+ "천구의 남극을 도는 별의 궤적":"Star trails around the south celestial pole",
+ "해변의 카약과 은하수":"Kayaks on a beach under the Milky Way",
+ "채색 조형물과 은하수":"Painted sculptures and the Milky Way",
+ "부두와 은하수":"Jetty and the Milky Way",
+ "은하수와 황도광, 대기광":"Milky Way, zodiacal light and airglow",
+ "황도광과 풍차":"Zodiacal light and a windmill",
+ "은하수의 암흑 성운":"Dark nebulae in the Milky Way",
+ "지구조가 보이는 초승달":"Crescent Moon with earthshine",
+ "수평선으로 지는 초승달":"Crescent Moon setting on the horizon",
  "쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.":"The build process of the quadcopter, from preparing the parts to installing the onboard computer.",
  "기체 구성 부품":"Airframe components",
  "프레임과 모터의 조립":"Assembling the frame and motors",
@@ -1162,7 +1178,7 @@ $('#courses').innerHTML=COURSES.map(c=>{
  return `<article class="crs frame"><p class="crs-en">${c.en||''}</p><h3>${P(c.name,c.en)}</h3>${c.desc?`<p>${T(c.desc)}</p>`:''}${info}${files}${notes}${empty}</article>`}).join('');
 
 /* gallery
-   행사 하나가 항목 하나이다. 새 행사는 배열의 맨 앞에 추가한다.
+   행사 하나가 항목 하나이다. 항목은 date가 최근인 순으로 두며, 새 행사는 대개 맨 앞이다.
    사진 파일은 assets/g/ 아래에 두고 photos에 [파일 경로, 설명]을 적는다. 설명은 생략할 수 있다.
    영상은 [표지 그림 경로, 설명, mp4 경로, 길이 'm:ss']로 적는다. 소리는 넣지 않는다.
    date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다.
@@ -1170,6 +1186,8 @@ $('#courses').innerHTML=COURSES.map(c=>{
 const ALBUMS=[
  {date:'2026.12',kind:'행사',title:'오픈캠퍼스 전공 소개 강의',desc:'오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.',
   photos:[['assets/g/opencampus-2026-12/01.jpg','강의 도입'],['assets/g/opencampus-2026-12/02.jpg','강의실과 시연 장비'],['assets/g/opencampus-2026-12/03.jpg','실시간 객체 검출 시연'],['assets/g/opencampus-2026-12/04.jpg','검출 결과의 설명'],['assets/g/opencampus-2026-12/05.jpg','주행 로봇 시연'],['assets/g/opencampus-2026-12/06.jpg','주행 로봇의 동작 설명'],['assets/g/opencampus-2026-12/07.jpg','디지털 영상에 관한 강의'],['assets/g/opencampus-2026-12/08.jpg','참여형 검출 시연'],['assets/g/opencampus-2026-12/09.jpg','우주항공공학 소개'],['assets/g/opencampus-2026-12/10.jpg','비행의 원리 설명'],['assets/g/opencampus-2026-12/11.jpg','드론 비행 시연','assets/g/opencampus-2026-12/11.mp4','0:17']]},
+ {date:'2014.07',kind:'천체사진',title:'호주 퍼스의 밤하늘',desc:'2014년 7월 호주 퍼스 일대에서 촬영한 남반구의 밤하늘이다. 은하수와 마젤란 은하, 별의 일주 운동, 황도광을 담았다.',
+  photos:[['assets/g/perth-2014-07/01.jpg','은하수 아치와 마젤란 은하'],['assets/g/perth-2014-07/02.jpg','은하수 중심부'],['assets/g/perth-2014-07/03.jpg','은하수 파노라마'],['assets/g/perth-2014-07/04.jpg','석회암 기둥 위의 일주 운동'],['assets/g/perth-2014-07/05.jpg','천구의 남극을 도는 별의 궤적'],['assets/g/perth-2014-07/06.jpg','해변의 카약과 은하수'],['assets/g/perth-2014-07/07.jpg','채색 조형물과 은하수'],['assets/g/perth-2014-07/08.jpg','부두와 은하수'],['assets/g/perth-2014-07/09.jpg','은하수와 황도광, 대기광'],['assets/g/perth-2014-07/10.jpg','황도광과 풍차'],['assets/g/perth-2014-07/11.jpg','은하수의 암흑 성운'],['assets/g/perth-2014-07/12.jpg','지구조가 보이는 초승달'],['assets/g/perth-2014-07/13.jpg','수평선으로 지는 초승달']]},
  {date:'',kind:'연구 활동',title:'쿼드콥터 플랫폼 제작',desc:'쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.',
   photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]}
 ];
