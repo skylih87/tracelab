@@ -866,8 +866,6 @@ const E={
  "자원안보 대응 한국형 텅스텐 생산 통합기술 개발 및 실증":"Development and demonstration of integrated Korean tungsten production technology for resource security",
  "중소형 공장을 위한 유연생산 실증 작업장 개발":"Development of a flexible-manufacturing demonstration workshop for small and medium-sized factories",
  "최근 소식":"Latest news",
- "갤러리에 천체사진 게재":"Astrophotographs added to the gallery",
- "호주 퍼스 일대에서 촬영한 남반구의 밤하늘 사진 14장을 갤러리에 실었다.":"Fourteen photographs of the southern night sky taken around Perth, Australia, were added to the gallery.",
  "오픈캠퍼스 전공 소개 강의 진행":"Lecture introducing the major given at Open Campus",
  "오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.":"At an Open Campus event, a lecture introducing the major was given to students from nearby high schools. Ten photographs and a video of the drone flight demonstration are in the gallery.",
  "연구실 홈페이지 개설":"Laboratory website launched",
@@ -1146,12 +1144,10 @@ $('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><
    부임(2026.11) 이후에 연구 실적(논문, 특허, 수상), 갤러리 게시, 구성원 합류를 이 사이트에 올리면 여기에도 한 줄을 더한다.
    갤러리 게시는 사진 한 장을 아래 NEWS_F에 등록하고 항목의 넷째 값에 그 이름을 적는다. */
 const NEWS_F={
- nw_perth:{dir:'',src:'assets/g/perth-nightsky/14.jpg',w:1600,h:1078,t:'은하수 중심부',d:'호주 퍼스의 밤하늘.'},
  nw_opencampus:{dir:'',src:'assets/g/opencampus-2026-12/01.jpg',w:1600,h:1200,t:'강의 도입',d:'오픈캠퍼스 전공 소개 강의.'}
 };
 for(const k in NEWS_F){const f=NEWS_F[k];f.te=en(f.t);f.de=en(f.d.slice(0,-1))+'.';F[k]=f}
 const NEWS=[
- ['2026.12','갤러리에 천체사진 게재','호주 퍼스 일대에서 촬영한 남반구의 밤하늘 사진 14장을 갤러리에 실었다.','nw_perth'],
  ['2026.12','오픈캠퍼스 전공 소개 강의 진행','오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.','nw_opencampus'],
  ['2026.12','연구실 홈페이지 개설','TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.'],
  ['2026.11','이인호 교수, 국립창원대학교 우주항공공학부 부임','한국생산기술연구원 선임연구원을 거쳐 조교수로 부임하였다.'],
