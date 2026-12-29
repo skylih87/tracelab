@@ -732,7 +732,7 @@ html[lang=en] nav a small,html[lang=en] .am-k,html[lang=en] .mhead i,html[lang=e
 
 <!-- NEWS -->
 <section id="v-news" class="scene"><div class="wrap">
-  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>News</l-k><l-e lang="ko">소식</l-e></span><h2 class="title"><l-k>소식</l-k><l-e>News</l-e></h2><i class="fl"></i></div><p><l-k>논문 게재, 특허 출원, 수상, 행사, 갤러리 게시, 구성원 변동 사항을 기록한다.</l-k><l-e>A record of publications, patent applications, awards, events, gallery postings and changes in membership.</l-e> <span class="wide"><l-k>항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</l-k><l-e>Select an item to show its details and figure on the right.</l-e></span></p></div>
+  <div class="shead"><div class="thead"><span class="ghost" aria-hidden="true"><l-k>News</l-k><l-e lang="ko">소식</l-e></span><h2 class="title"><l-k>소식</l-k><l-e>News</l-e></h2><i class="fl"></i></div><p><l-k>논문 게재, 특허 출원, 수상, 행사, 구성원 변동 사항을 기록한다.</l-k><l-e>A record of publications, patent applications, awards, events and changes in membership.</l-e> <span class="wide"><l-k>항목을 선택하면 오른쪽 지면에 내용과 도판이 나타난다.</l-k><l-e>Select an item to show its details and figure on the right.</l-e></span></p></div>
   <div class="newsg">
     <ul class="nrows" id="news-all"></ul>
     <div class="nview stack" id="news-view" aria-live="polite"></div>
@@ -867,7 +867,6 @@ const E={
  "중소형 공장을 위한 유연생산 실증 작업장 개발":"Development of a flexible-manufacturing demonstration workshop for small and medium-sized factories",
  "최근 소식":"Latest news",
  "오픈캠퍼스 전공 소개 강의 진행":"Lecture introducing the major given at Open Campus",
- "오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.":"At an Open Campus event, a lecture introducing the major was given to students from nearby high schools. Ten photographs and a video of the drone flight demonstration are in the gallery.",
  "연구실 홈페이지 개설":"Laboratory website launched",
  "TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.":"The research areas, members and publication list of TRACE Lab are now public.",
  "이인호 교수, 국립창원대학교 우주항공공학부 부임":"Prof. In Ho Lee joins the School of Aerospace Engineering, Changwon National University",
@@ -1141,14 +1140,15 @@ $('#gantt').innerHTML=`<div class="g-row g-axis" aria-hidden="true"><div></div><
 
 /* news: 왼쪽은 목록, 오른쪽은 선택한 항목의 지면
    항목은 [연월, 제목, 설명, 도판 이름(생략 가능)]이며 최근 것이 앞이다. 맨 앞 항목이 첫 화면의 '최근 소식'에 나타난다.
-   부임(2026.11) 이후에 연구 실적(논문, 특허, 수상), 갤러리 게시, 구성원 합류를 이 사이트에 올리면 여기에도 한 줄을 더한다.
-   갤러리 게시는 사진 한 장을 아래 NEWS_F에 등록하고 항목의 넷째 값에 그 이름을 적는다. */
+   부임(2026.11) 이후의 연구 실적(논문, 특허, 수상), 연구실 행사, 구성원 합류를 이 사이트에 올리면 여기에도 한 줄을 더한다.
+   설명은 무엇을 어떻게 하였는지만 한두 문장으로 적는다. 사이트에 실었다는 말은 적지 않는다.
+   행사 사진을 붙이려면 한 장을 아래 NEWS_F에 등록하고 항목의 넷째 값에 그 이름을 적는다. */
 const NEWS_F={
  nw_opencampus:{dir:'',src:'assets/g/opencampus-2026-12/01.jpg',w:1600,h:1200,t:'강의 도입',d:'오픈캠퍼스 전공 소개 강의.'}
 };
 for(const k in NEWS_F){const f=NEWS_F[k];f.te=en(f.t);f.de=en(f.d.slice(0,-1))+'.';F[k]=f}
 const NEWS=[
- ['2026.12','오픈캠퍼스 전공 소개 강의 진행','오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다. 사진 10장과 드론 비행 시연 영상은 갤러리에 실었다.','nw_opencampus'],
+ ['2026.12','오픈캠퍼스 전공 소개 강의 진행','오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.','nw_opencampus'],
  ['2026.12','연구실 홈페이지 개설','TRACE Lab의 연구 분야, 구성원, 논문 목록을 공개한다.'],
  ['2026.11','이인호 교수, 국립창원대학교 우주항공공학부 부임','한국생산기술연구원 선임연구원을 거쳐 조교수로 부임하였다.'],
  ['2026.08','특허 출원: 영상 정합 기반 절대위치 추정 방법','영상 정합 기반 절대위치 추정 방법 및 이를 이용한 통합 항법해 생성 방법 (출원번호 10-2026-0148604)'],
@@ -1189,7 +1189,7 @@ $('#courses').innerHTML=COURSES.map(c=>{
  return `<article class="crs frame"><p class="crs-en">${c.en||''}</p><h3>${P(c.name,c.en)}</h3>${c.desc?`<p>${T(c.desc)}</p>`:''}${info}${files}${notes}${empty}</article>`}).join('');
 
 /* gallery
-   행사 하나가 항목 하나이다. 항목은 date가 최근인 순으로 두며, 새 행사는 대개 맨 앞이다.
+   행사 하나가 항목 하나이다. 항목은 date가 최근인 순으로 두며, 새 행사는 대개 맨 앞이다. 천체사진은 맨 뒤에 둔다.
    사진 파일은 assets/g/ 아래에 두고 photos에 [파일 경로, 설명]을 적는다. 설명은 생략할 수 있다.
    영상은 [표지 그림 경로, 설명, mp4 경로, 길이 'm:ss']로 적는다. 소리는 넣지 않는다.
    date는 'YYYY.MM' 형식이며 모르면 비워 둔다. kind는 '행사', 'MT', '연구 활동' 등의 구분이다.
@@ -1197,10 +1197,10 @@ $('#courses').innerHTML=COURSES.map(c=>{
 const ALBUMS=[
  {date:'2026.12',kind:'행사',title:'오픈캠퍼스 전공 소개 강의',desc:'오픈캠퍼스 행사에서 인근 고등학교 학생을 대상으로 전공 소개 강의를 진행하였다.',
   photos:[['assets/g/opencampus-2026-12/01.jpg','강의 도입'],['assets/g/opencampus-2026-12/02.jpg','강의실과 시연 장비'],['assets/g/opencampus-2026-12/03.jpg','실시간 객체 검출 시연'],['assets/g/opencampus-2026-12/04.jpg','검출 결과의 설명'],['assets/g/opencampus-2026-12/05.jpg','주행 로봇 시연'],['assets/g/opencampus-2026-12/06.jpg','주행 로봇의 동작 설명'],['assets/g/opencampus-2026-12/07.jpg','디지털 영상에 관한 강의'],['assets/g/opencampus-2026-12/08.jpg','참여형 검출 시연'],['assets/g/opencampus-2026-12/09.jpg','우주항공공학 소개'],['assets/g/opencampus-2026-12/10.jpg','비행의 원리 설명'],['assets/g/opencampus-2026-12/11.jpg','드론 비행 시연','assets/g/opencampus-2026-12/11.mp4','0:17']]},
- {date:'',kind:'천체사진',title:'호주 퍼스의 밤하늘',desc:'호주 퍼스 일대에서 촬영한 남반구의 밤하늘이다. 은하수와 마젤란 은하, 별의 일주 운동, 황도광을 담았다.',
-  photos:[['assets/g/perth-nightsky/01.jpg','은하수 아치와 마젤란 은하'],['assets/g/perth-nightsky/14.jpg','은하수 중심부'],['assets/g/perth-nightsky/02.jpg','은하수 중심부와 안타레스'],['assets/g/perth-nightsky/03.jpg','은하수 파노라마'],['assets/g/perth-nightsky/04.jpg','석회암 기둥 위의 일주 운동'],['assets/g/perth-nightsky/05.jpg','천구의 남극을 도는 별의 궤적'],['assets/g/perth-nightsky/06.jpg','해변의 카약과 은하수'],['assets/g/perth-nightsky/07.jpg','채색 조형물과 은하수'],['assets/g/perth-nightsky/08.jpg','부두와 은하수'],['assets/g/perth-nightsky/09.jpg','은하수와 황도광, 대기광'],['assets/g/perth-nightsky/10.jpg','황도광과 풍차'],['assets/g/perth-nightsky/11.jpg','은하수의 암흑 성운'],['assets/g/perth-nightsky/12.jpg','지구조가 보이는 초승달'],['assets/g/perth-nightsky/13.jpg','수평선으로 지는 초승달']]},
  {date:'',kind:'연구 활동',title:'쿼드콥터 플랫폼 제작',desc:'쿼드콥터 기체의 부품 준비에서 탑재 컴퓨터 장착까지의 제작 과정이다.',
-  photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]}
+  photos:[['assets/r/uav_parts.jpg','기체 구성 부품'],['assets/r/uav_frame.jpg','프레임과 모터의 조립'],['assets/r/uav_built.jpg','조립된 기체'],['assets/r/uav_computer.jpg','탑재 컴퓨터와 전원 모듈']]},
+ {date:'',kind:'천체사진',title:'호주 퍼스의 밤하늘',desc:'호주 퍼스 일대에서 촬영한 남반구의 밤하늘이다. 은하수와 마젤란 은하, 별의 일주 운동, 황도광을 담았다.',
+  photos:[['assets/g/perth-nightsky/01.jpg','은하수 아치와 마젤란 은하'],['assets/g/perth-nightsky/14.jpg','은하수 중심부'],['assets/g/perth-nightsky/02.jpg','은하수 중심부와 안타레스'],['assets/g/perth-nightsky/03.jpg','은하수 파노라마'],['assets/g/perth-nightsky/04.jpg','석회암 기둥 위의 일주 운동'],['assets/g/perth-nightsky/05.jpg','천구의 남극을 도는 별의 궤적'],['assets/g/perth-nightsky/06.jpg','해변의 카약과 은하수'],['assets/g/perth-nightsky/07.jpg','채색 조형물과 은하수'],['assets/g/perth-nightsky/08.jpg','부두와 은하수'],['assets/g/perth-nightsky/09.jpg','은하수와 황도광, 대기광'],['assets/g/perth-nightsky/10.jpg','황도광과 풍차'],['assets/g/perth-nightsky/11.jpg','은하수의 암흑 성운'],['assets/g/perth-nightsky/12.jpg','지구조가 보이는 초승달'],['assets/g/perth-nightsky/13.jpg','수평선으로 지는 초승달']]}
 ];
 $('#albums').innerHTML=ALBUMS.length?ALBUMS.map((a,i)=>{
  const g='alb'+i;
